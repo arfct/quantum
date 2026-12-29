@@ -1,6 +1,6 @@
 {
   "name": "@arfct/quantum",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Quantum, Artifact's design system: inspired by Classic Material Design, with system type, Material Symbols Outlined, the Tailwind palette and squircle corners.",
   "license": "MIT",
   "type": "module",
