@@ -23,12 +23,12 @@ Quantum is inspired by Classic Material Design and named after Material's origin
 - Page background `background`; containers `surface`, raised per their elevation with the matching `surface-dpNN` token (identical white in light theme, progressively lighter grey in dark).
 - Text is ink at an emphasis: `text-high` for primary text, `text-medium` for secondary text and inactive icons, `text-disabled` for disabled states. Never set text in pure `on-surface`.
 - Text and icons on a coloured fill use its `on-` token: `on-primary-fill`, `on-fab`, `on-secondary`, `on-error`.
-- The brand colours are blue, red and lime. Filled controls use `primary-fill`, the palette's `cobalt-750`, with white text (`on-primary-fill`) in both themes; `primary` is the same blue as text, outlines and selection; `fab` is `red-600` with a white icon (`on-fab`) in both themes, used only for the floating action button; `secondary` is chartreuse, Lime A400 (#c6ff00) from the original Material Design palette, with black text.
+- The brand colours are blue, red and lime. Filled controls use `primary-fill`, the palette's `blue-600`, with white text (`on-primary-fill`) in both themes; `primary` is the same hue as text, outlines and selection, at `blue-750` in light theme so it reads on white; `fab` is `red-600` with a white icon (`on-fab`) in both themes, used only for the floating action button; `secondary` is chartreuse, Lime A400 (#c6ff00) from the original Material Design palette, with black text.
 - `fab` is red but is not an error colour: errors use `error`, and the FAB is never used for destructive actions.
 - `secondary` (chartreuse) is a fill only in light theme: it fails as text on white (Lc 9).
-- A fill takes its hue at the natural step, the step nearest the hue's most vivid colour: cobalt 750, red 600. The step differs by hue, so do not carry one step number across hues.
+- A fill takes its hue at the natural step, the step nearest the hue's most vivid colour: blue 600, red 600, cobalt 750. The step differs by hue, so do not carry one step number across hues.
 - Hairlines and the borders of cards, outlined buttons and outlined chips are `divider`; text fields use `outline`.
-- Fills stay saturated in dark theme: contained buttons and FABs keep `cobalt-750` and `red-600` with white text. Colour used as text or lines is lightened so it reads on dark surfaces: `primary` becomes `cobalt-300` (Lc 73 on `background`) and `error` `red-300` (Lc 73).
+- Fills stay saturated in dark theme: contained buttons and FABs keep `blue-600` and `red-600` with white text. Colour used as text or lines is lightened so it reads on dark surfaces: `primary` becomes `blue-300` (Lc 73 on `background`) and `error` `red-300` (Lc 73).
 - Interaction is shown with state layers: `on-surface` (or the fill's `on-` token on fills) at `state-hover`, `state-focus`, `state-pressed`, `state-selected`, `state-dragged`.
 
 ## Euclid palette

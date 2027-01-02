@@ -41,7 +41,7 @@ const notes: Record<Variant, string[]> = {
     'Corners at 6px on buttons, fields and snackbars, 8px on cards and dialogs.',
     'Sentence-case button labels, with wider side padding.',
     'Cards have a hairline and no shadow. Text fields have a full border. The switch thumb sits inside its track.',
-    'Euclid palette, each hue at its natural step: cobalt 750 and red 600 fills.',
+    'Euclid palette, each hue at its natural step: blue 600 and red 600 fills.',
     'Dark theme: lighter error and secondary text, set by APCA contrast.',
   ],
 };
