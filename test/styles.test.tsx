@@ -22,7 +22,7 @@ describe('styles', () => {
     expect(rule('.q-card__media')).not.toContain('box-shadow');
   });
 
-  it('contained buttons and FABs cast a shadow tinted from their own fill', () => {
+  it('contained buttons and FABs cast a shadow derived from their own fill', () => {
     expect(rule('.q-btn--contained')).toContain('--q-fill: var(--primary-fill)');
     expect(rule('.q-btn--contained')).toContain('box-shadow: var(--shadow-fill-2)');
     expect(rule('.q-btn--contained:active')).toContain('var(--shadow-fill-8)');
@@ -42,9 +42,10 @@ describe('styles', () => {
     for (const n of [2, 4, 6, 8, 12]) {
       const t = shadow(`shadow-fill-${n}`);
       expect(t.scope).toBe('fill');
-      expect(t.value).toContain('var(--q-fill, var(--primary-fill))');
+      expect(t.value).toContain('color-mix(in srgb, var(--q-fill, var(--primary-fill)), black var(--shadow-fill-shade))');
       expect(t.value).not.toMatch(/rgba?\(/);
     }
+    expect(shadow('shadow-fill-shade').value).toBe('25%');
     for (const name of ['shadow-fill-key', 'shadow-fill-ambient']) {
       expect(Object.keys(shadow(name).value)).toEqual(['light', 'dark']);
     }

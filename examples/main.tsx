@@ -43,7 +43,7 @@ const notes: Record<Variant, string[]> = {
   ],
   after: [
     'Bars and colour regions are flush. A bar in the surface colour has a hairline on its content edge.',
-    'Contained buttons and FABs cast a shadow tinted from their own fill.',
+    'Contained buttons and FABs cast a shadow in a darker shade of their own fill.',
     'Icons at weight 300.',
     'Corners at 6px on buttons, fields and snackbars, 8px on cards and dialogs.',
   ],

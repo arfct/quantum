@@ -6,7 +6,7 @@ Quantum is inspired by Classic Material Design and named after Material's origin
 
 - Surfaces are sheets of material. A sheet that floats above the page (card, snackbar, menu, dialog) sits at an elevation, shown by its neutral shadow (`shadow-*`) and, in dark theme, by a lighter surface (`surface-dp*`).
 - Bars and colour regions are flush with the page: app bars, bottom navigation and blocks of colour such as card media cast no shadow.
-- Filled controls (contained buttons, FABs) cast a shadow tinted from their own fill (`shadow-fill-*`): blue under a primary button, red under the FAB.
+- Filled controls (contained buttons, FABs) cast a shadow in a darker shade of their own fill (`shadow-fill-*`): dark blue under a primary button, dark red under the FAB.
 - Colour is functional: `primary` for key actions and selection, `fab` for the floating action button, `secondary` for accents and selection controls, `error` for errors. Everything else is neutral.
 - Motion explains a change of state; it is quick and never decorative.
 - Everything aligns to the 8dp grid; small elements and type baselines to 4dp.
@@ -56,7 +56,7 @@ One family, the system UI font (`--font-sans`: `system-ui`, then Segoe UI, Robot
 - Resting elevations of floating sheets, with neutral shadows: card 1, snackbar 6, menu 8, drawer 16, dialog 24.
 - Bars are flush. An app bar is 56px tall with no shadow: in light theme it is `primary-fill` with `on-primary-fill` text and icons, and the fill alone separates it from the content; in dark theme it is `surface-dp04` with `text-high`. Bottom navigation is `surface-dp08`. A bar in a surface colour has a 1px `divider` hairline on its content edge, so it stays distinct when content scrolls under it; a bar in a colour fill has none. There is no app bar component yet: build it from these rules.
 - Colour regions (card media, a coloured header inside a sheet) have no shadow of their own.
-- Filled controls use the fill shadows. Contained button: `shadow-fill-2` at rest, `shadow-fill-4` hovered or focused, `shadow-fill-8` pressed. FAB: `shadow-fill-6`, `shadow-fill-8`, `shadow-fill-12`. Each is two layers of the control's own fill (`--q-fill`) mixed with transparent at `shadow-fill-key` and `shadow-fill-ambient`: 28% and 44% in light theme, 14% and 22% in dark theme, where a stronger tint reads as a glow. Disabled controls have no shadow; text and outlined buttons are flat. On your own filled element add the class `shadow-fill`, set `--q-fill` to its background and use `box-shadow: var(--shadow-fill-2)`. Browsers without `color-mix()` get the neutral shadows.
+- Filled controls use the fill shadows. Contained button: `shadow-fill-2` at rest, `shadow-fill-4` hovered or focused, `shadow-fill-8` pressed. FAB: `shadow-fill-6`, `shadow-fill-8`, `shadow-fill-12`. Each is two layers of a darker shade of the control's own fill (`--q-fill` with 25% black, `shadow-fill-shade`), mixed with transparent at `shadow-fill-key` and `shadow-fill-ambient`: 28% and 44% in light theme, 14% and 22% in dark theme, where a stronger tint reads as a glow. Disabled controls have no shadow; text and outlined buttons are flat. On your own filled element add the class `shadow-fill`, set `--q-fill` to its background and use `box-shadow: var(--shadow-fill-2)`. Browsers without `color-mix()` get the neutral shadows.
 
 ## Layout
 

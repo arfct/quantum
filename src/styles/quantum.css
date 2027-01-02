@@ -19,7 +19,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 .q-state.q-on-fill:focus-visible::before, .q-state.q-on-fill:active::before { opacity: 0.24; }
 .q-focusable:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-/* Button. A contained button names its fill in --q-fill and casts a shadow tinted from it (shadow-fill-*), so a custom
+/* Button. A contained button names its fill in --q-fill and casts a shadow in a darker shade of it (shadow-fill-*), so a custom
    --q-fill changes the fill and the shadow together. Text and outlined buttons are flat. */
 .q-btn { font-family: var(--font-sans); font-size: 14px; font-weight: 500; letter-spacing: 1.25px; text-transform: uppercase; line-height: 36px; height: 36px; min-width: 64px; padding: 0 var(--space-8); border: 0; border-radius: var(--shape-small); background: transparent; color: var(--primary); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); cursor: pointer; box-sizing: border-box; vertical-align: middle; transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1); }
 .q-btn .q-icon { font-size: 18px; --q-icon-opsz: 20; margin-left: -4px; }
