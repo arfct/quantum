@@ -210,10 +210,11 @@ export function mixFamilies(a, b, t = 0.5) {
 }
 
 // The base families in order, with spec families declared `between` two of them inserted after the first.
+// A spec family with a base name takes that family's place; the mixes still read the base's own ramps.
 export function orderedBase(spec, base) {
   const ordered = {};
   for (const [name, fam] of Object.entries(base)) {
-    ordered[name] = fam;
+    if (!spec.families?.[name]?.between) ordered[name] = fam;
     for (const [extra, f] of Object.entries(spec.families ?? {})) {
       if (f.between && f.between[0] === name && base[f.between[0]] && base[f.between[1]]) ordered[extra] = mixFamilies(base[f.between[0]], base[f.between[1]], f.mix ?? 0.5);
     }

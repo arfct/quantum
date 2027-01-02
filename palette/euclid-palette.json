@@ -3872,8 +3872,8 @@
       }
     },
     "chartreuse": {
-      "hue": 116,
-      "hueShift": 7.6,
+      "hue": 120,
+      "hueShift": 11.6,
       "saturation": 0.942,
       "chromaScale": 1,
       "envelope": {
@@ -3881,46 +3881,46 @@
         "dark": 1.135
       },
       "bend": 0,
-      "peakChroma": 0.198,
-      "code": "g32",
+      "peakChroma": 0.2023,
+      "code": "g33",
       "natural": {
-        "L": 0.948,
-        "C": 0.2521,
+        "L": 0.936,
+        "C": 0.259,
         "step": 100,
         "cuspStep": 100
       },
-      "alphaPivot": 300,
+      "alphaPivot": 350,
       "wavelength": {
-        "nm": 568,
-        "purity": 0.867,
+        "nm": 566,
+        "purity": 0.863,
         "complementary": false
       },
       "band": "yellow",
       "wavelengthRange": [
-        568,
-        568
+        566,
+        566
       ],
       "steps": {
         "50": {
           "oklch": {
-            "L": 0.9801,
-            "C": 0.0302,
-            "h": 116
+            "L": 0.9798,
+            "C": 0.0306,
+            "h": 120
           },
-          "css": "oklch(0.9801 0.0302 116)",
-          "p3": "color(display-p3 0.9717 0.9856 0.9048)",
-          "p3hex": "#F8FBE7",
-          "hex": "#F7FBE5",
+          "css": "oklch(0.9798 0.0306 120)",
+          "p3": "color(display-p3 0.9668 0.987 0.9066)",
+          "p3hex": "#F7FCE7",
+          "hex": "#F5FCE5",
           "srgbInGamut": true,
           "Y": 0.9441,
           "p3rgb": [
-            0.9717,
-            0.9856,
-            0.9048
+            0.9668,
+            0.987,
+            0.9066
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.093,
+            "nm": 566,
+            "purity": 0.089,
             "complementary": false
           },
           "text": {
@@ -3932,43 +3932,43 @@
             "light": 0,
             "tint": {
               "ink": "750",
-              "hex": "#606B00",
-              "p3": "color(display-p3 0.3843 0.4168 0.0155)",
+              "hex": "#596C00",
+              "p3": "color(display-p3 0.365 0.4224 0.0157)",
               "lc": 75.7,
               "passes": true
             }
           },
           "clamped": false,
           "capped": true,
-          "id": "g32.050",
+          "id": "g33.050",
           "alpha": {
             "over": "white",
-            "source": "#C1D500",
-            "alpha": 0.099,
-            "hex": "#F9FBE6",
-            "deltaE": 0.0037
+            "source": "#ADCD00",
+            "alpha": 0.085,
+            "hex": "#F8FBE9",
+            "deltaE": 0.0082
           }
         },
         "100": {
           "oklch": {
-            "L": 0.9502,
-            "C": 0.0671,
-            "h": 116
+            "L": 0.9497,
+            "C": 0.0677,
+            "h": 120
           },
-          "css": "oklch(0.9502 0.0671 116)",
-          "p3": "color(display-p3 0.9308 0.9592 0.78)",
-          "p3hex": "#EDF5C7",
-          "hex": "#ECF5C2",
+          "css": "oklch(0.9497 0.0677 120)",
+          "p3": "color(display-p3 0.9199 0.9623 0.7842)",
+          "p3hex": "#EBF5C8",
+          "hex": "#E8F6C3",
           "srgbInGamut": true,
           "Y": 0.8624,
           "p3rgb": [
-            0.9308,
-            0.9592,
-            0.78
+            0.9199,
+            0.9623,
+            0.7842
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.22,
+            "nm": 566,
+            "purity": 0.21,
             "complementary": false
           },
           "text": {
@@ -3980,43 +3980,43 @@
             "light": 0,
             "tint": {
               "ink": "800",
-              "hex": "#535C00",
-              "p3": "color(display-p3 0.3329 0.3616 0.0127)",
+              "hex": "#4D5E00",
+              "p3": "color(display-p3 0.3159 0.3665 0.0125)",
               "lc": 75.9,
               "passes": true
             }
           },
           "clamped": false,
           "capped": true,
-          "id": "g32.100",
+          "id": "g33.100",
           "alpha": {
             "over": "white",
-            "source": "#C1D500",
-            "alpha": 0.255,
-            "hex": "#EFF4BE",
-            "deltaE": 0.0059
+            "source": "#ADCD00",
+            "alpha": 0.217,
+            "hex": "#EDF4C8",
+            "deltaE": 0.0109
           }
         },
         "150": {
           "oklch": {
-            "L": 0.9202,
-            "C": 0.1012,
-            "h": 116
+            "L": 0.9193,
+            "C": 0.1021,
+            "h": 120
           },
-          "css": "oklch(0.9202 0.1012 116)",
-          "p3": "color(display-p3 0.8906 0.9302 0.6581)",
-          "p3hex": "#E3EDA8",
-          "hex": "#E1EE9F",
+          "css": "oklch(0.9193 0.1021 120)",
+          "p3": "color(display-p3 0.8743 0.9348 0.6649)",
+          "p3hex": "#DFEEAA",
+          "hex": "#DBEFA1",
           "srgbInGamut": true,
           "Y": 0.784,
           "p3rgb": [
-            0.8906,
-            0.9302,
-            0.6581
+            0.8743,
+            0.9348,
+            0.6649
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.352,
+            "nm": 566,
+            "purity": 0.337,
             "complementary": false
           },
           "text": {
@@ -4028,43 +4028,43 @@
             "light": -10,
             "tint": {
               "ink": "850",
-              "hex": "#454D00",
-              "p3": "color(display-p3 0.2782 0.3029 0.0115)",
+              "hex": "#404F00",
+              "p3": "color(display-p3 0.2637 0.3071 0.0113)",
               "lc": 76.1,
               "passes": true
             }
           },
           "clamped": false,
           "capped": true,
-          "id": "g32.150",
+          "id": "g33.150",
           "alpha": {
             "over": "white",
-            "source": "#C1D500",
-            "alpha": 0.422,
-            "hex": "#E5ED93",
-            "deltaE": 0.013
+            "source": "#ADCD00",
+            "alpha": 0.357,
+            "hex": "#E2EDA4",
+            "deltaE": 0.0107
           }
         },
         "200": {
           "oklch": {
-            "L": 0.8899,
-            "C": 0.1339,
-            "h": 116
+            "L": 0.8887,
+            "C": 0.1352,
+            "h": 120
           },
-          "css": "oklch(0.8899 0.1339 116)",
-          "p3": "color(display-p3 0.851 0.8992 0.5332)",
-          "p3hex": "#D9E588",
-          "hex": "#D6E67A",
+          "css": "oklch(0.8887 0.1352 120)",
+          "p3": "color(display-p3 0.8294 0.9051 0.5432)",
+          "p3hex": "#D3E78B",
+          "hex": "#CFE87D",
           "srgbInGamut": true,
           "Y": 0.709,
           "p3rgb": [
-            0.851,
-            0.8992,
-            0.5332
+            0.8294,
+            0.9051,
+            0.5432
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.495,
+            "nm": 566,
+            "purity": 0.475,
             "complementary": false
           },
           "text": {
@@ -4076,43 +4076,43 @@
             "light": -16.1,
             "tint": {
               "ink": "900",
-              "hex": "#373E00",
-              "p3": "color(display-p3 0.2218 0.2422 0.0105)",
+              "hex": "#333F00",
+              "p3": "color(display-p3 0.2098 0.2456 0.0106)",
               "lc": 76.1,
               "passes": true
             }
           },
           "clamped": false,
           "capped": true,
-          "id": "g32.200",
+          "id": "g33.200",
           "alpha": {
             "over": "white",
-            "source": "#C1D500",
-            "alpha": 0.6,
-            "hex": "#DAE666",
-            "deltaE": 0.0184
+            "source": "#ADCD00",
+            "alpha": 0.503,
+            "hex": "#D5E67F",
+            "deltaE": 0.0101
           }
         },
         "250": {
           "oklch": {
-            "L": 0.8589,
-            "C": 0.1662,
-            "h": 116
+            "L": 0.8574,
+            "C": 0.1677,
+            "h": 120
           },
-          "css": "oklch(0.8589 0.1662 116)",
-          "p3": "color(display-p3 0.8115 0.866 0.3959)",
-          "p3hex": "#CFDD65",
-          "hex": "#CCDD4D",
+          "css": "oklch(0.8574 0.1677 120)",
+          "p3": "color(display-p3 0.7846 0.8733 0.4109)",
+          "p3hex": "#C8DF69",
+          "hex": "#C3E052",
           "srgbInGamut": true,
           "Y": 0.6371,
           "p3rgb": [
-            0.8115,
-            0.866,
-            0.3959
+            0.7846,
+            0.8733,
+            0.4109
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.653,
+            "nm": 566,
+            "purity": 0.627,
             "complementary": false
           },
           "text": {
@@ -4124,50 +4124,50 @@
             "light": -22.3,
             "tint": {
               "ink": "950",
-              "hex": "#232700",
-              "p3": "color(display-p3 0.1397 0.154 0.005)",
+              "hex": "#202800",
+              "p3": "color(display-p3 0.1313 0.1565 0.0051)",
               "lc": 76.8,
               "passes": true
             }
           },
           "clamped": false,
           "capped": true,
-          "id": "g32.250",
+          "id": "g33.250",
           "alpha": {
             "over": "white",
-            "source": "#C1D500",
-            "alpha": 0.794,
-            "hex": "#CEDD35",
-            "deltaE": 0.0141
+            "source": "#ADCD00",
+            "alpha": 0.66,
+            "hex": "#C9DE57",
+            "deltaE": 0.0104
           }
         },
         "300": {
           "oklch": {
-            "L": 0.8275,
-            "C": 0.198,
-            "h": 116
+            "L": 0.8257,
+            "C": 0.1998,
+            "h": 120
           },
-          "css": "oklch(0.8275 0.198 116)",
-          "p3": "color(display-p3 0.7724 0.831 0.2205)",
-          "p3hex": "#C5D438",
-          "hex": "#C1D500",
+          "css": "oklch(0.8257 0.1998 120)",
+          "p3": "color(display-p3 0.7403 0.8397 0.2482)",
+          "p3hex": "#BDD63F",
+          "hex": "#B6D700",
           "srgbInGamut": false,
-          "Y": 0.569,
+          "Y": 0.5689,
           "p3rgb": [
-            0.7724,
-            0.831,
-            0.2205
+            0.7403,
+            0.8397,
+            0.2482
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.824,
+            "nm": 566,
+            "purity": 0.795,
             "complementary": false
           },
           "text": {
             "white": -32.1,
-            "black": 75.4,
+            "black": 75.3,
             "best": "black",
-            "bestLc": 75.4,
+            "bestLc": 75.3,
             "dark": 71.4,
             "light": -28.3,
             "tint": {
@@ -4180,35 +4180,35 @@
           },
           "clamped": false,
           "capped": true,
-          "id": "g32.300",
+          "id": "g33.300",
           "alpha": {
             "over": "white",
-            "source": "#C1D500",
-            "alpha": 1,
-            "hex": "#C1D500",
-            "deltaE": 0
+            "source": "#ADCD00",
+            "alpha": 0.825,
+            "hex": "#BBD62D",
+            "deltaE": 0.0152
           }
         },
         "350": {
           "oklch": {
-            "L": 0.7962,
-            "C": 0.195,
-            "h": 116
+            "L": 0.7942,
+            "C": 0.2023,
+            "h": 120
           },
-          "css": "oklch(0.7962 0.195 116)",
-          "p3": "color(display-p3 0.7335 0.7901 0.1822)",
-          "p3hex": "#BBC92E",
-          "hex": "#B8CA00",
+          "css": "oklch(0.7942 0.2023 120)",
+          "p3": "color(display-p3 0.7012 0.7995 0.1817)",
+          "p3hex": "#B3CC2E",
+          "hex": "#ADCD00",
           "srgbInGamut": false,
-          "Y": 0.5032,
+          "Y": 0.5033,
           "p3rgb": [
-            0.7335,
-            0.7901,
-            0.1822
+            0.7012,
+            0.7995,
+            0.1817
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.845,
+            "nm": 566,
+            "purity": 0.841,
             "complementary": false
           },
           "text": {
@@ -4217,46 +4217,46 @@
             "best": "black",
             "bestLc": 69.9,
             "dark": 65.8,
-            "light": -34.4,
+            "light": -34.3,
             "tint": {
               "ink": "black",
               "hex": "#000000",
               "p3": "color(display-p3 0 0 0)",
-              "lc": 69.6,
+              "lc": 69.7,
               "passes": false
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.350",
+          "id": "g33.350",
           "alpha": {
-            "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.793,
-            "hex": "#B8CA00",
-            "deltaE": 0.001
+            "over": "white",
+            "source": "#ADCD00",
+            "alpha": 1,
+            "hex": "#ADCD00",
+            "deltaE": 0
           }
         },
         "400": {
           "oklch": {
-            "L": 0.764,
-            "C": 0.1893,
-            "h": 116
+            "L": 0.7621,
+            "C": 0.1964,
+            "h": 120
           },
-          "css": "oklch(0.764 0.1893 116)",
-          "p3": "color(display-p3 0.6939 0.748 0.1566)",
-          "p3hex": "#B1BF28",
-          "hex": "#AEBF00",
+          "css": "oklch(0.7621 0.1964 120)",
+          "p3": "color(display-p3 0.6629 0.7569 0.1563)",
+          "p3hex": "#A9C128",
+          "hex": "#A3C200",
           "srgbInGamut": false,
-          "Y": 0.4407,
+          "Y": 0.4408,
           "p3rgb": [
-            0.6939,
-            0.748,
-            0.1566
+            0.6629,
+            0.7569,
+            0.1563
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.856,
+            "nm": 566,
+            "purity": 0.852,
             "complementary": false
           },
           "text": {
@@ -4276,35 +4276,35 @@
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.400",
+          "id": "g33.400",
           "alpha": {
             "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.75,
-            "hex": "#AEBF00",
-            "deltaE": 0.0012
+            "source": "#D9FE00",
+            "alpha": 0.761,
+            "hex": "#A5C200",
+            "deltaE": 0.0025
           }
         },
         "450": {
           "oklch": {
-            "L": 0.7309,
-            "C": 0.1824,
-            "h": 116
+            "L": 0.729,
+            "C": 0.1893,
+            "h": 120
           },
-          "css": "oklch(0.7309 0.1824 116)",
-          "p3": "color(display-p3 0.6535 0.7049 0.136)",
-          "p3hex": "#A7B423",
-          "hex": "#A4B400",
+          "css": "oklch(0.729 0.1893 120)",
+          "p3": "color(display-p3 0.6239 0.7134 0.136)",
+          "p3hex": "#9FB623",
+          "hex": "#99B700",
           "srgbInGamut": false,
-          "Y": 0.382,
+          "Y": 0.3821,
           "p3rgb": [
-            0.6535,
-            0.7049,
+            0.6239,
+            0.7134,
             0.136
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.863,
+            "nm": 566,
+            "purity": 0.859,
             "complementary": false
           },
           "text": {
@@ -4318,41 +4318,41 @@
               "ink": "black",
               "hex": "#000000",
               "p3": "color(display-p3 0 0 0)",
-              "lc": 58.5,
+              "lc": 58.6,
               "passes": false
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.450",
+          "id": "g33.450",
           "alpha": {
             "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.707,
-            "hex": "#A4B400",
-            "deltaE": 0.0012
+            "source": "#D9FE00",
+            "alpha": 0.717,
+            "hex": "#9BB600",
+            "deltaE": 0.0027
           }
         },
         "500": {
           "oklch": {
-            "L": 0.6964,
-            "C": 0.1745,
-            "h": 116
+            "L": 0.6947,
+            "C": 0.181,
+            "h": 120
           },
-          "css": "oklch(0.6964 0.1745 116)",
-          "p3": "color(display-p3 0.6121 0.6605 0.1207)",
-          "p3hex": "#9CA81F",
-          "hex": "#99A900",
+          "css": "oklch(0.6947 0.181 120)",
+          "p3": "color(display-p3 0.5841 0.6686 0.1205)",
+          "p3hex": "#95AA1F",
+          "hex": "#90AB00",
           "srgbInGamut": false,
-          "Y": 0.3266,
+          "Y": 0.3267,
           "p3rgb": [
-            0.6121,
-            0.6605,
-            0.1207
+            0.5841,
+            0.6686,
+            0.1205
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.867,
+            "nm": 566,
+            "purity": 0.863,
             "complementary": false
           },
           "text": {
@@ -4372,35 +4372,35 @@
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.500",
+          "id": "g33.500",
           "alpha": {
             "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.662,
-            "hex": "#9AA900",
-            "deltaE": 0.0013
+            "source": "#D9FE00",
+            "alpha": 0.671,
+            "hex": "#91AB00",
+            "deltaE": 0.0028
           }
         },
         "550": {
           "oklch": {
-            "L": 0.6606,
-            "C": 0.1681,
-            "h": 116
+            "L": 0.6589,
+            "C": 0.1744,
+            "h": 120
           },
-          "css": "oklch(0.6606 0.1681 116)",
-          "p3": "color(display-p3 0.5695 0.6151 0.0898)",
-          "p3hex": "#919D17",
-          "hex": "#8E9D00",
+          "css": "oklch(0.6589 0.1744 120)",
+          "p3": "color(display-p3 0.5429 0.6228 0.0896)",
+          "p3hex": "#8A9F17",
+          "hex": "#85A000",
           "srgbInGamut": false,
-          "Y": 0.275,
+          "Y": 0.2751,
           "p3rgb": [
-            0.5695,
-            0.6151,
-            0.0898
+            0.5429,
+            0.6228,
+            0.0896
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.882,
+            "nm": 566,
+            "purity": 0.878,
             "complementary": false
           },
           "text": {
@@ -4409,7 +4409,7 @@
             "best": "white",
             "bestLc": 61.8,
             "dark": 43.6,
-            "light": -58.1,
+            "light": -58,
             "tint": {
               "ink": "white",
               "hex": "#FFFFFF",
@@ -4420,35 +4420,35 @@
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.550",
+          "id": "g33.550",
           "alpha": {
             "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.617,
-            "hex": "#8F9D00",
-            "deltaE": 0.0015
+            "source": "#D9FE00",
+            "alpha": 0.625,
+            "hex": "#879F00",
+            "deltaE": 0.0032
           }
         },
         "600": {
           "oklch": {
-            "L": 0.6232,
-            "C": 0.1606,
-            "h": 116
+            "L": 0.6215,
+            "C": 0.1666,
+            "h": 120
           },
-          "css": "oklch(0.6232 0.1606 116)",
-          "p3": "color(display-p3 0.5256 0.5683 0.0621)",
-          "p3hex": "#869110",
-          "hex": "#839100",
+          "css": "oklch(0.6215 0.1666 120)",
+          "p3": "color(display-p3 0.5006 0.5755 0.0618)",
+          "p3hex": "#809310",
+          "hex": "#7B9300",
           "srgbInGamut": false,
-          "Y": 0.2272,
+          "Y": 0.2273,
           "p3rgb": [
-            0.5256,
-            0.5683,
-            0.0621
+            0.5006,
+            0.5755,
+            0.0618
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.894,
+            "nm": 566,
+            "purity": 0.89,
             "complementary": false
           },
           "text": {
@@ -4468,42 +4468,42 @@
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.600",
+          "id": "g33.600",
           "alpha": {
             "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.57,
-            "hex": "#849100",
-            "deltaE": 0.0016
+            "source": "#D9FE00",
+            "alpha": 0.577,
+            "hex": "#7D9300",
+            "deltaE": 0.0034
           }
         },
         "650": {
           "oklch": {
-            "L": 0.584,
-            "C": 0.1519,
-            "h": 116
+            "L": 0.5824,
+            "C": 0.1576,
+            "h": 120
           },
-          "css": "oklch(0.584 0.1519 116)",
-          "p3": "color(display-p3 0.4804 0.5199 0.0389)",
-          "p3hex": "#7A850A",
-          "hex": "#788500",
+          "css": "oklch(0.5824 0.1576 120)",
+          "p3": "color(display-p3 0.4571 0.5266 0.0384)",
+          "p3hex": "#75860A",
+          "hex": "#708700",
           "srgbInGamut": false,
           "Y": 0.1834,
           "p3rgb": [
-            0.4804,
-            0.5199,
-            0.0389
+            0.4571,
+            0.5266,
+            0.0384
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.903,
+            "nm": 566,
+            "purity": 0.899,
             "complementary": false
           },
           "text": {
-            "white": -73.3,
+            "white": -73.2,
             "black": 36.3,
             "best": "white",
-            "bestLc": 73.3,
+            "bestLc": 73.2,
             "dark": 32.3,
             "light": -69.5,
             "tint": {
@@ -4516,83 +4516,83 @@
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.650",
+          "id": "g33.650",
           "alpha": {
             "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.521,
-            "hex": "#798500",
-            "deltaE": 0.0017
+            "source": "#D9FE00",
+            "alpha": 0.528,
+            "hex": "#728600",
+            "deltaE": 0.0036
           }
         },
         "700": {
           "oklch": {
-            "L": 0.5426,
-            "C": 0.1419,
-            "h": 116
+            "L": 0.5411,
+            "C": 0.1473,
+            "h": 120
           },
-          "css": "oklch(0.5426 0.1419 116)",
-          "p3": "color(display-p3 0.4333 0.4695 0.0231)",
-          "p3hex": "#6E7806",
-          "hex": "#6C7800",
+          "css": "oklch(0.5411 0.1473 120)",
+          "p3": "color(display-p3 0.4119 0.4757 0.0228)",
+          "p3hex": "#697906",
+          "hex": "#657A00",
           "srgbInGamut": false,
           "Y": 0.1435,
           "p3rgb": [
-            0.4333,
-            0.4695,
-            0.0231
+            0.4119,
+            0.4757,
+            0.0228
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.909,
+            "nm": 566,
+            "purity": 0.905,
             "complementary": false
           },
           "text": {
             "white": -78.9,
-            "black": 30.6,
+            "black": 30.7,
             "best": "white",
             "bestLc": 78.9,
             "dark": 26.7,
             "light": -75,
             "tint": {
               "ink": "50",
-              "hex": "#F7FBE5",
-              "p3": "color(display-p3 0.9717 0.9856 0.9048)",
+              "hex": "#F5FCE5",
+              "p3": "color(display-p3 0.9668 0.987 0.9066)",
               "lc": -75,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.700",
+          "id": "g33.700",
           "alpha": {
             "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.47,
-            "hex": "#6D7800",
-            "deltaE": 0.0017
+            "source": "#D9FE00",
+            "alpha": 0.477,
+            "hex": "#677900",
+            "deltaE": 0.0037
           }
         },
         "750": {
           "oklch": {
-            "L": 0.4985,
-            "C": 0.1307,
-            "h": 116
+            "L": 0.4971,
+            "C": 0.1356,
+            "h": 120
           },
-          "css": "oklch(0.4985 0.1307 116)",
-          "p3": "color(display-p3 0.3843 0.4168 0.0155)",
-          "p3hex": "#626A04",
-          "hex": "#606B00",
+          "css": "oklch(0.4971 0.1356 120)",
+          "p3": "color(display-p3 0.365 0.4224 0.0157)",
+          "p3hex": "#5D6C04",
+          "hex": "#596C00",
           "srgbInGamut": false,
           "Y": 0.1078,
           "p3rgb": [
-            0.3843,
-            0.4168,
-            0.0155
+            0.365,
+            0.4224,
+            0.0157
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.911,
+            "nm": 566,
+            "purity": 0.907,
             "complementary": false
           },
           "text": {
@@ -4604,43 +4604,43 @@
             "light": -80.5,
             "tint": {
               "ink": "50",
-              "hex": "#F7FBE5",
-              "p3": "color(display-p3 0.9717 0.9856 0.9048)",
+              "hex": "#F5FCE5",
+              "p3": "color(display-p3 0.9668 0.987 0.9066)",
               "lc": -80.5,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.750",
+          "id": "g33.750",
           "alpha": {
             "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.418,
-            "hex": "#616A00",
-            "deltaE": 0.0018
+            "source": "#D9FE00",
+            "alpha": 0.423,
+            "hex": "#5C6C00",
+            "deltaE": 0.0037
           }
         },
         "800": {
           "oklch": {
-            "L": 0.4512,
-            "C": 0.1181,
-            "h": 116
+            "L": 0.45,
+            "C": 0.1226,
+            "h": 120
           },
-          "css": "oklch(0.4512 0.1181 116)",
-          "p3": "color(display-p3 0.3329 0.3616 0.0127)",
-          "p3hex": "#555C03",
-          "hex": "#535C00",
+          "css": "oklch(0.45 0.1226 120)",
+          "p3": "color(display-p3 0.3159 0.3665 0.0125)",
+          "p3hex": "#515D03",
+          "hex": "#4D5E00",
           "srgbInGamut": false,
           "Y": 0.0766,
           "p3rgb": [
-            0.3329,
-            0.3616,
-            0.0127
+            0.3159,
+            0.3665,
+            0.0125
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.909,
+            "nm": 566,
+            "purity": 0.906,
             "complementary": false
           },
           "text": {
@@ -4649,94 +4649,94 @@
             "best": "white",
             "bestLc": 89.7,
             "dark": 15.3,
-            "light": -85.9,
+            "light": -85.8,
             "tint": {
               "ink": "100",
-              "hex": "#ECF5C2",
-              "p3": "color(display-p3 0.9308 0.9592 0.78)",
+              "hex": "#E8F6C3",
+              "p3": "color(display-p3 0.9199 0.9623 0.7842)",
               "lc": -79.8,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.800",
+          "id": "g33.800",
           "alpha": {
             "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.362,
-            "hex": "#545C00",
-            "deltaE": 0.0018
+            "source": "#D9FE00",
+            "alpha": 0.367,
+            "hex": "#505D00",
+            "deltaE": 0.0036
           }
         },
         "850": {
           "oklch": {
-            "L": 0.3997,
-            "C": 0.1041,
-            "h": 116
+            "L": 0.3986,
+            "C": 0.1081,
+            "h": 120
           },
-          "css": "oklch(0.3997 0.1041 116)",
-          "p3": "color(display-p3 0.2782 0.3029 0.0115)",
-          "p3hex": "#474D03",
-          "hex": "#454D00",
+          "css": "oklch(0.3986 0.1081 120)",
+          "p3": "color(display-p3 0.2637 0.3071 0.0113)",
+          "p3hex": "#434E03",
+          "hex": "#404F00",
           "srgbInGamut": false,
           "Y": 0.05,
           "p3rgb": [
-            0.2782,
-            0.3029,
-            0.0115
+            0.2637,
+            0.3071,
+            0.0113
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.905,
+            "nm": 566,
+            "purity": 0.901,
             "complementary": false
           },
           "text": {
-            "white": -95,
+            "white": -94.9,
             "black": 13.4,
             "best": "white",
-            "bestLc": 95,
+            "bestLc": 94.9,
             "dark": 9.5,
             "light": -91,
             "tint": {
               "ink": "150",
-              "hex": "#E1EE9F",
-              "p3": "color(display-p3 0.8906 0.9302 0.6581)",
+              "hex": "#DBEFA1",
+              "p3": "color(display-p3 0.8743 0.9348 0.6649)",
               "lc": -79.1,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.850",
+          "id": "g33.850",
           "alpha": {
             "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.303,
-            "hex": "#464D00",
-            "deltaE": 0.0018
+            "source": "#D9FE00",
+            "alpha": 0.307,
+            "hex": "#434E00",
+            "deltaE": 0.0036
           }
         },
         "900": {
           "oklch": {
-            "L": 0.3445,
-            "C": 0.089,
-            "h": 116
+            "L": 0.3436,
+            "C": 0.0923,
+            "h": 120
           },
-          "css": "oklch(0.3445 0.089 116)",
-          "p3": "color(display-p3 0.2218 0.2422 0.0105)",
-          "p3hex": "#393E03",
-          "hex": "#373E00",
+          "css": "oklch(0.3436 0.0923 120)",
+          "p3": "color(display-p3 0.2098 0.2456 0.0106)",
+          "p3hex": "#363F03",
+          "hex": "#333F00",
           "srgbInGamut": false,
           "Y": 0.0292,
           "p3rgb": [
-            0.2218,
-            0.2422,
-            0.0105
+            0.2098,
+            0.2456,
+            0.0106
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.896,
+            "nm": 566,
+            "purity": 0.892,
             "complementary": false
           },
           "text": {
@@ -4748,43 +4748,43 @@
             "light": -95.8,
             "tint": {
               "ink": "200",
-              "hex": "#D6E67A",
-              "p3": "color(display-p3 0.851 0.8992 0.5332)",
-              "lc": -78,
+              "hex": "#CFE87D",
+              "p3": "color(display-p3 0.8294 0.9051 0.5432)",
+              "lc": -77.9,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.900",
+          "id": "g33.900",
           "alpha": {
             "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.242,
-            "hex": "#383E00",
-            "deltaE": 0.0018
+            "source": "#D9FE00",
+            "alpha": 0.246,
+            "hex": "#353E00",
+            "deltaE": 0.0035
           }
         },
         "950": {
           "oklch": {
-            "L": 0.26,
-            "C": 0.0669,
-            "h": 116
+            "L": 0.2594,
+            "C": 0.0694,
+            "h": 120
           },
-          "css": "oklch(0.26 0.0669 116)",
-          "p3": "color(display-p3 0.1397 0.154 0.005)",
-          "p3hex": "#242701",
-          "hex": "#232700",
+          "css": "oklch(0.2594 0.0694 120)",
+          "p3": "color(display-p3 0.1313 0.1565 0.0051)",
+          "p3hex": "#212801",
+          "hex": "#202800",
           "srgbInGamut": false,
           "Y": 0.0098,
           "p3rgb": [
-            0.1397,
-            0.154,
-            0.005
+            0.1313,
+            0.1565,
+            0.0051
           ],
           "wavelength": {
-            "nm": 568,
-            "purity": 0.892,
+            "nm": 566,
+            "purity": 0.888,
             "complementary": false
           },
           "text": {
@@ -4796,21 +4796,21 @@
             "light": -101,
             "tint": {
               "ink": "250",
-              "hex": "#CCDD4D",
-              "p3": "color(display-p3 0.8115 0.866 0.3959)",
+              "hex": "#C3E052",
+              "p3": "color(display-p3 0.7846 0.8733 0.4109)",
               "lc": -77.1,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "g32.950",
+          "id": "g33.950",
           "alpha": {
             "over": "black",
-            "source": "#E9FF00",
-            "alpha": 0.154,
-            "hex": "#242700",
-            "deltaE": 0.0019
+            "source": "#D9FE00",
+            "alpha": 0.156,
+            "hex": "#222800",
+            "deltaE": 0.0036
           }
         }
       }
@@ -10479,7 +10479,7 @@
         }
       }
     },
-    "cobalt": {
+    "blue": {
       "hue": 246,
       "hueShift": -2.6,
       "saturation": 1.009,
@@ -11423,7 +11423,7 @@
         }
       }
     },
-    "blue": {
+    "cobalt": {
       "hue": 259.82,
       "hueShift": 0,
       "saturation": 0.997,
@@ -13312,54 +13312,54 @@
       }
     },
     "iris": {
-      "hue": 277.12,
+      "hue": 281.02,
       "hueShift": 0,
-      "saturation": 1.002,
+      "saturation": 1.009,
       "chromaScale": 1,
       "envelope": {
-        "light": 1.002,
-        "dark": 0.896
+        "light": 1.009,
+        "dark": 0.922
       },
-      "bend": 2.1,
-      "peakChroma": 0.2673,
-      "code": "b77",
+      "bend": 1.5,
+      "peakChroma": 0.267,
+      "code": "b78",
       "natural": {
-        "L": 0.494,
-        "C": 0.3087,
+        "L": 0.504,
+        "C": 0.3067,
         "step": 800,
         "cuspStep": 800
       },
       "alphaPivot": 800,
       "wavelength": {
-        "nm": 466,
-        "purity": 0.485,
+        "nm": 464,
+        "purity": 0.475,
         "complementary": false
       },
       "band": "blue",
       "wavelengthRange": [
-        460,
-        471
+        457,
+        469
       ],
       "steps": {
         "50": {
           "oklch": {
-            "L": 0.9822,
-            "C": 0.0076,
-            "h": 277.12
+            "L": 0.9823,
+            "C": 0.0078,
+            "h": 281.02
           },
-          "css": "oklch(0.9822 0.0076 277.12)",
-          "p3": "color(display-p3 0.972 0.9755 0.9959)",
+          "css": "oklch(0.9823 0.0078 281.02)",
+          "p3": "color(display-p3 0.973 0.9751 0.9961)",
           "p3hex": "#F8F9FE",
-          "hex": "#F8F9FE",
+          "hex": "#F8F9FF",
           "srgbInGamut": true,
           "Y": 0.9441,
           "p3rgb": [
-            0.972,
-            0.9755,
-            0.9959
+            0.973,
+            0.9751,
+            0.9961
           ],
           "wavelength": {
-            "nm": 471,
+            "nm": 469,
             "purity": 0.021,
             "complementary": false
           },
@@ -13368,47 +13368,47 @@
             "black": 102.4,
             "best": "black",
             "bestLc": 102.4,
-            "dark": 98.2,
+            "dark": 98.1,
             "light": 0,
             "tint": {
               "ink": "800",
-              "hex": "#4D2AF0",
-              "p3": "color(display-p3 0.2844 0.1697 0.9051)",
+              "hex": "#5724EE",
+              "p3": "color(display-p3 0.3173 0.1538 0.8986)",
               "lc": 80,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.050",
+          "id": "b78.050",
           "alpha": {
             "over": "white",
-            "source": "#4B2BF1",
-            "alpha": 0.032,
-            "hex": "#F9F8FF",
+            "source": "#5625EF",
+            "alpha": 0.031,
+            "hex": "#FAF8FE",
             "deltaE": 0.0024
           }
         },
         "100": {
           "oklch": {
-            "L": 0.9549,
-            "C": 0.0204,
-            "h": 277.12
+            "L": 0.9551,
+            "C": 0.0208,
+            "h": 281.02
           },
-          "css": "oklch(0.9549 0.0204 277.12)",
-          "p3": "color(display-p3 0.9286 0.9377 0.9919)",
-          "p3hex": "#EDEFFD",
-          "hex": "#ECEFFE",
+          "css": "oklch(0.9551 0.0208 281.02)",
+          "p3": "color(display-p3 0.9315 0.9367 0.9923)",
+          "p3hex": "#EEEFFD",
+          "hex": "#EDEFFE",
           "srgbInGamut": true,
           "Y": 0.8622,
           "p3rgb": [
-            0.9286,
-            0.9377,
-            0.9919
+            0.9315,
+            0.9367,
+            0.9923
           ],
           "wavelength": {
-            "nm": 471,
-            "purity": 0.057,
+            "nm": 468,
+            "purity": 0.056,
             "complementary": false
           },
           "text": {
@@ -13420,43 +13420,43 @@
             "light": 0,
             "tint": {
               "ink": "850",
-              "hex": "#4027C6",
-              "p3": "color(display-p3 0.238 0.1566 0.7459)",
-              "lc": 80.5,
+              "hex": "#4823C5",
+              "p3": "color(display-p3 0.2645 0.1439 0.7424)",
+              "lc": 80.4,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.100",
+          "id": "b78.100",
           "alpha": {
             "over": "white",
-            "source": "#4B2BF1",
+            "source": "#5625EF",
             "alpha": 0.08,
-            "hex": "#F1EEFE",
+            "hex": "#F2EEFE",
             "deltaE": 0.006
           }
         },
         "150": {
           "oklch": {
-            "L": 0.9271,
-            "C": 0.0346,
-            "h": 277.12
+            "L": 0.9274,
+            "C": 0.0352,
+            "h": 281.02
           },
-          "css": "oklch(0.9271 0.0346 277.12)",
-          "p3": "color(display-p3 0.8841 0.899 0.99)",
-          "p3hex": "#E1E5FC",
-          "hex": "#E1E5FF",
+          "css": "oklch(0.9274 0.0352 281.02)",
+          "p3": "color(display-p3 0.8891 0.8973 0.9906)",
+          "p3hex": "#E3E5FD",
+          "hex": "#E2E5FF",
           "srgbInGamut": true,
           "Y": 0.7835,
           "p3rgb": [
-            0.8841,
-            0.899,
-            0.99
+            0.8891,
+            0.8973,
+            0.9906
           ],
           "wavelength": {
-            "nm": 471,
-            "purity": 0.098,
+            "nm": 468,
+            "purity": 0.096,
             "complementary": false
           },
           "text": {
@@ -13468,43 +13468,43 @@
             "light": -10,
             "tint": {
               "ink": "850",
-              "hex": "#4027C6",
-              "p3": "color(display-p3 0.238 0.1566 0.7459)",
+              "hex": "#4823C5",
+              "p3": "color(display-p3 0.2645 0.1439 0.7424)",
               "lc": 75,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.150",
+          "id": "b78.150",
           "alpha": {
             "over": "white",
-            "source": "#4B2BF1",
-            "alpha": 0.13,
-            "hex": "#E8E3FD",
+            "source": "#5625EF",
+            "alpha": 0.129,
+            "hex": "#E9E3FD",
             "deltaE": 0.0097
           }
         },
         "200": {
           "oklch": {
-            "L": 0.8989,
-            "C": 0.05,
-            "h": 277.12
+            "L": 0.8993,
+            "C": 0.0509,
+            "h": 281.02
           },
-          "css": "oklch(0.8989 0.05 277.12)",
-          "p3": "color(display-p3 0.8388 0.8594 0.9898)",
-          "p3hex": "#D6DBFC",
-          "hex": "#D5DBFF",
+          "css": "oklch(0.8993 0.0509 281.02)",
+          "p3": "color(display-p3 0.846 0.8569 0.9907)",
+          "p3hex": "#D8DBFD",
+          "hex": "#D7DBFF",
           "srgbInGamut": true,
           "Y": 0.7083,
           "p3rgb": [
-            0.8388,
-            0.8594,
-            0.9898
+            0.846,
+            0.8569,
+            0.9907
           ],
           "wavelength": {
-            "nm": 470,
-            "purity": 0.143,
+            "nm": 467,
+            "purity": 0.14,
             "complementary": false
           },
           "text": {
@@ -13512,95 +13512,95 @@
             "black": 86,
             "best": "black",
             "bestLc": 86,
-            "dark": 81.8,
+            "dark": 81.7,
             "light": -16.2,
             "tint": {
               "ink": "900",
-              "hex": "#33229C",
-              "p3": "color(display-p3 0.1899 0.1346 0.5888)",
+              "hex": "#391F9C",
+              "p3": "color(display-p3 0.2102 0.1249 0.5875)",
               "lc": 75.2,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.200",
+          "id": "b78.200",
           "alpha": {
             "over": "white",
-            "source": "#4B2BF1",
-            "alpha": 0.18,
-            "hex": "#DFD9FC",
-            "deltaE": 0.0135
+            "source": "#5625EF",
+            "alpha": 0.179,
+            "hex": "#E1D8FC",
+            "deltaE": 0.0134
           }
         },
         "250": {
           "oklch": {
-            "L": 0.8698,
-            "C": 0.0666,
-            "h": 277.12
+            "L": 0.8704,
+            "C": 0.0678,
+            "h": 281.02
           },
-          "css": "oklch(0.8698 0.0666 277.12)",
-          "p3": "color(display-p3 0.7925 0.8183 0.9907)",
-          "p3hex": "#CAD1FD",
-          "hex": "#C9D1FF",
+          "css": "oklch(0.8704 0.0678 281.02)",
+          "p3": "color(display-p3 0.802 0.815 0.992)",
+          "p3hex": "#CDD0FD",
+          "hex": "#CCD0FF",
           "srgbInGamut": false,
           "Y": 0.636,
           "p3rgb": [
-            0.7925,
-            0.8183,
-            0.9907
+            0.802,
+            0.815,
+            0.992
           ],
           "wavelength": {
-            "nm": 470,
-            "purity": 0.192,
+            "nm": 467,
+            "purity": 0.189,
             "complementary": false
           },
           "text": {
-            "white": -26.4,
+            "white": -26.5,
             "black": 80.4,
             "best": "black",
             "bestLc": 80.4,
-            "dark": 76.3,
+            "dark": 76.2,
             "light": -22.4,
             "tint": {
               "ink": "950",
-              "hex": "#201665",
-              "p3": "color(display-p3 0.1193 0.0883 0.3795)",
-              "lc": 76.3,
+              "hex": "#241465",
+              "p3": "color(display-p3 0.132 0.0819 0.3801)",
+              "lc": 76.2,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.250",
+          "id": "b78.250",
           "alpha": {
             "over": "white",
-            "source": "#4B2BF1",
-            "alpha": 0.233,
-            "hex": "#D5CEFC",
-            "deltaE": 0.0174
+            "source": "#5625EF",
+            "alpha": 0.231,
+            "hex": "#D8CDFB",
+            "deltaE": 0.0172
           }
         },
         "300": {
           "oklch": {
-            "L": 0.8402,
-            "C": 0.0843,
-            "h": 277.12
+            "L": 0.841,
+            "C": 0.0857,
+            "h": 281.02
           },
-          "css": "oklch(0.8402 0.0843 277.12)",
-          "p3": "color(display-p3 0.7454 0.7759 0.9927)",
-          "p3hex": "#BEC6FD",
-          "hex": "#BCC6FF",
+          "css": "oklch(0.841 0.0857 281.02)",
+          "p3": "color(display-p3 0.7575 0.7718 0.9941)",
+          "p3hex": "#C1C5FD",
+          "hex": "#C0C5FF",
           "srgbInGamut": false,
           "Y": 0.5672,
           "p3rgb": [
-            0.7454,
-            0.7759,
-            0.9927
+            0.7575,
+            0.7718,
+            0.9941
           ],
           "wavelength": {
-            "nm": 470,
-            "purity": 0.245,
+            "nm": 466,
+            "purity": 0.242,
             "complementary": false
           },
           "text": {
@@ -13608,7 +13608,7 @@
             "black": 74.9,
             "best": "black",
             "bestLc": 74.9,
-            "dark": 70.8,
+            "dark": 70.7,
             "light": -28.4,
             "tint": {
               "ink": "black",
@@ -13620,42 +13620,42 @@
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.300",
+          "id": "b78.300",
           "alpha": {
             "over": "white",
-            "source": "#4B2BF1",
-            "alpha": 0.286,
-            "hex": "#CBC2FB",
-            "deltaE": 0.0212
+            "source": "#5625EF",
+            "alpha": 0.284,
+            "hex": "#CFC1FA",
+            "deltaE": 0.0207
           }
         },
         "350": {
           "oklch": {
-            "L": 0.8098,
-            "C": 0.103,
-            "h": 277.12
+            "L": 0.8108,
+            "C": 0.1046,
+            "h": 281.02
           },
-          "css": "oklch(0.8098 0.103 277.12)",
-          "p3": "color(display-p3 0.6976 0.7317 0.995)",
-          "p3hex": "#B2BBFE",
-          "hex": "#B0BBFF",
+          "css": "oklch(0.8108 0.1046 281.02)",
+          "p3": "color(display-p3 0.7124 0.7267 0.9966)",
+          "p3hex": "#B6B9FE",
+          "hex": "#B5B9FF",
           "srgbInGamut": false,
           "Y": 0.5017,
           "p3rgb": [
-            0.6976,
-            0.7317,
-            0.995
+            0.7124,
+            0.7267,
+            0.9966
           ],
           "wavelength": {
-            "nm": 469,
-            "purity": 0.302,
+            "nm": 466,
+            "purity": 0.297,
             "complementary": false
           },
           "text": {
             "white": -38.8,
-            "black": 69.3,
+            "black": 69.2,
             "best": "black",
-            "bestLc": 69.3,
+            "bestLc": 69.2,
             "dark": 65.2,
             "light": -34.5,
             "tint": {
@@ -13668,35 +13668,35 @@
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.350",
+          "id": "b78.350",
           "alpha": {
             "over": "white",
-            "source": "#4B2BF1",
-            "alpha": 0.342,
-            "hex": "#C1B6FA",
-            "deltaE": 0.0247
+            "source": "#5625EF",
+            "alpha": 0.339,
+            "hex": "#C6B5FA",
+            "deltaE": 0.0242
           }
         },
         "400": {
           "oklch": {
-            "L": 0.7787,
-            "C": 0.1225,
-            "h": 277.12
+            "L": 0.7798,
+            "C": 0.1245,
+            "h": 281.02
           },
-          "css": "oklch(0.7787 0.1225 277.12)",
-          "p3": "color(display-p3 0.6492 0.6856 0.9974)",
-          "p3hex": "#A6AFFE",
-          "hex": "#A3AFFF",
+          "css": "oklch(0.7798 0.1245 281.02)",
+          "p3": "color(display-p3 0.6669 0.6797 0.9993)",
+          "p3hex": "#AAADFF",
+          "hex": "#A9ADFF",
           "srgbInGamut": false,
           "Y": 0.4396,
           "p3rgb": [
-            0.6492,
-            0.6856,
-            0.9974
+            0.6669,
+            0.6797,
+            0.9993
           ],
           "wavelength": {
-            "nm": 468,
-            "purity": 0.361,
+            "nm": 465,
+            "purity": 0.356,
             "complementary": false
           },
           "text": {
@@ -13716,35 +13716,35 @@
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.400",
+          "id": "b78.400",
           "alpha": {
             "over": "white",
-            "source": "#4B2BF1",
-            "alpha": 0.399,
-            "hex": "#B7AAF9",
-            "deltaE": 0.028
+            "source": "#5625EF",
+            "alpha": 0.397,
+            "hex": "#BCA9F9",
+            "deltaE": 0.0273
           }
         },
         "450": {
           "oklch": {
-            "L": 0.7468,
-            "C": 0.1427,
-            "h": 277.12
+            "L": 0.7481,
+            "C": 0.1443,
+            "h": 281.02
           },
-          "css": "oklch(0.7468 0.1427 277.12)",
-          "p3": "color(display-p3 0.6006 0.6374 0.9995)",
-          "p3hex": "#99A3FF",
-          "hex": "#97A3FF",
+          "css": "oklch(0.7481 0.1443 281.02)",
+          "p3": "color(display-p3 0.6214 0.6307 1)",
+          "p3hex": "#9EA1FF",
+          "hex": "#9EA1FF",
           "srgbInGamut": false,
-          "Y": 0.3813,
+          "Y": 0.3812,
           "p3rgb": [
-            0.6006,
-            0.6374,
-            0.9995
+            0.6214,
+            0.6307,
+            1
           ],
           "wavelength": {
-            "nm": 467,
-            "purity": 0.423,
+            "nm": 464,
+            "purity": 0.415,
             "complementary": false
           },
           "text": {
@@ -13762,37 +13762,37 @@
               "passes": false
             }
           },
-          "clamped": false,
+          "clamped": true,
           "capped": false,
-          "id": "b77.450",
+          "id": "b78.450",
           "alpha": {
             "over": "white",
-            "source": "#4B2BF1",
-            "alpha": 0.459,
-            "hex": "#AC9EF8",
-            "deltaE": 0.0308
+            "source": "#5625EF",
+            "alpha": 0.455,
+            "hex": "#B29CF8",
+            "deltaE": 0.03
           }
         },
         "500": {
           "oklch": {
-            "L": 0.7139,
-            "C": 0.1632,
-            "h": 277.12
+            "L": 0.7154,
+            "C": 0.1647,
+            "h": 281.02
           },
-          "css": "oklch(0.7139 0.1632 277.12)",
-          "p3": "color(display-p3 0.5519 0.5865 0.9999)",
-          "p3hex": "#8D96FF",
-          "hex": "#8B96FF",
+          "css": "oklch(0.7154 0.1647 281.02)",
+          "p3": "color(display-p3 0.5759 0.5789 0.9999)",
+          "p3hex": "#9394FF",
+          "hex": "#9394FF",
           "srgbInGamut": false,
           "Y": 0.3265,
           "p3rgb": [
-            0.5519,
-            0.5865,
+            0.5759,
+            0.5789,
             0.9999
           ],
           "wavelength": {
-            "nm": 466,
-            "purity": 0.485,
+            "nm": 464,
+            "purity": 0.475,
             "complementary": false
           },
           "text": {
@@ -13812,43 +13812,43 @@
           },
           "clamped": true,
           "capped": false,
-          "id": "b77.500",
+          "id": "b78.500",
           "alpha": {
             "over": "white",
-            "source": "#4B2BF1",
-            "alpha": 0.521,
-            "hex": "#A191F7",
-            "deltaE": 0.033
+            "source": "#5625EF",
+            "alpha": 0.517,
+            "hex": "#A88FF7",
+            "deltaE": 0.0321
           }
         },
         "550": {
           "oklch": {
-            "L": 0.68,
-            "C": 0.1833,
-            "h": 277.17
+            "L": 0.6817,
+            "C": 0.1863,
+            "h": 281.05
           },
-          "css": "oklch(0.68 0.1833 277.17)",
-          "p3": "color(display-p3 0.504 0.5327 0.997)",
-          "p3hex": "#8188FE",
-          "hex": "#7F88FF",
+          "css": "oklch(0.6817 0.1863 281.05)",
+          "p3": "color(display-p3 0.5305 0.5234 0.9999)",
+          "p3hex": "#8785FF",
+          "hex": "#8885FF",
           "srgbInGamut": false,
           "Y": 0.2755,
           "p3rgb": [
-            0.504,
-            0.5327,
-            0.997
+            0.5305,
+            0.5234,
+            0.9999
           ],
           "wavelength": {
-            "nm": 465,
-            "purity": 0.546,
+            "nm": 463,
+            "purity": 0.538,
             "complementary": false
           },
           "text": {
             "white": -62.6,
-            "black": 46.9,
+            "black": 46.8,
             "best": "white",
             "bestLc": 62.6,
-            "dark": 43.2,
+            "dark": 43.1,
             "light": -58,
             "tint": {
               "ink": "white",
@@ -13858,44 +13858,44 @@
               "passes": false
             }
           },
-          "clamped": false,
+          "clamped": true,
           "capped": false,
-          "id": "b77.550",
+          "id": "b78.550",
           "alpha": {
             "over": "white",
-            "source": "#4B2BF1",
-            "alpha": 0.585,
-            "hex": "#9683F7",
-            "deltaE": 0.0343
+            "source": "#5625EF",
+            "alpha": 0.581,
+            "hex": "#9D80F6",
+            "deltaE": 0.0334
           }
         },
         "600": {
           "oklch": {
-            "L": 0.6449,
-            "C": 0.2029,
-            "h": 277.26
+            "L": 0.6469,
+            "C": 0.2068,
+            "h": 281.12
           },
-          "css": "oklch(0.6449 0.2029 277.26)",
-          "p3": "color(display-p3 0.457 0.4751 0.9908)",
-          "p3hex": "#7579FD",
-          "hex": "#7379FF",
+          "css": "oklch(0.6469 0.2068 281.12)",
+          "p3": "color(display-p3 0.4861 0.4641 0.9952)",
+          "p3hex": "#7C76FE",
+          "hex": "#7D76FF",
           "srgbInGamut": false,
-          "Y": 0.2284,
+          "Y": 0.2285,
           "p3rgb": [
-            0.457,
-            0.4751,
-            0.9908
+            0.4861,
+            0.4641,
+            0.9952
           ],
           "wavelength": {
-            "nm": 464,
-            "purity": 0.605,
+            "nm": 462,
+            "purity": 0.598,
             "complementary": false
           },
           "text": {
-            "white": -68.2,
-            "black": 41.4,
+            "white": -68.3,
+            "black": 41.3,
             "best": "white",
-            "bestLc": 68.2,
+            "bestLc": 68.3,
             "dark": 37.6,
             "light": -63.6,
             "tint": {
@@ -13908,92 +13908,92 @@
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.600",
+          "id": "b78.600",
           "alpha": {
             "over": "white",
-            "source": "#4B2BF1",
-            "alpha": 0.652,
-            "hex": "#8A75F6",
-            "deltaE": 0.0347
+            "source": "#5625EF",
+            "alpha": 0.649,
+            "hex": "#9172F4",
+            "deltaE": 0.0339
           }
         },
         "650": {
           "oklch": {
-            "L": 0.6086,
-            "C": 0.2223,
-            "h": 277.4
+            "L": 0.6108,
+            "C": 0.2269,
+            "h": 281.22
           },
-          "css": "oklch(0.6086 0.2223 277.4)",
-          "p3": "color(display-p3 0.4112 0.4125 0.9814)",
-          "p3hex": "#6969FA",
-          "hex": "#6969FF",
+          "css": "oklch(0.6108 0.2269 281.22)",
+          "p3": "color(display-p3 0.4427 0.3994 0.9871)",
+          "p3hex": "#7166FC",
+          "hex": "#7365FF",
           "srgbInGamut": false,
-          "Y": 0.1855,
+          "Y": 0.1857,
           "p3rgb": [
-            0.4112,
-            0.4125,
-            0.9814
+            0.4427,
+            0.3994,
+            0.9871
           ],
           "wavelength": {
-            "nm": 463,
-            "purity": 0.664,
+            "nm": 461,
+            "purity": 0.656,
             "complementary": false
           },
           "text": {
-            "white": -73.5,
-            "black": 36.1,
+            "white": -73.7,
+            "black": 35.9,
             "best": "white",
-            "bestLc": 73.5,
+            "bestLc": 73.7,
             "dark": 32.2,
-            "light": -69.2,
+            "light": -69.1,
             "tint": {
               "ink": "white",
               "hex": "#FFFFFF",
               "p3": "color(display-p3 1 1 1)",
-              "lc": -73.2,
+              "lc": -73.1,
               "passes": false
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.650",
+          "id": "b78.650",
           "alpha": {
             "over": "white",
-            "source": "#4C2BF0",
-            "alpha": 0.722,
-            "hex": "#7D66F4",
-            "deltaE": 0.0338
+            "source": "#5625EF",
+            "alpha": 0.72,
+            "hex": "#8562F3",
+            "deltaE": 0.0333
           }
         },
         "700": {
           "oklch": {
-            "L": 0.5706,
-            "C": 0.2412,
-            "h": 277.56
+            "L": 0.5731,
+            "C": 0.2467,
+            "h": 281.34
           },
-          "css": "oklch(0.5706 0.2412 277.56)",
-          "p3": "color(display-p3 0.3669 0.3424 0.9681)",
-          "p3hex": "#5E57F7",
-          "hex": "#5F57FF",
-          "srgbInGamut": true,
-          "Y": 0.1468,
+          "css": "oklch(0.5731 0.2467 281.34)",
+          "p3": "color(display-p3 0.4004 0.3262 0.9752)",
+          "p3hex": "#6653F9",
+          "hex": "#6A52FF",
+          "srgbInGamut": false,
+          "Y": 0.1471,
           "p3rgb": [
-            0.3669,
-            0.3424,
-            0.9681
+            0.4004,
+            0.3262,
+            0.9752
           ],
           "wavelength": {
-            "nm": 462,
-            "purity": 0.721,
+            "nm": 460,
+            "purity": 0.713,
             "complementary": false
           },
           "text": {
-            "white": -78.6,
-            "black": 30.9,
+            "white": -78.8,
+            "black": 30.7,
             "best": "white",
-            "bestLc": 78.6,
+            "bestLc": 78.8,
             "dark": 26.7,
-            "light": -74.6,
+            "light": -74.5,
             "tint": {
               "ink": "white",
               "hex": "#FFFFFF",
@@ -14004,253 +14004,253 @@
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.700",
+          "id": "b78.700",
           "alpha": {
             "over": "white",
-            "source": "#4C2AF0",
-            "alpha": 0.798,
-            "hex": "#7055F3",
-            "deltaE": 0.0315
+            "source": "#5625EF",
+            "alpha": 0.797,
+            "hex": "#7951F2",
+            "deltaE": 0.0314
           }
         },
         "750": {
           "oklch": {
-            "L": 0.5309,
-            "C": 0.2595,
-            "h": 277.77
+            "L": 0.5337,
+            "C": 0.2659,
+            "h": 281.48
           },
-          "css": "oklch(0.5309 0.2595 277.77)",
-          "p3": "color(display-p3 0.3247 0.26 0.9502)",
-          "p3hex": "#5342F2",
-          "hex": "#5641FC",
+          "css": "oklch(0.5337 0.2659 281.48)",
+          "p3": "color(display-p3 0.3597 0.2377 0.959)",
+          "p3hex": "#5C3DF5",
+          "hex": "#613BFE",
           "srgbInGamut": true,
-          "Y": 0.1128,
+          "Y": 0.1134,
           "p3rgb": [
-            0.3247,
-            0.26,
-            0.9502
+            0.3597,
+            0.2377,
+            0.959
           ],
           "wavelength": {
-            "nm": 461,
-            "purity": 0.776,
+            "nm": 458,
+            "purity": 0.77,
             "complementary": false
           },
           "text": {
-            "white": -83.7,
-            "black": 25.7,
+            "white": -83.5,
+            "black": 25.8,
             "best": "white",
-            "bestLc": 83.7,
+            "bestLc": 83.5,
             "dark": 21.4,
-            "light": -79.7,
+            "light": -79.6,
             "tint": {
               "ink": "50",
-              "hex": "#F8F9FE",
-              "p3": "color(display-p3 0.972 0.9755 0.9959)",
-              "lc": -79.7,
+              "hex": "#F8F9FF",
+              "p3": "color(display-p3 0.973 0.9751 0.9961)",
+              "lc": -79.6,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.750",
+          "id": "b78.750",
           "alpha": {
             "over": "white",
-            "source": "#4D2AF0",
-            "alpha": 0.887,
-            "hex": "#6142F2",
-            "deltaE": 0.0232
+            "source": "#5725EF",
+            "alpha": 0.884,
+            "hex": "#6A3EF0",
+            "deltaE": 0.0271
           }
         },
         "800": {
           "oklch": {
-            "L": 0.4871,
-            "C": 0.2673,
-            "h": 278.02
+            "L": 0.4886,
+            "C": 0.267,
+            "h": 281.66
           },
-          "css": "oklch(0.4871 0.2673 278.02)",
-          "p3": "color(display-p3 0.2844 0.1697 0.9051)",
-          "p3hex": "#492BE7",
-          "hex": "#4D2AF0",
+          "css": "oklch(0.4886 0.267 281.66)",
+          "p3": "color(display-p3 0.3173 0.1538 0.8986)",
+          "p3hex": "#5127E5",
+          "hex": "#5724EE",
           "srgbInGamut": true,
-          "Y": 0.0834,
+          "Y": 0.0836,
           "p3rgb": [
-            0.2844,
-            0.1697,
-            0.9051
+            0.3173,
+            0.1538,
+            0.8986
           ],
           "wavelength": {
-            "nm": 460,
-            "purity": 0.817,
+            "nm": 457,
+            "purity": 0.805,
             "complementary": false
           },
           "text": {
             "white": -88.5,
-            "black": 20.5,
+            "black": 20.6,
             "best": "white",
             "bestLc": 88.5,
-            "dark": 16.1,
+            "dark": 16.2,
             "light": -84.6,
             "tint": {
               "ink": "100",
-              "hex": "#ECEFFE",
-              "p3": "color(display-p3 0.9286 0.9377 0.9919)",
+              "hex": "#EDEFFE",
+              "p3": "color(display-p3 0.9315 0.9367 0.9923)",
               "lc": -78.6,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.800",
+          "id": "b78.800",
           "alpha": {
             "over": "white",
-            "source": "#4D2AF0",
+            "source": "#5724EE",
             "alpha": 1,
-            "hex": "#4D2AF0",
+            "hex": "#5724EE",
             "deltaE": 0
           }
         },
         "850": {
           "oklch": {
-            "L": 0.4293,
-            "C": 0.226,
-            "h": 278.32
+            "L": 0.4307,
+            "C": 0.2265,
+            "h": 281.87
           },
-          "css": "oklch(0.4293 0.226 278.32)",
-          "p3": "color(display-p3 0.238 0.1566 0.7459)",
-          "p3hex": "#3D28BE",
-          "hex": "#4027C6",
+          "css": "oklch(0.4307 0.2265 281.87)",
+          "p3": "color(display-p3 0.2645 0.1439 0.7424)",
+          "p3hex": "#4325BD",
+          "hex": "#4823C5",
           "srgbInGamut": true,
-          "Y": 0.0546,
+          "Y": 0.0548,
           "p3rgb": [
-            0.238,
-            0.1566,
-            0.7459
+            0.2645,
+            0.1439,
+            0.7424
           ],
           "wavelength": {
-            "nm": 460,
-            "purity": 0.801,
+            "nm": 457,
+            "purity": 0.789,
             "complementary": false
           },
           "text": {
             "white": -94,
-            "black": 14.5,
+            "black": 14.6,
             "best": "white",
             "bestLc": 94,
             "dark": 10.2,
-            "light": -90.1,
+            "light": -90,
             "tint": {
               "ink": "150",
-              "hex": "#E1E5FF",
-              "p3": "color(display-p3 0.8841 0.899 0.99)",
-              "lc": -78.1,
+              "hex": "#E2E5FF",
+              "p3": "color(display-p3 0.8891 0.8973 0.9906)",
+              "lc": -78,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.850",
+          "id": "b78.850",
           "alpha": {
             "over": "black",
-            "source": "#5000FE",
-            "alpha": 0.876,
-            "hex": "#4600DF",
-            "deltaE": 0.043
+            "source": "#5B00FF",
+            "alpha": 0.851,
+            "hex": "#4E00D9",
+            "deltaE": 0.0353
           }
         },
         "900": {
           "oklch": {
-            "L": 0.3682,
-            "C": 0.1847,
-            "h": 278.67
+            "L": 0.3695,
+            "C": 0.1858,
+            "h": 282.12
           },
-          "css": "oklch(0.3682 0.1847 278.67)",
-          "p3": "color(display-p3 0.1899 0.1346 0.5888)",
-          "p3hex": "#302296",
-          "hex": "#33229C",
+          "css": "oklch(0.3695 0.1858 282.12)",
+          "p3": "color(display-p3 0.2102 0.1249 0.5875)",
+          "p3hex": "#362096",
+          "hex": "#391F9C",
           "srgbInGamut": true,
-          "Y": 0.0321,
+          "Y": 0.0322,
           "p3rgb": [
-            0.1899,
-            0.1346,
-            0.5888
+            0.2102,
+            0.1249,
+            0.5875
           ],
           "wavelength": {
-            "nm": 460,
-            "purity": 0.782,
+            "nm": 458,
+            "purity": 0.772,
             "complementary": false
           },
           "text": {
-            "white": -99.1,
-            "black": 8.7,
+            "white": -99,
+            "black": 8.8,
             "best": "white",
-            "bestLc": 99.1,
+            "bestLc": 99,
             "dark": 0,
             "light": -95.1,
             "tint": {
               "ink": "200",
-              "hex": "#D5DBFF",
-              "p3": "color(display-p3 0.8388 0.8594 0.9898)",
-              "lc": -77.2,
+              "hex": "#D7DBFF",
+              "p3": "color(display-p3 0.846 0.8569 0.9907)",
+              "lc": -77.1,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.900",
+          "id": "b78.900",
           "alpha": {
             "over": "black",
-            "source": "#5101FF",
-            "alpha": 0.71,
-            "hex": "#3901B5",
-            "deltaE": 0.0452
+            "source": "#5C00FE",
+            "alpha": 0.694,
+            "hex": "#4000B1",
+            "deltaE": 0.0388
           }
         },
         "950": {
           "oklch": {
-            "L": 0.2763,
-            "C": 0.13,
-            "h": 279.26
+            "L": 0.2773,
+            "C": 0.1316,
+            "h": 282.54
           },
-          "css": "oklch(0.2763 0.13 279.26)",
-          "p3": "color(display-p3 0.1193 0.0883 0.3795)",
-          "p3hex": "#1E1761",
-          "hex": "#201665",
+          "css": "oklch(0.2773 0.1316 282.54)",
+          "p3": "color(display-p3 0.132 0.0819 0.3801)",
+          "p3hex": "#221561",
+          "hex": "#241465",
           "srgbInGamut": true,
-          "Y": 0.0112,
+          "Y": 0.0113,
           "p3rgb": [
-            0.1193,
-            0.0883,
-            0.3795
+            0.132,
+            0.0819,
+            0.3801
           ],
           "wavelength": {
-            "nm": 461,
-            "purity": 0.756,
+            "nm": 458,
+            "purity": 0.748,
             "complementary": false
           },
           "text": {
-            "white": -104.6,
+            "white": -104.5,
             "black": 0,
             "best": "white",
-            "bestLc": 104.6,
+            "bestLc": 104.5,
             "dark": 0,
             "light": -100.6,
             "tint": {
               "ink": "250",
-              "hex": "#C9D1FF",
-              "p3": "color(display-p3 0.7925 0.8183 0.9907)",
+              "hex": "#CCD0FF",
+              "p3": "color(display-p3 0.802 0.815 0.992)",
               "lc": -76.7,
               "passes": true
             }
           },
           "clamped": false,
           "capped": false,
-          "id": "b77.950",
+          "id": "b78.950",
           "alpha": {
             "over": "black",
-            "source": "#5303FF",
-            "alpha": 0.472,
-            "hex": "#270178",
-            "deltaE": 0.04
+            "source": "#5D00FF",
+            "alpha": 0.462,
+            "hex": "#2B0076",
+            "deltaE": 0.0359
           }
         }
       }
