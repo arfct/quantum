@@ -15,5 +15,5 @@ First release.
 - Material Symbols Outlined icons, loaded as a web font, at weight 300.
 - Bars and colour regions are flush: `BottomNavigation` has no shadow and a `divider` hairline on its top edge, card media has no shadow, and the brand book gives the app bar no elevation. Contained buttons and FABs cast a shadow in a darker shade of their fill; disabled ones, including a disabled `Fab`, have none.
 - Cards are flat with a `divider` border; `elevated` gives a card a shadow. Text fields have a full border in both variants. Buttons are 36px tall with sentence-case labels. The switch is a 40 × 24px track with its thumb inside.
-- A modal `Dialog` moves focus into itself when it opens, closes on Escape, and returns focus when it closes.
+- A modal `Dialog` moves focus into itself when it opens, closes on Escape, and returns focus when it closes. When its content is taller than the window, the content scrolls and the title and actions stay visible.
 - The brand book and per-component guidelines in `docs/`.
