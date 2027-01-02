@@ -1,8 +1,9 @@
-import { StrictMode, useState } from 'react';
+import { StrictMode, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../dist/tokens.css';
 import '../src/styles/quantum.css';
 import './gallery.css';
+import './before.css';
 import {
   BottomNavigation,
   Button,
@@ -17,7 +18,38 @@ import {
   TextField,
 } from '../src';
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+/* The page compares two states of the system. "after" is the package as it is. "before" is an example-only
+   stylesheet (before.css) scoped under an attribute on <html>, so nothing here changes the package. */
+type Variant = 'before' | 'after';
+const variants: { id: Variant; label: string }[] = [
+  { id: 'before', label: 'Before' },
+  { id: 'after', label: 'Current' },
+];
+const notes: Record<Variant, string[]> = {
+  before: [
+    'Neutral grey shadows under contained buttons and FABs.',
+    'App bar at elevation 4, bottom navigation at elevation 8.',
+    'Icons at weight 400.',
+    'Corners at 4px.',
+    'Buttons 36px tall with labels in caps, shadowed cards, underlined fields, and a switch thumb wider than its track.',
+    'Tailwind palette: blue 600 and red 600 fills.',
+  ],
+  after: [
+    'Bars and colour regions are flush. A bar in the surface colour has a hairline on its content edge.',
+    'Contained buttons and FABs cast a shadow in a darker shade of their own fill.',
+    'Icons at weight 300.',
+    'Corners at 6px on buttons, fields and snackbars, 8px on cards and dialogs.',
+    'Buttons 40px tall with sentence-case labels.',
+    'Cards have a hairline and no shadow. Text fields have a full border. The switch thumb sits inside its track.',
+    'Euclid palette, each hue at its natural step: blue 750 and red 600 fills.',
+    'Dark theme: lighter error and secondary text, set by APCA contrast.',
+  ],
+};
+
+const params = new URLSearchParams(location.search);
+const initialVariant: Variant = params.get('variant') === 'before' ? 'before' : 'after';
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
       <h2 className="overline">{title}</h2>
@@ -26,22 +58,125 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+const messages = [
+  { from: 'Ada Lovelace', subject: 'Notes on the engine', text: 'I have added the table of operations to the draft.', time: '09:12', unread: true },
+  { from: 'Grace Hopper', subject: 'Compiler review', text: 'The second pass is ready for you to read.', time: '08:47', unread: true },
+  { from: 'Alan Turing', subject: 'Lunch on Thursday', text: 'Does 12:30 at the usual place suit you?', time: 'Tue', unread: false },
+  { from: 'Katherine Johnson', subject: 'Trajectory figures', text: 'The corrected numbers are in the shared folder.', time: 'Mon', unread: false },
+  { from: 'Edsger Dijkstra', subject: 'Shortest route', text: 'It took about twenty minutes to work out.', time: 'Sun', unread: false },
+  { from: 'Margaret Hamilton', subject: 'Flight software', text: 'Priority display is fixed in the new build.', time: 'Sat', unread: false },
+];
+
+/* A representative screen. The app bar is example markup (x-appbar), not a package component. */
+function SampleScreen({ scroll }: { scroll: number }) {
+  const body = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (body.current) body.current.scrollTop = scroll;
+  }, [scroll]);
+  return (
+    <div className="x-phone">
+      <div className="x-status" aria-hidden="true">
+        <span>9:41</span>
+      </div>
+      <header className="x-appbar">
+        <button type="button" className="x-iconbtn q-state q-focusable" aria-label="Open menu">
+          <Icon name="menu" />
+        </button>
+        <h3 className="headline6">Inbox</h3>
+        <button type="button" className="x-iconbtn q-state q-focusable" aria-label="Search">
+          <Icon name="search" />
+        </button>
+        <button type="button" className="x-iconbtn q-state q-focusable" aria-label="More options">
+          <Icon name="more_vert" />
+        </button>
+      </header>
+      <div className="x-body" ref={body} tabIndex={0} role="region" aria-label="Messages">
+        <div className="x-filters">
+          <Chip selected>Unread</Chip>
+          <Chip icon="star">Starred</Chip>
+          <Chip icon="attach_file">Files</Chip>
+        </div>
+        <Card
+          className="x-feature"
+          media
+          title="Storage is almost full"
+          subtitle="14.2 GB of 15 GB used"
+          actions={
+            <>
+              <Button variant="contained">Free up space</Button>
+              <Button>Not now</Button>
+            </>
+          }
+        />
+        <ul className="x-list">
+          {messages.map((m) => (
+            <li key={m.from} className={m.unread ? 'x-unread' : undefined}>
+              <span className="x-avatar" aria-hidden="true">{m.from[0]}</span>
+              <span className="x-text">
+                <span className="x-from">{m.from}</span>
+                <span className="x-subject">{m.subject}</span>
+                <span className="x-snippet">{m.text}</span>
+              </span>
+              <span className="x-time">{m.time}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Fab className="x-fab" icon="edit" aria-label="Write a message" />
+      <BottomNavigation
+        items={[
+          { icon: 'inbox', label: 'Inbox' },
+          { icon: 'send', label: 'Sent' },
+          { icon: 'settings', label: 'Settings' },
+        ]}
+      />
+    </div>
+  );
+}
+
 function Gallery() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(params.get('theme') === 'dark');
+  const [variant, setVariant] = useState<Variant>(initialVariant);
   const icons = ['home', 'favorite', 'search', 'settings', 'delete', 'share', 'add_circle', 'check_circle'];
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = dark ? 'dark' : 'light';
+    root.dataset.variant = variant;
+  }, [dark, variant]);
+
   return (
     <main className="gallery">
       <header>
         <h1 className="headline4">Quantum</h1>
-        <Switch
-          label="Dark theme"
-          checked={dark}
-          onChange={(on) => {
-            setDark(on);
-            document.documentElement.dataset.theme = on ? 'dark' : 'light';
-          }}
-        />
+        <div className="x-controls">
+          <div className="x-seg" role="group" aria-label="Version">
+            {variants.map((v) => (
+              <button key={v.id} type="button" aria-pressed={variant === v.id} onClick={() => setVariant(v.id)}>
+                {v.label}
+              </button>
+            ))}
+          </div>
+          <div className="x-seg" role="group" aria-label="Theme">
+            <button type="button" aria-pressed={!dark} onClick={() => setDark(false)}>Light</button>
+            <button type="button" aria-pressed={dark} onClick={() => setDark(true)}>Dark</button>
+          </div>
+        </div>
       </header>
+
+      <div className="x-notes">
+        <ul>
+          {notes[variant].map((n) => <li key={n}>{n}</li>)}
+        </ul>
+      </div>
+
+      <Section title="Sample screen">
+        <div className="x-stage">
+          <SampleScreen scroll={0} />
+          <SampleScreen scroll={150} />
+        </div>
+        <p className="caption x-caption">Left: at the top. Right: scrolled, with content under both bars.</p>
+      </Section>
 
       <Section title="Icon">
         <div className="row" style={{ color: 'var(--text-medium)', gap: 16 }}>
@@ -49,6 +184,15 @@ function Gallery() {
         </div>
         <div className="row" style={{ color: 'var(--primary)', gap: 16 }}>
           {icons.map((n) => <Icon key={n} name={n} fill />)}
+        </div>
+        <div className="row" style={{ color: 'var(--text-high)', gap: 16, alignItems: 'flex-end' }}>
+          <Icon name="home" size={18} />
+          <Icon name="home" />
+          <Icon name="home" size={36} />
+          <Icon name="home" size={48} />
+          <span className="body2" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            <Icon name="schedule" size={18} /> Opens at 9:00
+          </span>
         </div>
       </Section>
 
@@ -60,13 +204,19 @@ function Gallery() {
           <Button>Cancel</Button>
           <Button variant="contained" disabled>Disabled</Button>
         </div>
+        <div className="row">
+          <Button variant="contained" style={{ '--q-fill': 'var(--emerald-700)' } as CSSProperties}>Custom fill</Button>
+          <Button variant="contained" style={{ '--q-fill': 'var(--violet-750)' } as CSSProperties}>Custom fill</Button>
+          <span className="caption" style={{ color: 'var(--text-medium)' }}>Setting --q-fill changes the fill and its shadow.</span>
+        </div>
       </Section>
 
       <Section title="Fab">
-        <div className="row">
+        <div className="row" style={{ gap: 16 }}>
           <Fab icon="add" aria-label="Create" />
           <Fab icon="edit" mini aria-label="Edit" />
           <Fab icon="navigation" label="Navigate" />
+          <Fab icon="add" aria-label="Create, unavailable" disabled />
         </div>
       </Section>
 
@@ -80,14 +230,14 @@ function Gallery() {
           >
             Visit ten places on our planet that are undergoing the biggest changes today.
           </Card>
-          <Card outlined title="Outlined card" subtitle="No elevation" style={{ width: 280 }}>
-            Use outlined cards to group content without adding depth.
+          <Card elevated title="Elevated card" subtitle="Shadow in place of the hairline" style={{ width: 280 }}>
+            Use an elevated card only when it floats above other content.
           </Card>
         </div>
       </Section>
 
       <Section title="TextField">
-        <div className="row" style={{ gap: 24 }}>
+        <div className="row" style={{ gap: 24, alignItems: 'flex-start' }}>
           <TextField label="Name" defaultValue="Ada Lovelace" helperText="As shown on your ID" />
           <TextField label="Email" variant="outlined" helperText="We never share it" />
           <TextField label="Password" type="password" defaultValue="abc" error helperText="Use 8 or more characters" />
@@ -113,6 +263,7 @@ function Gallery() {
           <Switch label="Wi-Fi" defaultChecked />
           <Switch label="Bluetooth" />
           <Switch label="Airplane mode" disabled />
+          <Switch label="Managed" disabled defaultChecked />
         </div>
       </Section>
 

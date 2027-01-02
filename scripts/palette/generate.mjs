@@ -1,8 +1,8 @@
-// Generates the palette from palette/spec.json and the Tailwind base in tokens/tokens.json:
+// Generates the palette from palette/spec.json and the Tailwind base in palette/reference/tailwind.json:
 //   palette/euclid-palette.json   every step: oklch, display-p3, sRGB hex, APCA figures, text colour
 //   palette/euclid-palette.css    custom properties, hex with an oklch() override where supported
 //   palette/euclid-tailwind.css   the same as a Tailwind CSS v4 @theme (--color-red-500 and so on)
-// It does not touch tokens/tokens.json; promote a palette by hand once it is settled.
+// It does not touch tokens/tokens.json; npm run palette:tokens copies the result there (promote.mjs).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +11,7 @@ import { baseFromTokens, generate, toCss, toTailwindCss } from './palette.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const specPath = process.argv[2] ?? join(root, 'palette/spec.json');
 const spec = JSON.parse(readFileSync(specPath, 'utf8'));
-const base = baseFromTokens(JSON.parse(readFileSync(join(root, 'tokens/tokens.json'), 'utf8')));
+const base = baseFromTokens(JSON.parse(readFileSync(join(root, 'palette/reference/tailwind.json'), 'utf8')));
 const radix = JSON.parse(readFileSync(join(root, 'palette/reference/radix-drift.json'), 'utf8'));
 const palette = generate(spec, base, { radix });
 

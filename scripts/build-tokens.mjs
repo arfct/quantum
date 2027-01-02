@@ -21,6 +21,11 @@ const valueFor = (token, theme) => {
 const resolve = (v) => (/^\{.+\}$/.test(v) ? `var(--${v.slice(1, -1)})` : v);
 const decl = (name, value) => `  --${name}: ${resolve(String(value))};`;
 
+// Shadow tokens with scope "fill" read --q-fill, the fill of the element casting the shadow. A custom property is
+// resolved where it is declared, so these are declared on the elements in shadow.fillScope and not on :root.
+const shadowTokens = (tokens.shadow?.tokens ?? []).filter((t) => t.scope !== 'fill');
+const fillShadowTokens = (tokens.shadow?.tokens ?? []).filter((t) => t.scope === 'fill');
+
 // Families shaped {tokens:[…]} other than color and shadow go into the theme-independent :root block.
 const extraFamilies = Object.keys(tokens).filter(
   (k) => !['name', 'version', 'color', 'type', 'shadow'].includes(k) && Array.isArray(tokens[k]?.tokens),
@@ -31,12 +36,12 @@ css.push(
   `:root, [data-theme="${first}"] {\n` +
     [
       ...tokens.color.tokens.map((t) => decl(t.name, valueFor(t, first))),
-      ...(tokens.shadow?.tokens ?? []).map((t) => decl(t.name, valueFor(t, first))),
+      ...shadowTokens.map((t) => decl(t.name, valueFor(t, first))),
     ].join('\n') +
     '\n}',
 );
 for (const theme of rest) {
-  const lines = [...tokens.color.tokens, ...(tokens.shadow?.tokens ?? [])]
+  const lines = [...tokens.color.tokens, ...shadowTokens]
     .filter((t) => typeof t.value === 'object' && t.value[theme] !== undefined)
     .map((t) => decl(t.name, t.value[theme]));
   css.push(`[data-theme="${theme}"] {\n${lines.join('\n')}\n}`);
@@ -49,6 +54,9 @@ css.push(
     ].join('\n') +
     '\n}',
 );
+if (fillShadowTokens.length) {
+  css.push(`${tokens.shadow.fillScope} {\n${fillShadowTokens.map((t) => decl(t.name, t.value)).join('\n')}\n}`);
+}
 for (const group of tokens.type.groups) {
   for (const s of group.styles) {
     css.push(
@@ -59,18 +67,19 @@ for (const group of tokens.type.groups) {
 writeFileSync(join(out, 'tokens.css'), css.join('\n') + '\n');
 
 // Tailwind v4: `@theme inline` makes utilities reference the runtime custom properties, so
-// bg-primary follows data-theme. Tailwind's own palette already matches the palette tokens,
-// so only the Quantum-specific names are mapped here.
-const paletteHue = /^(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone)-\d+$|^(black|white)$/;
+// bg-primary follows data-theme. The palette is mapped too: its steps share Tailwind's names but not its values,
+// so bg-red-500 is the Euclid red-500. black and white are the same in both.
 const tw = [
   `/* ${tokens.name} — Tailwind CSS v4 theme, generated from tokens.json. Import after tailwindcss and dist/tokens.css. */`,
   '@theme inline {',
 ];
-for (const t of tokens.color.tokens) if (!paletteHue.test(t.name)) tw.push(`  --color-${t.name}: var(--${t.name});`);
+for (const t of tokens.color.tokens) if (!['black', 'white'].includes(t.name)) tw.push(`  --color-${t.name}: var(--${t.name});`);
 // shape-squircle is left out: .rounded-squircle is the squircle class in quantum.css, not a plain radius.
 for (const t of tokens.radius?.tokens ?? [])
   if (t.name !== 'shape-squircle') tw.push(`  --radius-${t.name.replace(/^shape-/, '')}: var(--${t.name});`);
-for (const t of tokens.shadow?.tokens ?? []) tw.push(`  --shadow-${t.name.replace(/^shadow-/, 'dp')}: var(--${t.name});`);
+for (const t of shadowTokens) if (/^shadow-\d+$/.test(t.name)) tw.push(`  --shadow-${t.name.replace(/^shadow-/, 'dp')}: var(--${t.name});`);
+// Fill shadows are written out in full: with @theme inline the utility carries the expression, so --q-fill resolves on the element.
+for (const t of fillShadowTokens) tw.push(`  --${t.name}: ${t.value};`);
 for (const [k, v] of Object.entries(tokens.type.families)) tw.push(`  --font-${k}: ${v};`);
 for (const group of tokens.type.groups) {
   for (const s of group.styles) {

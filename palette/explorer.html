@@ -1509,7 +1509,7 @@ const inkFails = (sw) => state.tinted && !sw.text.tint.passes;
 function renderGrid() {
   const palette = state.palettes[state.view];
   $('grid-title').textContent = palette.name;
-  const notes = { proposed: 'One lightness per column; hue and relative saturation read off Tailwind’s ramps at that lightness; anchored on Byrne’s red, yellow and blue.', current: 'Tailwind CSS v4.1 as shipped in tokens.json. Lightness differs by hue at every step.' };
+  const notes = { proposed: 'One lightness per column; hue and relative saturation read off Tailwind’s ramps at that lightness; anchored on Byrne’s red, yellow and blue.', current: 'Tailwind CSS v4.1, the reference the generator is fitted to. Lightness differs by hue at every step.' };
   $('grid-note').textContent = notes[state.view];
   const fams = Object.values(palette.families);
   const having = (s) => fams.filter((f) => f.steps[s]);

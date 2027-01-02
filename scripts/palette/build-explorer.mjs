@@ -13,7 +13,7 @@ const asScript = (file) =>
     .replace(/^import[\s\S]*?from '\.\/color\.mjs';\n/m, '')
     .replace(/^export /gm, '');
 
-const base = baseFromTokens(JSON.parse(readFileSync(join(root, 'tokens/tokens.json'), 'utf8')));
+const base = baseFromTokens(JSON.parse(readFileSync(join(root, 'palette/reference/tailwind.json'), 'utf8')));
 const spec = readFileSync(join(root, 'palette/spec.json'), 'utf8').trim();
 const radix = readFileSync(join(root, 'palette/reference/radix-drift.json'), 'utf8').trim();
 const page = readFileSync(join(here, 'explorer.template.html'), 'utf8')

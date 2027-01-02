@@ -9,7 +9,7 @@ export interface IconProps extends HTMLAttributes<HTMLSpanElement> {
   size?: 18 | 20 | 24 | 36 | 40 | 48;
   /** FILL axis: true draws the filled form, for active or selected states. Default false. */
   fill?: boolean;
-  /** wght axis, 100–700. Default 400. */
+  /** wght axis, 100–700. Default: the icon-weight token (300). */
   weight?: 100 | 200 | 300 | 400 | 500 | 600 | 700;
   /** GRAD axis, -25, 0 or 200. Default 0 (dark theme -25). */
   grade?: -25 | 0 | 200;

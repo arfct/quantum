@@ -1,0 +1,42 @@
+/* Example only: shows the system as it was before the flush bars, fill shadows, lighter icons, larger corners, Euclid palette and the newer button, card, field and switch styles, for comparison.
+   Active under <html data-variant="before">. Not part of the package. */
+[data-variant="before"] { --icon-weight: 400; --shape-small: 4px; --shape-medium: 4px; }
+[data-variant="before"] .q-btn--contained { box-shadow: var(--shadow-2); }
+[data-variant="before"] .q-btn--contained:hover, [data-variant="before"] .q-btn--contained:focus-visible { box-shadow: var(--shadow-4); }
+[data-variant="before"] .q-btn--contained:active { box-shadow: var(--shadow-8); }
+[data-variant="before"] .q-btn--contained:disabled { box-shadow: none; }
+[data-variant="before"] .q-fab { box-shadow: var(--shadow-6); }
+[data-variant="before"] .q-fab:hover, [data-variant="before"] .q-fab:focus-visible { box-shadow: var(--shadow-8); }
+[data-variant="before"] .q-fab:active { box-shadow: var(--shadow-12); }
+[data-variant="before"] .q-fab:disabled { background: var(--fab); color: var(--on-fab); box-shadow: var(--shadow-6); }
+[data-variant="before"] .q-bottom-nav { box-shadow: var(--shadow-8); z-index: 1; }
+[data-variant="before"] .q-bottom-nav::before { content: none; }
+/* The brand book gave the app bar a resting elevation of 4. */
+[data-variant="before"] .x-appbar { box-shadow: var(--shadow-4); }
+[data-variant="before"] .x-appbar::after { content: none; }
+/* Colour roles on the Tailwind palette. */
+[data-variant="before"] { --primary: oklch(0.546 0.245 262.881); --primary-fill: oklch(0.546 0.245 262.881); --primary-variant: oklch(0.424 0.199 265.638); --fab: oklch(0.577 0.245 27.325); --snackbar-action: oklch(0.809 0.105 251.813); }
+[data-variant="before"][data-theme="dark"] { --primary: oklch(0.809 0.105 251.813); --error: #cf6679; --text-medium: rgba(255, 255, 255, 0.6); --snackbar-action: oklch(0.424 0.199 265.638); }
+/* Buttons, cards, fields and switch. */
+[data-variant="before"] { --outline: rgba(0, 0, 0, 0.38); }
+[data-variant="before"][data-theme="dark"] { --outline: rgba(255, 255, 255, 0.38); }
+[data-variant="before"] .q-btn { height: 36px; line-height: 36px; padding: 0 var(--space-8); letter-spacing: 1.25px; text-transform: uppercase; }
+[data-variant="before"] .q-btn--contained { padding: 0 var(--space-16); }
+[data-variant="before"] .q-btn--outlined { padding: 0 15px; }
+[data-variant="before"] .q-fab--extended { letter-spacing: 1.25px; text-transform: uppercase; }
+[data-variant="before"] .q-card__actions, [data-variant="before"] .q-dialog__actions { min-height: 52px; }
+[data-variant="before"] .q-card { background: var(--surface-dp01); border: 0; box-shadow: var(--shadow-1); }
+[data-variant="before"] .q-field--filled .q-field__box { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+[data-variant="before"] .q-field--filled .q-field__box::before { content: none; }
+[data-variant="before"] .q-field--filled .q-field__box::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--text-medium); }
+[data-variant="before"] .q-field--filled .q-field__box:focus-within::after { height: 2px; background: var(--primary); }
+[data-variant="before"] .q-field--filled.q-field--error .q-field__box::after { background: var(--error); }
+[data-variant="before"] .q-switch__track { width: 36px; height: 14px; border-radius: 7px; opacity: 0.38; }
+[data-variant="before"] .q-switch__wrap .q-control__ripple { left: -2px; }
+[data-variant="before"] .q-switch__thumb { width: 20px; height: 20px; background: #ffffff; box-shadow: var(--shadow-1); }
+[data-variant="before"][data-theme="dark"] .q-switch__thumb { background: #bdbdbd; }
+[data-variant="before"] .q-switch input:checked ~ .q-switch__track { opacity: 0.54; box-shadow: none; }
+[data-variant="before"] .q-switch input:checked ~ .q-control__ripple { transform: translateX(20px); }
+[data-variant="before"] .q-switch input:checked ~ .q-control__ripple .q-switch__thumb { background: var(--secondary); }
+[data-variant="before"] .q-switch input:disabled ~ .q-switch__track { opacity: 0.12; }
+[data-variant="before"] .q-switch input:disabled ~ .q-control__ripple .q-switch__thumb { box-shadow: none; }

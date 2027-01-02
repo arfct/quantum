@@ -4,7 +4,7 @@ import { cx } from './utils';
 
 export interface FabProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: string;
-  /** Present → extended FAB (48px tall, label in caps). */
+  /** Present → extended FAB (48px tall). */
   label?: string;
   /** 40px mini FAB; ignored when extended. */
   mini?: boolean;

@@ -1,5 +1,5 @@
 // Prints an evaluation of a palette JSON (default: palette/euclid-palette.json; pass --base for the
-// Tailwind palette in tokens.json): lightness spread per step, APCA text contrast per step, and
+// Tailwind palette in palette/reference/tailwind.json): lightness spread per step, APCA text contrast per step, and
 // which steps fall out of the sRGB gamut.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -10,7 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const arg = process.argv[2];
 const palette =
   arg === '--base'
-    ? describe(baseFromTokens(JSON.parse(readFileSync(join(root, 'tokens/tokens.json'), 'utf8'))), 'Tailwind CSS v4.1')
+    ? describe(baseFromTokens(JSON.parse(readFileSync(join(root, 'palette/reference/tailwind.json'), 'utf8'))), 'Tailwind CSS v4.1')
     : JSON.parse(readFileSync(arg ?? join(root, 'palette/euclid-palette.json'), 'utf8'));
 
 const fams = Object.entries(palette.families);
