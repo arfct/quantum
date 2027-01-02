@@ -2,19 +2,19 @@ import { forwardRef, useState, type HTMLAttributes } from 'react';
 import { Icon } from './Icon';
 import { cx } from './utils';
 
-export interface BottomNavigationProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange' | 'defaultValue' | 'children'> {
+export interface BottomNavigationProps extends Omit<HTMLAttributes<HTMLElement>, 'defaultValue' | 'children'> {
   /** 3 to 5 destinations. */
-  items: { icon: string; label: string }[];
+  items: { iconName: string; label: string }[];
   value?: number;
   defaultValue?: number;
-  onChange?: (index: number) => void;
+  onValueChange?: (index: number) => void;
   className?: string;
   'aria-label'?: string;
 }
 
 /** The ref is the <nav>. */
 export const BottomNavigation = forwardRef<HTMLElement, BottomNavigationProps>(function BottomNavigation(
-  { items, value, defaultValue = 0, onChange, className, 'aria-label': ariaLabel = 'Primary', ...rest },
+  { items, value, defaultValue = 0, onValueChange, className, 'aria-label': ariaLabel = 'Primary', ...rest },
   ref,
 ) {
   const controlled = value !== undefined;
@@ -30,10 +30,10 @@ export const BottomNavigation = forwardRef<HTMLElement, BottomNavigationProps>(f
           aria-current={i === current ? 'page' : undefined}
           onClick={() => {
             if (!controlled) setInner(i);
-            onChange?.(i);
+            onValueChange?.(i);
           }}
         >
-          <Icon name={item.icon} />
+          <Icon name={item.iconName} />
           <span className="q-bottom-nav__label">{item.label}</span>
         </button>
       ))}

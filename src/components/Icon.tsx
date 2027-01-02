@@ -5,18 +5,20 @@ import { cx } from './utils';
 export interface IconProps extends HTMLAttributes<HTMLSpanElement> {
   /** Symbol name in snake_case, from the Material Symbols catalogue (Outlined style). */
   name: string;
-  /** Pixel size; also sets the optical-size axis (clamped 20–48). Default 24. */
-  size?: 18 | 20 | 24 | 36 | 40 | 48;
-  /** FILL axis: true draws the filled form, for active or selected states. Default false. */
-  fill?: boolean;
-  /** wght axis, 100–700. Default: the icon-weight token (300). */
+  /** Pixel size; also sets the optical-size axis (clamped 20 to 48). Default 24, or the size its control gives it. */
+  size?: number;
+  /** FILL axis: the filled form, for active or selected states. */
+  filled?: boolean;
+  /** Turns steadily, for progress_activity and the like. Still under reduced motion. */
+  spin?: boolean;
+  /** wght axis, 100 to 700. Default: the icon-weight token (300). */
   weight?: 100 | 200 | 300 | 400 | 500 | 600 | 700;
   /** GRAD axis, -25, 0 or 200. Default 0 (dark theme -25). */
   grade?: -25 | 0 | 200;
 }
 
 export const Icon = forwardRef<HTMLSpanElement, IconProps>(function Icon(
-  { name, size, fill, weight, grade, className, style, ...rest },
+  { name, size, filled, spin, weight, grade, className, style, ...rest },
   ref,
 ) {
   const vars: Record<string, string | number> = {};
@@ -31,7 +33,7 @@ export const Icon = forwardRef<HTMLSpanElement, IconProps>(function Icon(
       aria-hidden="true"
       {...rest}
       ref={ref}
-      className={cx('q-icon', fill && 'q-icon--filled', className)}
+      className={cx('q-icon', filled && 'q-icon--filled', spin && 'q-icon--spin', className)}
       style={{ ...(vars as CSSProperties), ...style }}
     >
       {name}

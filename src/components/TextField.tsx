@@ -2,7 +2,8 @@ import { forwardRef, useId, type InputHTMLAttributes } from 'react';
 import { cx, joinIds } from './utils';
 
 export interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
-  variant?: 'filled' | 'outlined';
+  /** filled (default) adds a fill inside the border; outline has the border alone. */
+  variant?: 'filled' | 'outline';
   label: string;
   helperText?: string;
   error?: boolean;

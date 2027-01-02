@@ -2,6 +2,37 @@
 
 All notable changes to `@arfct/quantum` are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - Unreleased
+
+The property names, composition and components of Justin's UI toolkit come into Quantum, in Quantum's own code, colours and tokens. Old names have no aliases. [docs/migrating-to-2.md](docs/migrating-to-2.md) lists every change.
+
+### Added
+
+- `IconButton` (variants, status colours, sizes, loading, and a tooltip that also names it), `Interactive`, `Alert` (default, info, warning, danger; dismissible; clickable), `Select` with item descriptions and a label, helper text and error like TextField, `Tooltip`, `ScrollArea` with stay-at-bottom and a return button, `Spinner`, `Text`, `Title`, and `ThemeProvider` with `useTheme` (light, dark or system, stored).
+- Button: `color`, `size` (`xs` to `lg`), `shape`, `href` and `external`, `loading` and `loadingText`, `render`, the `borderless` variant, and icons on either side as children.
+- Switch: `variant` (`solid`, `outline`) and `size` (`sm`, `md`, `lg`). Checkbox: `indeterminate`. Chip: `onRemove`, `hideRemove`, `removeLabel`. Icon: `spin` and any pixel `size`.
+- Dialog: a trigger part, a close button, a description, enter and exit motion, and stacking: a dialog opened from another lays over it while the one beneath recedes. `useCloseAllDialogs()` closes the stack.
+- `DropdownMenu` and `ContextMenu`: icons, descriptions, shortcuts, links, checkbox and radio items, labelled groups, and a submenu that opens over its own row while the parent dims.
+- Colour tokens `default-fill` and `inverse-fill`, and `error-fill`, `info`, `info-fill`, `warning`, `warning-fill` and their `on-` tokens.
+- The catalog in `examples/`: every component with its variants, sizes and states in labelled rows, the foundations, and a sample screen. It builds as a static folder.
+
+### Changed (breaking)
+
+- Button: `variant` is `solid`, `outline`, `borderless` or `plain` (was `contained`, `outlined`, `text`), and the default is `solid` (was `text`). The `icon` prop is gone; pass an `Icon` as a child.
+- Buttons, solid icon buttons and switches are near-black in light theme and near-white in dark by default. Solid buttons, button labels and switches were the primary blue; `color="theme"` gives that. Button also has `color="inverse"`.
+- Dialog is composed from `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogBody`, `DialogFooter`, `DialogTrigger` and `DialogClose`. `title`, `actions`, `onClose` and `contained` are gone; `onOpenChange` reports closing. It is drawn in a portal and has a close button unless `hideClose` is set.
+- Checkbox and Switch are built on Base UI: `onChange` is `onCheckedChange`, and the ref is the element with the role, not an `<input>`. `ToggleProps` is removed.
+- Chip: `selected` is `toggled`, `icon` is `iconName`, `outlined` is `variant="outline"`. The root is a `<span>` around the chip's button, and `className` and `style` go to it.
+- Fab: `icon` is `iconName`, `label` is the children, `mini` is `size="sm"`. Card: `elevated` is `variant="elevated"`. TextField: `outlined` is `outline`. Icon: `fill` is `filled`.
+- SegmentedControl and BottomNavigation: `onChange` is `onValueChange`; BottomNavigation items take `iconName`.
+- Class names follow: `q-btn--solid`, `q-btn--outline`, `q-chip--toggled`, `q-chip--outline`, `q-field--outline`, `q-fab--sm`, `q-dialog__body`, `q-dialog__footer`, `q-menu__item--danger`.
+- The accent is indigo. `secondary` is `indigo-800` in light theme with white `on-secondary` (Lc 89), and `indigo-300` in dark with black (Lc 75); it was `#c6ff00` with black in both. `secondary-variant` is `indigo-900` in light and `indigo-400` in dark. The checked checkbox is the visible change. Anything drawn on `secondary` in a hard-coded dark colour needs `on-secondary`. The `chartreuse` and `lime` palette families stay.
+- `@base-ui/react` is the first runtime dependency. Most interactive components are built on it.
+
+### Removed
+
+- The before and after comparison in the examples (`before.css`) and the old gallery.
+
 ## [1.0.0] - Unreleased
 
 First release.

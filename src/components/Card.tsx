@@ -2,23 +2,23 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from './utils';
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
-  /** A neutral shadow in place of the hairline, for a card that floats above the page. */
-  elevated?: boolean;
-  /** true → a 160px placeholder block in primary-variant; or pass your own media element. */
+  /** outline (default) lies on the page with a hairline; elevated floats above it with a neutral shadow. */
+  variant?: 'outline' | 'elevated';
+  /** true gives a 160px placeholder block in primary-variant; or pass your own media element. */
   media?: boolean | ReactNode;
   title?: ReactNode;
   subtitle?: ReactNode;
-  /** Usually two text Buttons. */
+  /** Usually two plain Buttons. */
   actions?: ReactNode;
   children?: ReactNode;
 }
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
-  { elevated, media, title, subtitle, actions, className, children, ...rest },
+  { variant = 'outline', media, title, subtitle, actions, className, children, ...rest },
   ref,
 ) {
   return (
-    <div {...rest} ref={ref} className={cx('q-card', elevated && 'q-card--elevated', className)}>
+    <div {...rest} ref={ref} className={cx('q-card', variant === 'elevated' && 'q-card--elevated', className)}>
       {media === true ? <div className="q-card__media" role="presentation" /> : media || null}
       {title || subtitle ? (
         <div className="q-card__header">

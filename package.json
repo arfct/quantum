@@ -1,6 +1,6 @@
 {
   "name": "@arfct/quantum",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Quantum, Artifact's design system: inspired by Classic Material Design, with system type, Material Symbols Outlined, the Euclid palette and squircle corners.",
   "license": "MIT",
   "type": "module",
@@ -67,5 +67,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0"
   }
 }
