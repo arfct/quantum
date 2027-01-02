@@ -16,7 +16,7 @@ media:
     alt: A near-black page with three text fields, four chips, a row of checkboxes and a row of switches, the checked box and the on switch in bright lime
   - src: euclid-explorer.png
     caption: The Euclid palette in its explorer page, each family a row from step 050 to 950, with stars at Byrne's red, yellow and blue
-    alt: A grid of color swatches, one hue per row from red through purple and nineteen steps from pale to dark, with small dots and stars on some swatches and one blue swatch enlarged
+    alt: A grid of color swatches, one hue per row from red through iris and nineteen steps from pale to dark, with small dots and stars on some swatches and one blue swatch enlarged
 unconfirmed: [date, status]
 ---
 
