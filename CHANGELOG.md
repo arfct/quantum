@@ -13,12 +13,13 @@ The property names, composition and components of Justin's UI toolkit come into 
 - Switch: `variant` (`solid`, `outline`) and `size` (`sm`, `md`, `lg`). Checkbox: `indeterminate`. Chip: `onRemove`, `hideRemove`, `removeLabel`. Icon: `spin` and any pixel `size`.
 - Dialog: a trigger part, a close button, a description, enter and exit motion, and stacking: a dialog opened from another lays over it while the one beneath recedes. `useCloseAllDialogs()` closes the stack.
 - `DropdownMenu` and `ContextMenu`: icons, descriptions, shortcuts, links, checkbox and radio items, labelled groups, and a submenu that opens over its own row while the parent dims.
-- Colour tokens `error-fill`, `info`, `info-fill`, `warning`, `warning-fill` and their `on-` tokens.
+- Colour tokens `default-fill` and `inverse-fill`, and `error-fill`, `info`, `info-fill`, `warning`, `warning-fill` and their `on-` tokens.
 - The catalog in `examples/`: every component with its variants, sizes and states in labelled rows, the foundations, and a sample screen. It builds as a static folder.
 
 ### Changed (breaking)
 
 - Button: `variant` is `solid`, `outline`, `borderless` or `plain` (was `contained`, `outlined`, `text`), and the default is `solid` (was `text`). The `icon` prop is gone; pass an `Icon` as a child.
+- Buttons, solid icon buttons and switches are near-black in light theme and near-white in dark by default. Solid buttons, button labels and switches were the primary blue; `color="theme"` gives that. Button also has `color="inverse"`.
 - Dialog is composed from `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogBody`, `DialogFooter`, `DialogTrigger` and `DialogClose`. `title`, `actions`, `onClose` and `contained` are gone; `onOpenChange` reports closing. It is drawn in a portal and has a close button unless `hideClose` is set.
 - Checkbox and Switch are built on Base UI: `onChange` is `onCheckedChange`, and the ref is the element with the role, not an `<input>`. `ToggleProps` is removed.
 - Chip: `selected` is `toggled`, `icon` is `iconName`, `outlined` is `variant="outline"`. The root is a `<span>` around the chip's button, and `className` and `style` go to it.

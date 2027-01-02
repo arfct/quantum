@@ -6,8 +6,8 @@ import { cx, type Shape, type Size } from './utils';
 export interface ButtonProps extends Omit<ComponentPropsWithoutRef<typeof BaseButton>, 'className' | 'color'> {
   /** solid (high emphasis, default, one per surface) · outline (medium) · borderless (a tinted ground) · plain (low) */
   variant?: 'solid' | 'outline' | 'borderless' | 'plain';
-  /** default and theme are both the primary colour; danger is for actions that destroy something. */
-  color?: 'default' | 'theme' | 'danger';
+  /** default is near-black, near-white in dark theme; inverse is the reverse, for a coloured ground; theme is the primary blue; danger is for actions that destroy something. */
+  color?: 'default' | 'inverse' | 'theme' | 'danger';
   /** xs 24px, sm 32px, md 36px (default), lg 44px. */
   size?: Size;
   /** square (default) has the shape-small corner; round is a pill. */
@@ -43,7 +43,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
     'q-btn',
     `q-btn--${variant}`,
     `q-btn--${size}`,
-    color === 'danger' && 'q-btn--danger',
+    color !== 'default' && `q-btn--${color}`,
     shape === 'round' && 'q-btn--round',
     loading && 'q-btn--loading',
     'q-state',

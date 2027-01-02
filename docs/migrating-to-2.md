@@ -23,7 +23,7 @@ Quantum 2 takes the property names of Justin's UI toolkit across the whole libra
 | `variant="outlined"` | `variant="outline"` |
 | `variant="contained"` | `variant="solid"`, or leave it out |
 | `icon="add"` | a child: `<Button><Icon name="add" />Add item</Button>`. An icon after the text is a trailing icon |
-| | new: `color` (`default`, `theme`, `danger`), `size` (`xs` 24, `sm` 32, `md` 36, `lg` 44), `shape` (`square`, `round`), `href`, `external`, `loading`, `loadingText`, `render`, `focusableWhenDisabled` |
+| | new: `color` (`default`, `inverse`, `theme`, `danger`), `size` (`xs` 24, `sm` 32, `md` 36, `lg` 44), `shape` (`square`, `round`), `href`, `external`, `loading`, `loadingText`, `render`, `focusableWhenDisabled` |
 | ref is `HTMLButtonElement` | ref is `HTMLElement`: the `<button>`, or the `<a>` with `href` |
 | classes `q-btn--contained`, `q-btn--outlined`, `q-btn--text` | `q-btn--solid`, `q-btn--outline`, `q-btn--plain`; every button also has `q-btn--md` or another size class |
 
@@ -193,6 +193,7 @@ No changes to props. Its action is a plain Button as before.
   | `secondary-variant` | `#aeea00` light, `#c6ff00` dark | `indigo-900` | `indigo-400` |
 
   The checked and indeterminate Checkbox is the only component that uses it. In an app, anything drawn on a `secondary` fill in a hard-coded black must use `on-secondary`, which is now white in light theme. `secondary` now reads as text on white (Lc 83); in 1.x it did not (Lc 9). The `chartreuse` and `lime` palette families are unchanged.
+- Buttons and switches are black and white by default. In 1.x a solid button, the label of other buttons and a switch that is on were the primary blue. Add `color="theme"` to keep the blue. The fills are new tokens: `default-fill`, `on-default-fill`, `inverse-fill`, `on-inverse-fill`.
 - New colour tokens: `error-fill`, `on-error-fill`, `info`, `info-fill`, `on-info-fill`, `warning`, `warning-fill`, `on-warning-fill`.
 - The fill shadow scope is now `.q-btn--solid, .q-icon-btn--solid, .q-fab, .shadow-fill`. App CSS that targets `.q-btn--contained` must be updated.
 - Removed classes: `q-btn--contained`, `q-btn--outlined`, `q-chip--outlined`, `q-chip--selected`, `q-dialog__actions`, `q-dialog__content`, `q-fab--mini`, `q-field--outlined`, `q-menu__item--destructive`, `q-scrim--contained`, `q-switch__wrap`.
@@ -202,7 +203,8 @@ No changes to props. Its action is a plain Button as before.
 
 | Toolkit | Quantum | Reason |
 | --- | --- | --- |
-| Button `color`: `default` (black or white), `inverse`, `theme`, `danger` | `default` and `theme` are both the primary blue; no `inverse` | The toolkit's default and inverse pair is the toolkit's black and white palette. Blue primary stays |
+| Black and white from a warm `stone` family | the untinted `neutral` family, through `default-fill` and `inverse-fill` | Quantum's surfaces have no tint. The roles swap with the theme |
+| An outline button's border is its ink | `divider` | Hairlines are `divider` across Quantum |
 | Button `shape` default `round` | default `square` | The 6px corner of a Quantum button is an earlier decision on the look |
 | Button draws its spinner as a turning icon | the `Spinner` component | It does not wait for the icon font and stays even at 16px |
 | Button with `href` is rendered through Base UI's button | a real `<a>` with the link role, and no `href` while disabled or loading | Accessibility: a link should be announced as a link |

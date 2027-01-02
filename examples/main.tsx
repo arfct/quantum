@@ -103,7 +103,7 @@ const sections = [
   'Spinner', 'BottomNavigation', 'Sample screen',
 ];
 
-const roles = ['primary', 'primary-fill', 'fab', 'secondary', 'error', 'error-fill', 'info', 'info-fill', 'warning', 'warning-fill'];
+const roles = ['default-fill', 'inverse-fill', 'primary', 'primary-fill', 'fab', 'secondary', 'error', 'error-fill', 'info', 'info-fill', 'warning', 'warning-fill'];
 const surfaces = ['background', 'surface', 'surface-dp04', 'surface-dp08', 'surface-dp24', 'divider', 'outline', 'disabled-fill'];
 const families = ['red', 'orange', 'amber', 'yellow', 'chartreuse', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'cobalt', 'indigo', 'iris', 'violet', 'purple', 'fuchsia', 'pink', 'rose', 'slate', 'gray', 'zinc', 'neutral', 'stone'];
 const steps = Array.from({ length: 19 }, (_, i) => 50 + i * 50);
@@ -793,6 +793,18 @@ function Catalog() {
             <Button href="#button">Internal link</Button>
             <Button variant="outline" href="https://github.com/arfct/quantum" external>External link<Icon name="open_in_new" /></Button>
           </Row>
+          <Row label="Inverse color">
+            <Button color="inverse">Continue</Button>
+            <Button color="inverse" variant="outline">Continue</Button>
+            <Button color="inverse" variant="borderless">Continue</Button>
+            <Button color="inverse" variant="plain">Continue</Button>
+          </Row>
+          <Row label="Theme color">
+            <Button color="theme">Publish</Button>
+            <Button color="theme" variant="outline">Publish</Button>
+            <Button color="theme" variant="borderless">Publish</Button>
+            <Button color="theme" variant="plain">Publish</Button>
+          </Row>
           <Row label="Danger color">
             <Button color="danger">Delete</Button>
             <Button color="danger" variant="outline">Delete</Button>
@@ -800,8 +812,8 @@ function Catalog() {
             <Button color="danger" variant="plain">Delete</Button>
           </Row>
           <Row label="Custom fill">
-            <Button style={{ ['--q-fill' as string]: 'var(--emerald-700)' }}>Approve</Button>
-            <Button style={{ ['--q-fill' as string]: 'var(--violet-600)' }}>Upgrade</Button>
+            <Button color="theme" style={{ ['--q-fill' as string]: 'var(--emerald-700)' }}>Approve</Button>
+            <Button color="theme" style={{ ['--q-fill' as string]: 'var(--violet-600)' }}>Upgrade</Button>
           </Row>
         </Section>
 
@@ -818,7 +830,7 @@ function Catalog() {
             ))}
           </Row>
           <Row label="Solid color">
-            {(['theme', 'info', 'warning', 'danger'] as const).map((color) => (
+            {(['default', 'theme', 'info', 'warning', 'danger'] as const).map((color) => (
               <IconButton key={color} iconName={color === 'danger' ? 'delete' : 'star'} variant="solid" color={color} ariaLabel={`Solid, ${color}`} />
             ))}
           </Row>
@@ -897,6 +909,10 @@ function Catalog() {
             <Switch aria-label="Solid, on" defaultChecked />
             <Switch variant="outline" aria-label="Outline, off" />
             <Switch variant="outline" aria-label="Outline, on" defaultChecked />
+          </Row>
+          <Row label="Theme color">
+            <Switch color="theme" aria-label="Theme, solid" defaultChecked />
+            <Switch color="theme" variant="outline" aria-label="Theme, outline" defaultChecked />
           </Row>
           <Row label="Size">
             <Switch size="sm" defaultChecked aria-label="Small" />

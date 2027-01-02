@@ -20,7 +20,7 @@ A button that holds one icon, for a familiar action in a toolbar, a row or a hea
 | `ariaLabel` | the accessible name | `tooltip` |
 
 - Every icon button needs a name: `ariaLabel`, or `tooltip`, which is used as the name when `ariaLabel` is absent.
-- `default` is neutral ink. `theme` is `primary`; `info`, `warning` and `danger` take the `info`, `warning` and `error` roles. A solid one takes the matching fill (`primary-fill`, `info-fill`, `warning-fill`, `error-fill`) and casts a fill shadow, as a solid Button does.
+- `default` is neutral ink. `theme` is `primary`; `info`, `warning` and `danger` take the `info`, `warning` and `error` roles. A solid one takes the matching fill (`default-fill`, `primary-fill`, `info-fill`, `warning-fill`, `error-fill`) and casts a fill shadow, as a solid Button does.
 - `sm` is for dense rows on a pointer device. Use `lg` (48px) for a control reached by touch.
 - `children` replace the icon, for a custom glyph.
 - The ref is the `<button>`.

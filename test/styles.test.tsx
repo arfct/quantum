@@ -30,7 +30,9 @@ describe('styles', () => {
   });
 
   it('solid buttons, solid icon buttons and FABs cast a shadow derived from their own fill', () => {
-    expect(rule('.q-btn--solid')).toContain('--q-fill: var(--primary-fill)');
+    expect(rule('.q-btn--solid')).toContain('--q-fill: var(--default-fill)');
+    expect(rule('.q-btn--inverse.q-btn--solid')).toContain('--q-fill: var(--inverse-fill)');
+    expect(rule('.q-btn--theme.q-btn--solid')).toContain('--q-fill: var(--primary-fill)');
     expect(rule('.q-btn--solid')).toContain('box-shadow: var(--shadow-fill-2)');
     expect(rule('.q-btn--solid:active')).toContain('var(--shadow-fill-8)');
     expect(rule('.q-btn--danger.q-btn--solid')).toContain('--q-fill: var(--error-fill)');
@@ -95,7 +97,9 @@ describe('styles', () => {
     expect(rule('.q-switch')).toContain('--q-switch-w: 54px; --q-switch-h: 24px; --q-switch-thumb: 32px');
     expect(rule('.q-switch__thumb')).toContain('width: var(--q-switch-thumb); height: calc(var(--q-switch-h) - 4px)');
     expect(rule('.q-switch__thumb')).toContain('background: var(--white)');
-    expect(rule('.q-switch .q-switch__track[data-checked]')).toContain('var(--primary-fill)');
+    expect(rule('.q-switch .q-switch__track[data-checked]')).toContain('var(--q-switch-on)');
+    expect(rule('.q-switch')).toContain('--q-switch-on: var(--default-fill)');
+    expect(rule('.q-switch--theme')).toContain('--q-switch-on: var(--primary-fill)');
   });
 
   it('a select shares the menu sheet and rows', () => {
@@ -123,6 +127,9 @@ describe('styles', () => {
       for (const [step, s] of Object.entries(f.steps)) expect(value(`${family}-${step}`)).toBe(s.css);
     // Fills sit at their hue's natural step.
     expect(value('primary-fill').light).toBe(`{blue-${families.blue.natural.step}}`);
+    // Default controls are black and white from the untinted neutral family, and swap with the theme.
+    expect(value('default-fill')).toEqual({ light: '{neutral-950}', dark: '{neutral-50}' });
+    expect(value('inverse-fill')).toEqual({ light: '{neutral-50}', dark: '{neutral-950}' });
     expect(value('fab').light).toBe(`{red-${families.red.natural.step}}`);
     // The accent is indigo: its natural step with white in light theme, a light step with black in dark.
     expect(value('secondary')).toEqual({ light: `{indigo-${families.indigo.natural.step}}`, dark: '{indigo-300}' });

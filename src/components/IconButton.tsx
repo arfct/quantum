@@ -14,7 +14,7 @@ export interface IconButtonProps extends Omit<ComponentPropsWithoutRef<typeof Ba
   iconSize?: number;
   /** plain (default) · outline · borderless (a tinted ground) · solid */
   variant?: 'plain' | 'outline' | 'borderless' | 'solid';
-  /** default is neutral; theme is the primary colour. */
+  /** default is neutral, and near-black or near-white when solid; theme is the primary blue. */
   color?: Color;
   /** sm 32px, md 40px (default), lg 48px. */
   size?: 'sm' | 'md' | 'lg';

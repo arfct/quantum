@@ -90,14 +90,21 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 
 /* Button. A solid button names its fill in --q-fill and casts a shadow in a darker shade of it (shadow-fill-*), so a custom
    --q-fill changes the fill and the shadow together. Outline, borderless and plain buttons are flat. */
-.q-btn { font-family: var(--font-sans); font-size: 14px; font-weight: 500; letter-spacing: 0.1px; line-height: 20px; height: 36px; min-width: 64px; padding: 0 var(--space-12); border: 0; border-radius: var(--shape-small); background: transparent; color: var(--primary); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); cursor: pointer; box-sizing: border-box; vertical-align: middle; text-decoration: none; white-space: nowrap; transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1); }
+.q-btn { font-family: var(--font-sans); font-size: 14px; font-weight: 500; letter-spacing: 0.1px; line-height: 20px; height: 36px; min-width: 64px; padding: 0 var(--space-12); border: 0; border-radius: var(--shape-small); background: transparent; color: var(--text-high); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); cursor: pointer; box-sizing: border-box; vertical-align: middle; text-decoration: none; white-space: nowrap; transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1); }
 .q-btn .q-icon { font-size: 18px; --q-icon-opsz: 20; margin-left: -4px; }
 .q-btn .q-icon:last-child:not(:first-child) { margin-left: 0; margin-right: -4px; }
-.q-btn--solid { --q-fill: var(--primary-fill); background: var(--q-fill); color: var(--on-primary-fill); padding: 0 20px; box-shadow: var(--shadow-fill-2); }
+.q-btn--solid { --q-fill: var(--default-fill); background: var(--q-fill); color: var(--on-default-fill); padding: 0 20px; box-shadow: var(--shadow-fill-2); }
 .q-btn--solid:hover, .q-btn--solid:focus-visible { box-shadow: var(--shadow-fill-4); }
 .q-btn--solid:active { box-shadow: var(--shadow-fill-8); }
 .q-btn--outline { border: 1px solid var(--divider); padding: 0 19px; }
 .q-btn--borderless { background: color-mix(in srgb, currentColor 10%, transparent); padding: 0 20px; }
+.q-btn--theme { color: var(--primary); }
+.q-btn--theme.q-btn--solid { --q-fill: var(--primary-fill); color: var(--on-primary-fill); }
+.q-btn--inverse.q-btn--solid { --q-fill: var(--inverse-fill); color: var(--on-inverse-fill); }
+/* An inverse button is near the page's own colour, so a hairline holds its edge. */
+.q-btn--inverse.q-btn--solid::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--divider); border-radius: inherit; pointer-events: none; }
+/* A shade of near-white is still light, and would glow on a dark page, so the default fill casts black there. */
+[data-theme="dark"] .q-btn--solid:not(.q-btn--theme, .q-btn--danger, .q-btn--inverse), [data-theme="dark"] .q-icon-btn--solid.q-icon-btn--default { --shadow-fill-shade: 100%; }
 .q-btn--danger { color: var(--error); }
 .q-btn--danger.q-btn--solid { --q-fill: var(--error-fill); color: var(--on-error-fill); }
 .q-btn--danger.q-focusable:focus-visible { outline-color: var(--error); }
@@ -120,12 +127,12 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 .q-btn__spinner--over ~ * { visibility: hidden; }
 
 /* Icon button. One icon in a 40px circle (32 and 48 at sm and lg); the touch target is never under 48px. */
-.q-icon-btn { --q-ink: var(--text-medium); --q-fill: var(--primary-fill); --q-on-fill: var(--on-primary-fill); width: 40px; height: 40px; flex: none; padding: 0; border: 0; border-radius: var(--shape-full); background: transparent; color: var(--q-ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-sizing: border-box; vertical-align: middle; overflow: visible; transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1); }
+.q-icon-btn { --q-ink: var(--text-medium); --q-fill: var(--default-fill); --q-on-fill: var(--on-default-fill); width: 40px; height: 40px; flex: none; padding: 0; border: 0; border-radius: var(--shape-full); background: transparent; color: var(--q-ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-sizing: border-box; vertical-align: middle; overflow: visible; transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1); }
 .q-icon-btn::after { content: ""; position: absolute; inset: min(0px, (100% - 48px) / 2); }
 .q-icon-btn--sm { width: 32px; height: 32px; }
 .q-icon-btn--lg { width: 48px; height: 48px; }
 .q-icon-btn--square { border-radius: var(--shape-small); }
-.q-icon-btn--theme { --q-ink: var(--primary); }
+.q-icon-btn--theme { --q-ink: var(--primary); --q-fill: var(--primary-fill); --q-on-fill: var(--on-primary-fill); }
 .q-icon-btn--info { --q-ink: var(--info); --q-fill: var(--info-fill); --q-on-fill: var(--on-info-fill); }
 .q-icon-btn--warning { --q-ink: var(--warning); --q-fill: var(--warning-fill); --q-on-fill: var(--on-warning-fill); }
 .q-icon-btn--danger { --q-ink: var(--error); --q-fill: var(--error-fill); --q-on-fill: var(--on-error-fill); }
@@ -268,9 +275,10 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 .q-checkbox [data-disabled][data-checked] .q-checkbox__box, .q-checkbox [data-disabled][data-indeterminate] .q-checkbox__box { background: var(--text-disabled); border-color: transparent; }
 
 /* Switch: a pill track with a pill thumb inset 2px; 54 by 24px with a 32 by 20px thumb at md. The thumb carries no state circle. */
-.q-switch { --q-switch-w: 54px; --q-switch-h: 24px; --q-switch-thumb: 32px; gap: var(--space-8); min-height: 40px; }
+.q-switch { --q-switch-w: 54px; --q-switch-h: 24px; --q-switch-thumb: 32px; --q-switch-on: var(--default-fill); --q-switch-on-thumb: var(--on-default-fill); --q-switch-ink: var(--text-high); gap: var(--space-8); min-height: 40px; }
 .q-switch--sm { --q-switch-w: 36px; --q-switch-h: 16px; --q-switch-thumb: 20px; }
 .q-switch--lg { --q-switch-w: 72px; --q-switch-h: 32px; --q-switch-thumb: 44px; }
+.q-switch--theme { --q-switch-on: var(--primary-fill); --q-switch-on-thumb: var(--white); --q-switch-ink: var(--primary); }
 .q-switch__track { position: relative; flex: none; display: inline-flex; align-items: center; box-sizing: border-box; width: var(--q-switch-w); height: var(--q-switch-h); padding: 2px; border-radius: calc(var(--q-switch-h) / 2); background: color-mix(in srgb, var(--on-surface) 16%, transparent); outline: 0; transition: background 200ms cubic-bezier(0.4, 0, 0.2, 1); }
 [data-theme="dark"] .q-switch__track { background: color-mix(in srgb, var(--on-surface) 28%, transparent); }
 /* Extends the touch target to 40px tall. */
@@ -278,15 +286,15 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 .q-switch__thumb { width: var(--q-switch-thumb); height: calc(var(--q-switch-h) - 4px); flex: none; border-radius: calc(var(--q-switch-h) / 2); background: var(--white); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16); transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), background 200ms cubic-bezier(0.4, 0, 0.2, 1); }
 .q-switch:hover .q-switch__track[data-unchecked]:not([data-disabled]) { background: color-mix(in srgb, var(--on-surface) 22%, transparent); }
 [data-theme="dark"] .q-switch:hover .q-switch__track[data-unchecked]:not([data-disabled]) { background: color-mix(in srgb, var(--on-surface) 34%, transparent); }
-.q-switch .q-switch__track[data-checked] { background: var(--primary-fill); }
-.q-switch__track[data-checked] .q-switch__thumb { transform: translateX(calc(var(--q-switch-w) - var(--q-switch-thumb) - 4px)); }
+.q-switch .q-switch__track[data-checked] { background: var(--q-switch-on); }
+.q-switch__track[data-checked] .q-switch__thumb { background: var(--q-switch-on-thumb); transform: translateX(calc(var(--q-switch-w) - var(--q-switch-thumb) - 4px)); }
 .q-switch__track:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .q-switch .q-switch__track:focus-visible[data-unchecked] { background: var(--neutral-400); }
 .q-switch__track[data-disabled] { filter: opacity(0.4); }
 .q-switch--outline .q-switch__track, .q-switch--outline:hover .q-switch__track[data-unchecked]:not([data-disabled]), .q-switch--outline .q-switch__track:focus-visible[data-unchecked] { background: transparent; box-shadow: inset 0 0 0 1px var(--outline); }
 .q-switch--outline .q-switch__thumb { background: var(--text-medium); box-shadow: none; }
-.q-switch--outline .q-switch__track[data-checked] { background: transparent; box-shadow: inset 0 0 0 1px var(--primary); }
-.q-switch--outline .q-switch__track[data-checked] .q-switch__thumb { background: var(--primary); }
+.q-switch--outline .q-switch__track[data-checked] { background: transparent; box-shadow: inset 0 0 0 1px var(--q-switch-ink); }
+.q-switch--outline .q-switch__track[data-checked] .q-switch__thumb { background: var(--q-switch-ink); }
 
 /* Segmented control. Equal segments on a pill track; the selected one sits on a raised thumb that slides between them. */
 .q-segmented { --q-segmented-track: rgba(0, 0, 0, 0.08); --q-segmented-thumb: var(--white); --q-segmented-selected: var(--text-high); position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; box-sizing: border-box; height: 36px; max-width: 100%; padding: 2px; border-radius: 18px; background: var(--q-segmented-track); color: var(--text-medium); font-family: var(--font-sans); }
