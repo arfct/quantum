@@ -50,7 +50,7 @@ export const SegmentedControl = forwardRef<HTMLElement, SegmentedControlProps>(f
             aria-current={i === current ? 'page' : undefined}
             onClick={(event) => select(i, event)}
           >
-            <span className="q-segmented__label">{item.label}</span>
+            <span className="q-segmented__label q-label">{item.label}</span>
           </a>
         ))}
       </nav>
@@ -61,7 +61,7 @@ export const SegmentedControl = forwardRef<HTMLElement, SegmentedControlProps>(f
       {items.map((item, i) => (
         <label key={item.label} className="q-segmented__item">
           <input type="radio" name={name} checked={i === current} onChange={(event) => select(i, event)} />
-          <span className="q-segmented__label">{item.label}</span>
+          <span className="q-segmented__label q-label">{item.label}</span>
         </label>
       ))}
     </div>
