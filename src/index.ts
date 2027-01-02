@@ -5,6 +5,7 @@ export { Card, type CardProps } from './components/Card';
 export { TextField, type TextFieldProps } from './components/TextField';
 export { Chip, type ChipProps } from './components/Chip';
 export { Checkbox, type CheckboxProps } from './components/Checkbox';
+export { SegmentedControl, type Segment, type SegmentedControlProps } from './components/SegmentedControl';
 export { Switch, type SwitchProps } from './components/Switch';
 export { BottomNavigation, type BottomNavigationProps } from './components/BottomNavigation';
 export { Dialog, type DialogProps } from './components/Dialog';

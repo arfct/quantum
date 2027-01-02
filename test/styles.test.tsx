@@ -84,7 +84,8 @@ describe('styles', () => {
     expect(rule('.q-field__box::before')).toContain('border: 1px solid var(--outline)');
     expect(css).not.toContain('.q-field__box::after');
     expect(rule('.q-switch__track')).toContain('height: 24px');
-    expect(rule('.q-switch__thumb')).toContain('height: 16px');
+    expect(rule('.q-switch__thumb')).toContain('width: 32px; height: 20px');
+    expect(rule('.q-switch input:checked ~ .q-switch__track')).toContain('var(--primary-fill)');
   });
 
   it('palette tokens are the generated Euclid palette', () => {

@@ -107,17 +107,50 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 .q-checkbox input:disabled + .q-control__ripple .q-checkbox__box { border-color: var(--text-disabled); }
 .q-checkbox input:disabled:checked + .q-control__ripple .q-checkbox__box { background: var(--text-disabled); border-color: transparent; }
 
-/* Switch: a 40 by 24px track with a 16px thumb inside it */
+/* Switch: a 54 by 24px pill track with a 32 by 20px pill thumb, inset 2px. The thumb carries no state circle. */
 .q-switch { gap: var(--space-8); }
-.q-switch__track { position: relative; width: 40px; height: 24px; border-radius: 12px; background: var(--on-surface); opacity: 0.46; transition: background 90ms cubic-bezier(0.4, 0, 0.2, 1); }
 .q-switch__wrap { position: relative; width: 56px; height: 40px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
-.q-switch__wrap .q-control__ripple { position: absolute; left: 0; top: 0; transition: transform 90ms cubic-bezier(0.4, 0, 0.2, 1); }
-.q-switch__thumb { position: relative; width: 16px; height: 16px; border-radius: var(--shape-full); background: var(--surface); }
-.q-switch input:checked ~ .q-switch__track { background: var(--secondary); opacity: 1; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.46); }
-.q-switch input:checked ~ .q-control__ripple { transform: translateX(16px); color: var(--secondary); }
-.q-switch input:checked ~ .q-control__ripple .q-switch__thumb { background: var(--on-secondary); }
-.q-switch input:disabled ~ .q-switch__track { background: var(--on-surface); opacity: 0.12; box-shadow: none; }
-.q-switch input:disabled:checked ~ .q-control__ripple .q-switch__thumb { background: var(--text-disabled); }
+.q-switch__track { width: 54px; height: 24px; border-radius: 12px; background: var(--on-surface); opacity: 0.16; transition: background 200ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+[data-theme="dark"] .q-switch__track { opacity: 0.28; }
+.q-switch__wrap .q-control__ripple { position: absolute; left: -1px; top: 0; transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+.q-switch__wrap .q-control__ripple::before { content: none; }
+.q-switch__thumb { width: 32px; height: 20px; flex: none; border-radius: 10px; background: var(--white); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16); }
+.q-switch:hover input:enabled:not(:checked) ~ .q-switch__track { opacity: 0.22; }
+[data-theme="dark"] .q-switch:hover input:enabled:not(:checked) ~ .q-switch__track { opacity: 0.34; }
+.q-switch input:checked ~ .q-switch__track { background: var(--primary-fill); opacity: 1; }
+.q-switch input:checked ~ .q-control__ripple { transform: translateX(18px); }
+.q-switch input:focus-visible ~ .q-switch__track { outline: 2px solid var(--primary); outline-offset: 2px; }
+.q-switch input:focus-visible:not(:checked) ~ .q-switch__track { background: var(--neutral-400); opacity: 1; }
+.q-switch input:disabled ~ .q-switch__track, .q-switch input:disabled ~ .q-control__ripple { filter: opacity(0.4); }
+
+/* Segmented control. Equal segments on a pill track; the selected one sits on a raised thumb that slides between them. */
+.q-segmented { --q-segmented-track: rgba(0, 0, 0, 0.08); --q-segmented-thumb: var(--white); --q-segmented-selected: var(--text-high); position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; box-sizing: border-box; height: 36px; max-width: 100%; padding: 2px; border-radius: 18px; background: var(--q-segmented-track); color: var(--text-medium); font-family: var(--font-sans); }
+[data-theme="dark"] .q-segmented { --q-segmented-track: rgba(255, 255, 255, 0.12); --q-segmented-thumb: var(--neutral-700); --q-segmented-selected: var(--white); }
+.q-segmented--on-fill, [data-theme="dark"] .q-segmented--on-fill { --q-segmented-track: rgba(0, 0, 0, 0.2); --q-segmented-thumb: var(--white); --q-segmented-selected: rgba(0, 0, 0, 0.87); color: var(--white); }
+.q-segmented::before { content: ""; position: absolute; top: 2px; bottom: 2px; inset-inline-start: calc(2px + (100% - 4px) / var(--q-segments) * var(--q-segment)); width: calc((100% - 4px) / var(--q-segments)); border-radius: 16px; background: var(--q-segmented-thumb); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16); transition: inset-inline-start 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+.q-segmented__item { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; padding: 0 var(--space-16); border-radius: 16px; color: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0.1px; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* Extends the touch target to 48px. */
+.q-segmented__item::after { content: ""; position: absolute; inset: -8px 0; }
+.q-segmented__item input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; }
+.q-segmented__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+.q-segmented__item:hover .q-segmented__label { color: var(--text-high); }
+.q-segmented--on-fill .q-segmented__item:hover .q-segmented__label { color: var(--white); }
+.q-segmented .q-segmented__item[aria-current] .q-segmented__label, .q-segmented .q-segmented__item input:checked + .q-segmented__label { color: var(--q-segmented-selected); }
+.q-segmented__item:focus-visible, .q-segmented__item:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+.q-segmented--on-fill .q-segmented__item:focus-visible, .q-segmented--on-fill .q-segmented__item:has(input:focus-visible) { outline-color: var(--white); }
+
+@media (prefers-reduced-motion: reduce) {
+  .q-switch__track, .q-switch__wrap .q-control__ripple, .q-segmented::before, .q-segmented__label { transition: none; }
+}
+/* Forced colours drop fills and shadows, so the state is drawn in system colours. */
+@media (forced-colors: active) {
+  .q-switch__track, .q-segmented { border: 1px solid ButtonText; box-sizing: border-box; }
+  .q-switch__track { opacity: 1; }
+  .q-switch__thumb, .q-segmented::before { forced-color-adjust: none; background: ButtonText; }
+  .q-switch input:checked ~ .q-switch__track { forced-color-adjust: none; background: Highlight; }
+  .q-segmented::before { background: Highlight; }
+  .q-segmented .q-segmented__item[aria-current] .q-segmented__label, .q-segmented .q-segmented__item input:checked + .q-segmented__label { forced-color-adjust: none; color: HighlightText; }
+}
 
 /* Bottom navigation. A bar is flush: no shadow. It is surface-coloured, so a divider hairline on its top edge separates
    it from the content that scrolls under it. */
