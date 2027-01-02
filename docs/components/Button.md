@@ -2,8 +2,8 @@
 
 Buttons trigger an action; choose the variant by emphasis. The consumer provides the label (a verb, rendered in caps by the `button` style), an optional leading `icon`, and `onClick`.
 
-- **contained** — high emphasis, `primary-fill` (saturated blue in both themes) with `on-primary-fill` (white) text, `shadow-2` rising to `shadow-8` when pressed. One per surface, for the primary action.
-- **outlined** — medium emphasis, `divider` border, `primary` label.
-- **text** (default) — low emphasis: dialog and card actions, snackbars.
+- **contained** — high emphasis, `primary-fill` (saturated blue in both themes) with `on-primary-fill` (white) text, and a shadow tinted from the fill: `shadow-fill-2` at rest, `shadow-fill-4` hovered or focused, `shadow-fill-8` pressed. One per surface, for the primary action. To use another fill set `--q-fill` on the button (`style={{ '--q-fill': 'var(--emerald-700)' }}`); the shadow follows it. The label stays white, so the fill needs 4.5:1 against white.
+- **outlined** — medium emphasis, `divider` border, `primary` label, no shadow.
+- **text** (default) — low emphasis, no shadow: dialog and card actions, snackbars.
 - 36px tall, `shape-small` corners, 64px minimum width. Keep a 48px touch target around it.
-- Disabled buttons drop to `text-disabled` and `disabled-fill`; do not hide the reason, explain nearby.
+- Disabled buttons drop to `text-disabled` and `disabled-fill` and have no shadow; do not hide the reason, explain nearby.

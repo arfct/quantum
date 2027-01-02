@@ -1,10 +1,12 @@
 # Quantum brand book
 
-Quantum is inspired by Classic Material Design and named after Material's original codename, Quantum Paper. It takes Classic Material Design's bold primary colour on white paper surfaces, depth expressed through elevation, and the 8dp grid; it sets text in the platform's system UI font and icons in Material Symbols Outlined. Build interfaces from the tokens and components below; do not mix in Material 3 tonal palettes or shapes.
+Quantum is inspired by Classic Material Design and named after Material's original codename, Quantum Paper. It takes Classic Material Design's bold primary colour on white paper surfaces, elevation for the sheets that float, and the 8dp grid; it sets text in the platform's system UI font and icons in Material Symbols Outlined. Build interfaces from the tokens and components below; do not mix in Material 3 tonal palettes or shapes.
 
 ## Principles
 
-- Surfaces are sheets of material. Each sits at an elevation, shown by its shadow (`shadow-*`) and, in dark theme, by a lighter surface (`surface-dp*`).
+- Surfaces are sheets of material. A sheet that floats above the page (card, snackbar, menu, dialog) sits at an elevation, shown by its neutral shadow (`shadow-*`) and, in dark theme, by a lighter surface (`surface-dp*`).
+- Bars and colour regions are flush with the page: app bars, bottom navigation and blocks of colour such as card media cast no shadow.
+- Filled controls (contained buttons, FABs) cast a shadow tinted from their own fill (`shadow-fill-*`): blue under a primary button, red under the FAB.
 - Colour is functional: `primary` for key actions and selection, `fab` for the floating action button, `secondary` for accents and selection controls, `error` for errors. Everything else is neutral.
 - Motion explains a change of state; it is quick and never decorative.
 - Everything aligns to the 8dp grid; small elements and type baselines to 4dp.
@@ -51,7 +53,10 @@ One family, the system UI font (`--font-sans`: `system-ui`, then Segoe UI, Robot
 
 - Small components (buttons, text fields, snackbars) `shape-small`; medium (cards, dialogs, menus) `shape-medium`; large (sheets, drawers, app bars) `shape-none`. Chips `shape-chip`, FABs `shape-full`.
 - Corners are continuous. Every rounded rectangle keeps its radius token but is drawn with a continuous-curvature corner through CSS `corner-shape` (radius × `squircle-scale`, `squircle-shape`), falling back to a plain rounded rect where unsupported. The components do this already; on your own elements add `.rounded-continuous` and set `--squircle-radius` to the radius token (default `shape-squircle`, 24px). `.rounded-squircle` gives a softer corner and `.squircle-icon` the 26% icon mask; see [Squircle](components/Squircle.md). Pills and circles (`shape-chip`, `shape-full`) stay round.
-- Resting elevations: card 1, contained button 2, app bar 4, FAB and snackbar 6, bottom navigation and menu 8, drawer 16, dialog 24. Pressed states rise: contained button to 8, FAB to 12.
+- Resting elevations of floating sheets, with neutral shadows: card 1, snackbar 6, menu 8, drawer 16, dialog 24.
+- Bars are flush. An app bar is 56px tall with no shadow: in light theme it is `primary-fill` with `on-primary-fill` text and icons, and the fill alone separates it from the content; in dark theme it is `surface-dp04` with `text-high`. Bottom navigation is `surface-dp08`. A bar in a surface colour has a 1px `divider` hairline on its content edge, so it stays distinct when content scrolls under it; a bar in a colour fill has none. There is no app bar component yet: build it from these rules.
+- Colour regions (card media, a coloured header inside a sheet) have no shadow of their own.
+- Filled controls use the fill shadows. Contained button: `shadow-fill-2` at rest, `shadow-fill-4` hovered or focused, `shadow-fill-8` pressed. FAB: `shadow-fill-6`, `shadow-fill-8`, `shadow-fill-12`. Each is two layers of the control's own fill (`--q-fill`) mixed with transparent at `shadow-fill-key` and `shadow-fill-ambient`: 28% and 44% in light theme, 14% and 22% in dark theme, where a stronger tint reads as a glow. Disabled controls have no shadow; text and outlined buttons are flat. On your own filled element add the class `shadow-fill`, set `--q-fill` to its background and use `box-shadow: var(--shadow-fill-2)`. Browsers without `color-mix()` get the neutral shadows.
 
 ## Layout
 
@@ -73,7 +78,7 @@ Material Symbols, Outlined style, loaded as a variable ligature web font (`--fon
 - Names are the snake_case symbol names from the Material Symbols catalogue, Outlined style.
 - Size: 24px by default, 18px inside buttons and chips, 36–48px for emphasis. The optical-size axis follows the size.
 - Fill: outlined (`FILL` 0) at rest; the filled form (`fill`, `FILL` 1) marks the active or selected state of the same symbol, as on the current bottom-navigation item.
-- Weight 400 (matching Regular body text) and grade 0; dark theme lowers grade to -25 so light strokes do not look heavier on dark surfaces.
+- Weight 300 (`icon-weight`) at every size and grade 0; dark theme lowers grade to -25 so light strokes do not look heavier on dark surfaces. Do not go below 300: at 200 the 18px icons in buttons and chips, and disabled icons, are too faint.
 - Colour icons with `text-medium` when inactive, `primary` when active, `text-disabled` when disabled; on fills use the matching `on-` token.
 
 No logo ships with this system yet; set the name Quantum in plain type.

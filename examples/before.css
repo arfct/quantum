@@ -1,0 +1,16 @@
+/* Example only: shows the system as it was before the flush bars, fill shadows and lighter icons, for comparison.
+   Active under <html data-variant="before">. Not part of the package. */
+[data-variant="before"] { --icon-weight: 400; }
+[data-variant="before"] .q-btn--contained { box-shadow: var(--shadow-2); }
+[data-variant="before"] .q-btn--contained:hover, [data-variant="before"] .q-btn--contained:focus-visible { box-shadow: var(--shadow-4); }
+[data-variant="before"] .q-btn--contained:active { box-shadow: var(--shadow-8); }
+[data-variant="before"] .q-btn--contained:disabled { box-shadow: none; }
+[data-variant="before"] .q-fab { box-shadow: var(--shadow-6); }
+[data-variant="before"] .q-fab:hover, [data-variant="before"] .q-fab:focus-visible { box-shadow: var(--shadow-8); }
+[data-variant="before"] .q-fab:active { box-shadow: var(--shadow-12); }
+[data-variant="before"] .q-fab:disabled { background: var(--fab); color: var(--on-fab); box-shadow: var(--shadow-6); }
+[data-variant="before"] .q-bottom-nav { box-shadow: var(--shadow-8); z-index: 1; }
+[data-variant="before"] .q-bottom-nav::before { content: none; }
+/* The brand book gave the app bar a resting elevation of 4. */
+[data-variant="before"] .x-appbar { box-shadow: var(--shadow-4); }
+[data-variant="before"] .x-appbar::after { content: none; }

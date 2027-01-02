@@ -1,6 +1,6 @@
 /* Layout for the example gallery only; not part of the package. */
 .gallery { max-width: 1040px; margin: 0 auto; padding: var(--space-24) var(--space-16) var(--space-64); }
-.gallery header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); margin-bottom: var(--space-24); }
+.gallery header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-16); margin-bottom: var(--space-16); }
 .gallery h1 { margin: 0; }
 .gallery section { margin-top: var(--space-32); }
 .gallery > section > h2 { margin: 0 0 var(--space-8); color: var(--text-medium); text-transform: uppercase; }
@@ -10,3 +10,56 @@
 .tiles figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }
 .tiles figcaption { color: var(--text-medium); }
 .tile { width: 96px; height: 96px; overflow: clip; }
+
+/* Page controls. Plain controls of the page itself, so the version switch does not restyle them. */
+.x-controls { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.x-seg { display: inline-flex; border: 1px solid var(--outline); border-radius: 8px; overflow: hidden; }
+.x-seg button { font: 500 14px/20px var(--font-sans); min-height: 40px; padding: 0 14px; border: 0; background: transparent; color: var(--text-high); cursor: pointer; }
+.x-seg button + button { border-left: 1px solid var(--divider); }
+.x-seg button[aria-pressed="true"] { background: var(--text-high); color: var(--background); }
+.x-seg button:focus-visible { outline: 2px solid var(--primary); outline-offset: -4px; }
+.x-notes { font: 400 14px/20px var(--font-sans); color: var(--text-high); max-width: 720px; }
+.x-notes ul { margin: 0; padding-left: 20px; }
+.x-notes li { margin: 2px 0; }
+.x-proposals { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 16px; margin-top: var(--space-12); }
+.x-proposals label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; min-height: 48px; box-sizing: border-box; cursor: pointer; }
+.x-proposals input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--primary-fill); }
+.x-proposals b { display: block; font-weight: 500; }
+.x-proposals span span { color: var(--text-medium); }
+.x-caption { color: var(--text-medium); margin: 0; }
+
+/* Sample screen. */
+.x-stage { display: flex; flex-wrap: wrap; gap: var(--space-24); padding: var(--space-16) 0 var(--space-8); }
+.x-phone { position: relative; width: 360px; max-width: 100%; height: 640px; display: flex; flex-direction: column; background: var(--background); border: 1px solid var(--divider); overflow: hidden; }
+.x-status { height: 24px; flex: none; display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--space-16); background: var(--primary-variant); color: #ffffff; font: 500 12px/16px var(--font-sans); }
+/* App bar: flush, no shadow. In light theme its primary fill separates it from the content. In dark theme it is
+   surface-coloured (surface-dp04) and takes a divider hairline on its content edge, as bottom navigation does. */
+.x-appbar { position: relative; z-index: 1; height: 56px; flex: none; display: flex; align-items: center; gap: 0; padding: 0 var(--space-4); background: var(--primary-fill); color: var(--on-primary-fill); }
+.x-appbar h3 { flex: 1; margin: 0 0 0 var(--space-16); }
+.x-iconbtn { width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.x-appbar .x-iconbtn:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+[data-theme="dark"] .x-status { background: #000000; }
+[data-theme="dark"] .x-appbar { background: var(--surface-dp04); color: var(--text-high); }
+[data-theme="dark"] .x-appbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--divider); pointer-events: none; }
+.x-body { flex: 1; overflow-y: auto; scrollbar-width: none; }
+.x-body:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.x-filters { display: flex; gap: var(--space-8); padding: var(--space-12) var(--space-16) var(--space-4); }
+.x-feature { margin: var(--space-12) var(--space-16); max-width: none; }
+.x-feature .q-card__media { height: 96px; }
+.x-list { list-style: none; margin: 0; padding: 0 0 88px; }
+.x-list li { display: flex; gap: var(--space-16); padding: var(--space-12) var(--space-16); align-items: flex-start; }
+.x-list li + li { border-top: 1px solid var(--divider); }
+.x-avatar { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--disabled-fill); color: var(--text-high); display: flex; align-items: center; justify-content: center; font: 500 16px/24px var(--font-sans); }
+.x-text { flex: 1; min-width: 0; display: flex; flex-direction: column; font: 400 14px/20px var(--font-sans); }
+.x-from { font-size: 16px; line-height: 24px; color: var(--text-high); }
+.x-unread .x-from, .x-unread .x-subject { font-weight: 500; }
+.x-subject { color: var(--text-high); }
+.x-snippet { color: var(--text-medium); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.x-time { font: 400 12px/24px var(--font-sans); color: var(--text-medium); flex: none; }
+.x-fab { position: absolute; right: var(--space-16); bottom: 72px; z-index: 1; }
+.x-phone .q-bottom-nav { flex: none; max-width: none; }
+
+@media (max-width: 480px) {
+  .gallery h1 { font-size: 28px; line-height: 36px; }
+  .x-seg button { padding: 0 12px; }
+}

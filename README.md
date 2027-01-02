@@ -36,7 +36,7 @@ Every component forwards its ref and passes HTML attributes it does not name thr
 | Import | Contents |
 | --- | --- |
 | `@arfct/quantum/quantum.css` | Icon font import, tokens and component styles. Use this one unless you need them apart. |
-| `@arfct/quantum/tokens.css` | Tokens only: colour, shadow, spacing, radius, opacity and squircle custom properties per theme, and a class per type style (`.headline1` … `.overline`). |
+| `@arfct/quantum/tokens.css` | Tokens only: colour, shadow, spacing, radius, opacity, icon weight and squircle custom properties per theme, and a class per type style (`.headline1` … `.overline`). |
 | `@arfct/quantum/components.css` | Component styles only (`q-` classes and the corner presets `.rounded-continuous`, `.rounded-squircle` and `.squircle-icon`); needs `tokens.css`. |
 | `@arfct/quantum/tailwind.css` | A Tailwind CSS v4 `@theme` mapping the tokens to utilities, plus the corner preset utilities. |
 | `@arfct/quantum/tokens.json` | The token source, for tools. |
@@ -51,7 +51,7 @@ Every component forwards its ref and passes HTML attributes it does not name thr
 
 Import `quantum.css` before `tailwindcss`: it starts with the Material Symbols `@import`, which a stylesheet only honours ahead of every other rule. Imported after `tailwindcss`, the icon font is dropped. Quantum's styles are unlayered, so they still take precedence over Tailwind's layered base styles.
 
-This adds utilities such as `bg-primary-fill`, `text-on-primary-fill`, `text-primary`, `bg-fab`, `bg-surface-dp08`, `text-text-medium`, `border-divider`, `rounded-small`, `rounded-medium`, `rounded-chip`, `shadow-dp2` … `shadow-dp24`, `font-sans`, `font-icons` and `text-headline1` … `text-overline`. The semantic colours resolve through the runtime custom properties, so they follow `data-theme`. Tailwind's own palette already matches the palette tokens (`bg-red-500` and so on). Its default spacing scale is 4px per step, so `p-4` equals `space-16`.
+This adds utilities such as `bg-primary-fill`, `text-on-primary-fill`, `text-primary`, `bg-fab`, `bg-surface-dp08`, `text-text-medium`, `border-divider`, `rounded-small`, `rounded-medium`, `rounded-chip`, `shadow-dp2` … `shadow-dp24`, `shadow-fill-2` … `shadow-fill-12` (tinted from `--q-fill` on the element), `font-sans`, `font-icons` and `text-headline1` … `text-overline`. The semantic colours resolve through the runtime custom properties, so they follow `data-theme`. Tailwind's own palette already matches the palette tokens (`bg-red-500` and so on). Its default spacing scale is 4px per step, so `p-4` equals `space-16`.
 
 Tailwind's `rounded-*` utilities draw plain circular corners. For the component corner on your own elements use `rounded-continuous-<value>` (`rounded-continuous-medium`, `rounded-continuous-[20px]`); `rounded-squircle-<value>` draws a softer corner and `squircle-icon` the 26% icon mask. Outside Tailwind the same presets are the classes `.rounded-continuous`, `.rounded-squircle` and `.squircle-icon`, sized with `--squircle-radius`. See [docs/components/Squircle.md](docs/components/Squircle.md).
 
