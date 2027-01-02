@@ -68,9 +68,9 @@ describe('styles', () => {
     expect(rule('.q-card--elevated')).toContain('box-shadow: var(--shadow-1)');
   });
 
-  it('button labels are sentence case and buttons are 40px tall', () => {
+  it('button labels are sentence case and buttons are 36px tall', () => {
     for (const s of ['.q-btn', '.q-fab--extended']) expect(rule(s)).not.toContain('uppercase');
-    expect(rule('.q-btn')).toContain(' height: 40px');
+    expect(rule('.q-btn')).toContain(' height: 36px');
   });
 
   it('text fields have a full border and the switch thumb fits its track', () => {

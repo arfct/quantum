@@ -20,11 +20,10 @@
 /* Buttons, cards, fields and switch. */
 [data-variant="before"] { --outline: rgba(0, 0, 0, 0.38); }
 [data-variant="before"][data-theme="dark"] { --outline: rgba(255, 255, 255, 0.38); }
-[data-variant="before"] .q-btn { height: 36px; line-height: 36px; padding: 0 var(--space-8); letter-spacing: 1.25px; text-transform: uppercase; }
+[data-variant="before"] .q-btn { padding: 0 var(--space-8); letter-spacing: 1.25px; text-transform: uppercase; }
 [data-variant="before"] .q-btn--contained { padding: 0 var(--space-16); }
 [data-variant="before"] .q-btn--outlined { padding: 0 15px; }
 [data-variant="before"] .q-fab--extended { letter-spacing: 1.25px; text-transform: uppercase; }
-[data-variant="before"] .q-card__actions, [data-variant="before"] .q-dialog__actions { min-height: 52px; }
 [data-variant="before"] .q-card { background: var(--surface-dp01); border: 0; box-shadow: var(--shadow-1); }
 [data-variant="before"] .q-field--filled .q-field__box { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 [data-variant="before"] .q-field--filled .q-field__box::before { content: none; }
