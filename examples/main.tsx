@@ -5,8 +5,6 @@ import '../src/styles/quantum.css';
 import './gallery.css';
 import './before.css';
 import './next.css';
-import './euclid.css';
-import euclidPalette from '../palette/euclid-palette.css?raw';
 import {
   BottomNavigation,
   Button,
@@ -42,29 +40,20 @@ const notes: Record<Variant, string[]> = {
     'App bar at elevation 4, bottom navigation at elevation 8.',
     'Icons at weight 400.',
     'Corners at 4px.',
+    'Tailwind palette: blue 600 and red 600 fills.',
   ],
   after: [
     'Bars and colour regions are flush. A bar in the surface colour has a hairline on its content edge.',
     'Contained buttons and FABs cast a shadow in a darker shade of their own fill.',
     'Icons at weight 300.',
     'Corners at 6px on buttons, fields and snackbars, 8px on cards and dialogs.',
+    'Euclid palette, each hue at its natural step: blue 750 and red 600 fills.',
+    'Dark theme: lighter error and secondary text, set by APCA contrast.',
   ],
   next: ['The current version, plus the proposals ticked below. Each one is separate.'],
 };
 
-type Palette = 'tailwind' | 'euclid-500' | 'euclid-550';
-const palettes: { id: Palette; label: string }[] = [
-  { id: 'tailwind', label: 'Tailwind' },
-  { id: 'euclid-500', label: 'Euclid 500' },
-  { id: 'euclid-550', label: 'Euclid 550' },
-];
-/* The generated palette declares its steps on :root. Here they apply only while a Euclid option is on. */
-const euclidStyle = document.createElement('style');
-euclidStyle.textContent = euclidPalette.replace(/:root/g, 'html[data-palette^="euclid"]');
-document.head.append(euclidStyle);
-
 const params = new URLSearchParams(location.search);
-const initialPalette = palettes.find((p) => p.id === params.get('palette'))?.id ?? 'tailwind';
 const initialVariant = (['before', 'after', 'next'] as Variant[]).find((v) => v === params.get('variant')) ?? 'after';
 const initialNext = params.has('next')
   ? (params.get('next') ?? '').split(',').filter(Boolean)
@@ -158,7 +147,6 @@ function SampleScreen({ scroll }: { scroll: number }) {
 function Gallery() {
   const [dark, setDark] = useState(params.get('theme') === 'dark');
   const [variant, setVariant] = useState<Variant>(initialVariant);
-  const [palette, setPalette] = useState<Palette>(initialPalette);
   const [next, setNext] = useState<string[]>(initialNext);
   const icons = ['home', 'favorite', 'search', 'settings', 'delete', 'share', 'add_circle', 'check_circle'];
 
@@ -166,10 +154,9 @@ function Gallery() {
     const root = document.documentElement;
     root.dataset.theme = dark ? 'dark' : 'light';
     root.dataset.variant = variant;
-    root.dataset.palette = palette;
     if (variant === 'next') root.dataset.next = next.join(' ');
     else delete root.dataset.next;
-  }, [dark, variant, palette, next]);
+  }, [dark, variant, next]);
 
   return (
     <main className="gallery">
@@ -180,13 +167,6 @@ function Gallery() {
             {variants.map((v) => (
               <button key={v.id} type="button" aria-pressed={variant === v.id} onClick={() => setVariant(v.id)}>
                 {v.label}
-              </button>
-            ))}
-          </div>
-          <div className="x-seg" role="group" aria-label="Palette">
-            {palettes.map((p) => (
-              <button key={p.id} type="button" aria-pressed={palette === p.id} onClick={() => setPalette(p.id)}>
-                {p.label}
               </button>
             ))}
           </div>
@@ -256,7 +236,7 @@ function Gallery() {
         </div>
         <div className="row">
           <Button variant="contained" style={{ '--q-fill': 'var(--emerald-700)' } as CSSProperties}>Custom fill</Button>
-          <Button variant="contained" style={{ '--q-fill': 'var(--violet-600)' } as CSSProperties}>Custom fill</Button>
+          <Button variant="contained" style={{ '--q-fill': 'var(--violet-750)' } as CSSProperties}>Custom fill</Button>
           <span className="caption" style={{ color: 'var(--text-medium)' }}>Setting --q-fill changes the fill and its shadow.</span>
         </div>
       </Section>

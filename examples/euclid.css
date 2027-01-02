@@ -1,6 +1,0 @@
-/* Example only: the colour roles on the Euclid palette (palette/euclid-palette.css), scoped under data-palette on <html>.
-   main.tsx adds the palette itself. The number is the step of the filled controls. Loaded after tokens.css. */
-html[data-palette^="euclid"] { --primary: var(--blue-750); --primary-variant: var(--blue-800); --snackbar-action: var(--blue-300); }
-html[data-palette^="euclid"][data-theme="dark"] { --primary: var(--blue-300); --snackbar-action: var(--blue-800); }
-html[data-palette="euclid-500"] { --primary-fill: var(--blue-500); --fab: var(--red-500); }
-html[data-palette="euclid-550"] { --primary-fill: var(--blue-550); --fab: var(--red-550); }

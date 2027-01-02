@@ -1,4 +1,4 @@
-/* Example only: shows the system as it was before the flush bars, fill shadows, lighter icons and larger corners, for comparison.
+/* Example only: shows the system as it was before the flush bars, fill shadows, lighter icons, larger corners and Euclid palette, for comparison.
    Active under <html data-variant="before">. Not part of the package. */
 [data-variant="before"] { --icon-weight: 400; --shape-small: 4px; --shape-medium: 4px; }
 [data-variant="before"] .q-btn--contained { box-shadow: var(--shadow-2); }
@@ -14,3 +14,6 @@
 /* The brand book gave the app bar a resting elevation of 4. */
 [data-variant="before"] .x-appbar { box-shadow: var(--shadow-4); }
 [data-variant="before"] .x-appbar::after { content: none; }
+/* Colour roles on the Tailwind palette. */
+[data-variant="before"] { --primary: oklch(0.546 0.245 262.881); --primary-fill: oklch(0.546 0.245 262.881); --primary-variant: oklch(0.424 0.199 265.638); --fab: oklch(0.577 0.245 27.325); --snackbar-action: oklch(0.809 0.105 251.813); }
+[data-variant="before"][data-theme="dark"] { --primary: oklch(0.809 0.105 251.813); --error: #cf6679; --text-medium: rgba(255, 255, 255, 0.6); --snackbar-action: oklch(0.424 0.199 265.638); }

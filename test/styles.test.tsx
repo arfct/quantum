@@ -61,4 +61,14 @@ describe('styles', () => {
     expect(radius('shape-small')).toBe('6px');
     expect(radius('shape-medium')).toBe('8px');
   });
+
+  it('palette tokens are the generated Euclid palette', () => {
+    const { families } = JSON.parse(readFileSync('palette/euclid-palette.json', 'utf8'));
+    const value = (name: string) => tokens.color.tokens.find((t: { name: string }) => t.name === name)?.value;
+    for (const [family, f] of Object.entries<{ steps: Record<string, { css: string }> }>(families))
+      for (const [step, s] of Object.entries(f.steps)) expect(value(`${family}-${step}`)).toBe(s.css);
+    // Fills sit at their hue's natural step.
+    expect(value('primary-fill').light).toBe(`{blue-${families.blue.natural.step}}`);
+    expect(value('fab').light).toBe(`{red-${families.red.natural.step}}`);
+  });
 });
