@@ -579,6 +579,12 @@ export function generate(spec, base, reference = {}) {
       prep[n].hue = norm(prep[prev].hue + span * u + Number(prep[n].fam.hueShift ?? 0));
     }
   }
+  // A family with hueOf takes another family's pivot hue, so the two stay aligned when that one moves.
+  for (const p of Object.values(prep)) {
+    if (!p.fam.hueOf) continue;
+    if (!prep[p.fam.hueOf]) throw new Error(`hueOf: no family ${p.fam.hueOf}`);
+    p.hue = norm(prep[p.fam.hueOf].hue + Number(p.fam.hueShift ?? 0));
+  }
   const families = {};
   const anchors = {};
   for (const [name, baseFamily] of Object.entries(ordered)) {
