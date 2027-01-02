@@ -28,7 +28,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       )}
     >
       {icon ? <Icon name={icon} /> : null}
-      {children}
+      {children != null ? <span className="q-label">{children}</span> : null}
     </button>
   );
 });
