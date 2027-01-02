@@ -86,7 +86,7 @@ describe('styles', () => {
     for (const [family, f] of Object.entries<{ steps: Record<string, { css: string }> }>(families))
       for (const [step, s] of Object.entries(f.steps)) expect(value(`${family}-${step}`)).toBe(s.css);
     // Fills sit at their hue's natural step.
-    expect(value('primary-fill').light).toBe(`{blue-${families.blue.natural.step}}`);
+    expect(value('primary-fill').light).toBe(`{cobalt-${families.cobalt.natural.step}}`);
     expect(value('fab').light).toBe(`{red-${families.red.natural.step}}`);
   });
 });
