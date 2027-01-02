@@ -1,6 +1,6 @@
 # Quantum
 
-Artifact's design system. Quantum is inspired by Classic Material Design and named after Material's original codename, Quantum Paper. It takes Classic Material Design's colour roles, elevation and 8dp grid, uses a blue primary, red floating action buttons and a lime accent, and changes four things: text is set in the platform's system UI font, icons are Material Symbols Outlined, the Euclid palette ships as tokens, and rounded rectangles are drawn with squircle corners.
+Artifact's design system. Quantum is inspired by Classic Material Design and named after Material's original codename, Quantum Paper. It takes Classic Material Design's colour roles, elevation and 8dp grid, uses a blue primary, red floating action buttons and an indigo accent, and changes four things: text is set in the platform's system UI font, icons are Material Symbols Outlined, the Euclid palette ships as tokens, and rounded rectangles are drawn with squircle corners.
 
 The rules for using it are in [docs/brand-book.md](docs/brand-book.md); each component has guidelines in [docs/components](docs/components).
 
@@ -20,7 +20,7 @@ import { Button, Card, TextField } from '@arfct/quantum';
 
 export function Example() {
   return (
-    <Card title="Sign in" actions={<Button variant="contained">Continue</Button>}>
+    <Card title="Sign in" actions={<Button>Continue</Button>}>
       <TextField label="Email" type="email" />
     </Card>
   );
@@ -29,7 +29,39 @@ export function Example() {
 
 `quantum.css` contains the tokens and the component styles, and loads the Material Symbols Outlined web font. Set `data-theme="dark"` on `<html>` (or any ancestor) for the dark theme; the default is light.
 
-Every component forwards its ref and passes HTML attributes it does not name through to its underlying element. For `TextField`, `Checkbox` and `Switch` that element is the `<input>`; their `className` and `style` go to the outer wrapper. `Dialog` calls `onClose` on Escape or a click on the scrim; unless `contained`, it also moves focus into itself when it opens and returns focus when it closes. `Menu` and `ContextMenu` are built on [Base UI](https://base-ui.com); their ref and attributes go to the menu panel.
+### Components
+
+| Kind | Components |
+| --- | --- |
+| Actions | `Button`, `IconButton`, `Fab`, `Interactive` |
+| Inputs | `TextField`, `Select`, `Checkbox`, `Switch`, `Chip`, `SegmentedControl` |
+| Overlays | `Dialog`, `DropdownMenu`, `ContextMenu`, `Tooltip`, `Snackbar` |
+| Content | `Card`, `Alert`, `ScrollArea`, `Text`, `Title`, `Icon`, `Spinner` |
+| Navigation and theme | `BottomNavigation`, `ThemeProvider` |
+
+The components share one set of property names: `variant` (`solid`, `outline`, `borderless`, `plain`), `color` (`default`, `theme`, `info`, `warning`, `danger`), `size` (`xs`, `sm`, `md`, `lg`), `shape` (`square`, `round`), `loading`, `iconName`, and `onCheckedChange` or `onValueChange` for changes. Dialog, Select, Tooltip and the menus are composed from parts (`DialogTrigger`, `DialogContent`, and so on), and a trigger takes `render` to name the element it draws:
+
+```tsx
+<Dialog>
+  <DialogTrigger render={<Button variant="outline" />}>Rename</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Rename project</DialogTitle>
+    </DialogHeader>
+    <DialogBody>
+      <TextField label="Name" />
+    </DialogBody>
+    <DialogFooter>
+      <DialogClose render={<Button variant="plain" />}>Cancel</DialogClose>
+      <Button>Rename</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+Every component forwards its ref and passes attributes it does not name through to its underlying element. For `TextField` that element is the `<input>`, for `Checkbox` and `Switch` the element with the role, and for `Chip` its `<button>`; their `className` and `style` go to the outer wrapper. Dialogs, menus, selects and tooltips are built on [Base UI](https://base-ui.com) (`@base-ui/react`, the one runtime dependency). They are drawn at the end of `<body>` and copy `data-theme` from their trigger. `ThemeProvider` keeps a light, dark or system choice and sets `data-theme` on `<html>`; it is optional.
+
+Coming from 1.x, see [docs/migrating-to-2.md](docs/migrating-to-2.md).
 
 ### Stylesheets
 
@@ -61,11 +93,17 @@ Development needs Node 22.22, 24.15 or 26 and later (jsdom requires it); the pub
 
 ```sh
 npm install
-npm run dev        # example gallery of every component, with a theme switch
+npm run dev        # the catalog: every component and its variants, with a theme switch
 npm run typecheck
 npm run build      # dist/: tokens.css, tailwind.css, tokens.json, components.css, quantum.css, index.js, index.cjs, index.d.ts, index.d.cts
 npm test           # Vitest and Testing Library, in jsdom
 npm run check      # typecheck and build; CI runs this and npm test
+```
+
+To build the catalog as a static folder that can be served from any path:
+
+```sh
+npx vite build examples --base ./ --outDir ../catalog
 ```
 
 ### Layout
@@ -77,7 +115,7 @@ scripts/build-styles.mjs  dist/tokens.css + src/styles/quantum.css → dist/quan
 src/components/           React components (one file each)
 src/styles/quantum.css    component styles
 docs/                     brand book and component guidelines
-examples/                 Vite gallery used by npm run dev
+examples/                 the catalog, a Vite page used by npm run dev
 palette/                  palette spec, generated palette and the explorer page (npm run palette)
 scripts/palette/          colour maths, palette generator, evaluator and explorer build
 test/                     component tests (npm test)
