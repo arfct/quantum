@@ -1,6 +1,6 @@
-/* Example only: shows the system as it was before the flush bars, fill shadows and lighter icons, for comparison.
+/* Example only: shows the system as it was before the flush bars, fill shadows, lighter icons and larger corners, for comparison.
    Active under <html data-variant="before">. Not part of the package. */
-[data-variant="before"] { --icon-weight: 400; }
+[data-variant="before"] { --icon-weight: 400; --shape-small: 4px; --shape-medium: 4px; }
 [data-variant="before"] .q-btn--contained { box-shadow: var(--shadow-2); }
 [data-variant="before"] .q-btn--contained:hover, [data-variant="before"] .q-btn--contained:focus-visible { box-shadow: var(--shadow-4); }
 [data-variant="before"] .q-btn--contained:active { box-shadow: var(--shadow-8); }

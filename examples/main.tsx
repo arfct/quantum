@@ -24,12 +24,11 @@ import {
 type Variant = 'before' | 'after' | 'next';
 const variants: { id: Variant; label: string }[] = [
   { id: 'before', label: 'Before' },
-  { id: 'after', label: 'Three changes' },
+  { id: 'after', label: 'Current' },
   { id: 'next', label: 'Proposals' },
 ];
 const proposals = [
   { id: 'labels', label: 'Sentence-case labels', note: 'Button and extended FAB labels drop uppercase and 1.25px tracking.' },
-  { id: 'radii', label: 'Larger corners', note: 'shape-small 4px to 8px, shape-medium 4px to 12px.' },
   { id: 'cards', label: 'Hairline cards', note: 'Cards take a divider border and no shadow.' },
   { id: 'switch', label: 'Inset switch', note: 'A 40 by 24px track with the thumb inside it.' },
   { id: 'fields', label: 'Bordered fields', note: 'The filled field gets a full border and four corners, and loses the underline.' },
@@ -40,13 +39,15 @@ const notes: Record<Variant, string[]> = {
     'Neutral grey shadows under contained buttons and FABs.',
     'App bar at elevation 4, bottom navigation at elevation 8.',
     'Icons at weight 400.',
+    'Corners at 4px.',
   ],
   after: [
     'Bars and colour regions are flush. A bar in the surface colour has a hairline on its content edge.',
     'Contained buttons and FABs cast a shadow tinted from their own fill.',
     'Icons at weight 300.',
+    'Corners at 6px on buttons, fields and snackbars, 8px on cards and dialogs.',
   ],
-  next: ['The three changes, plus the proposals ticked below. Each one is separate.'],
+  next: ['The current version, plus the proposals ticked below. Each one is separate.'],
 };
 
 const params = new URLSearchParams(location.search);

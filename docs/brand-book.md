@@ -51,7 +51,7 @@ One family, the system UI font (`--font-sans`: `system-ui`, then Segoe UI, Robot
 
 ## Shape and elevation
 
-- Small components (buttons, text fields, snackbars) `shape-small`; medium (cards, dialogs, menus) `shape-medium`; large (sheets, drawers, app bars) `shape-none`. Chips `shape-chip`, FABs `shape-full`.
+- Small components (buttons, text fields, snackbars) `shape-small`, 6px; medium (cards, dialogs, menus) `shape-medium`, 8px; large (sheets, drawers, app bars) `shape-none`. Chips `shape-chip`, FABs `shape-full`.
 - Corners are continuous. Every rounded rectangle keeps its radius token but is drawn with a continuous-curvature corner through CSS `corner-shape` (radius × `squircle-scale`, `squircle-shape`), falling back to a plain rounded rect where unsupported. The components do this already; on your own elements add `.rounded-continuous` and set `--squircle-radius` to the radius token (default `shape-squircle`, 24px). `.rounded-squircle` gives a softer corner and `.squircle-icon` the 26% icon mask; see [Squircle](components/Squircle.md). Pills and circles (`shape-chip`, `shape-full`) stay round.
 - Resting elevations of floating sheets, with neutral shadows: card 1, snackbar 6, menu 8, drawer 16, dialog 24.
 - Bars are flush. An app bar is 56px tall with no shadow: in light theme it is `primary-fill` with `on-primary-fill` text and icons, and the fill alone separates it from the content; in dark theme it is `surface-dp04` with `text-high`. Bottom navigation is `surface-dp08`. A bar in a surface colour has a 1px `divider` hairline on its content edge, so it stays distinct when content scrolls under it; a bar in a colour fill has none. There is no app bar component yet: build it from these rules.

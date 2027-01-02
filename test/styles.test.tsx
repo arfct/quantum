@@ -54,4 +54,10 @@ describe('styles', () => {
     expect(tokens.icon.tokens.find((t: { name: string }) => t.name === 'icon-weight').value).toBe('300');
     expect(rule('.q-icon')).toContain('--q-icon-wght: var(--icon-weight)');
   });
+
+  it('corner radii are 6px on small components and 8px on medium ones', () => {
+    const radius = (name: string) => tokens.radius.tokens.find((t: { name: string }) => t.name === name).value;
+    expect(radius('shape-small')).toBe('6px');
+    expect(radius('shape-medium')).toBe('8px');
+  });
 });
