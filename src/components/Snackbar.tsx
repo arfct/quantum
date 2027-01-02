@@ -20,7 +20,7 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
   return (
     <div role="status" aria-live="polite" {...rest} ref={ref} className={cx('q-snackbar', className)}>
       <div className="q-snackbar__label">{message}</div>
-      {action ? <Button onClick={onAction}>{action}</Button> : null}
+      {action ? <Button variant="plain" onClick={onAction}>{action}</Button> : null}
     </div>
   );
 });

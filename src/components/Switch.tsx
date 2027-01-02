@@ -1,23 +1,30 @@
-import { forwardRef } from 'react';
-import { cx, useToggle, type ToggleProps } from './utils';
+import { Switch as Base } from '@base-ui/react/switch';
+import { forwardRef, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from 'react';
+import { cx } from './utils';
 
-export type SwitchProps = ToggleProps;
+export interface SwitchProps extends Omit<ComponentPropsWithoutRef<typeof Base.Root>, 'className' | 'style' | 'children' | 'color'> {
+  /** solid (default) fills the track; outline draws its edge and a thumb in the ink colour. */
+  variant?: 'solid' | 'outline';
+  /** default and theme are both the primary colour. */
+  color?: 'default' | 'theme';
+  /** sm 36 by 16px, md 54 by 24px (default), lg 72 by 32px. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Text beside the switch. Without it, name the switch with aria-label. */
+  label?: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}
 
-/** The ref is the <input>. */
-export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
-  { checked, defaultChecked, onChange, label, className, style, ...rest },
+/** The ref is the element with role="switch"; className and style go to the root <label>. */
+export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
+  { variant = 'solid', color: _color, size = 'md', label, className, style, ...rest },
   ref,
 ) {
-  const [isChecked, handleChange] = useToggle({ checked, defaultChecked, onChange });
   return (
-    <label className={cx('q-control', 'q-switch', rest.disabled && 'q-control--disabled', className)} style={style}>
-      <span className="q-switch__wrap">
-        <input {...rest} ref={ref} type="checkbox" role="switch" checked={isChecked} onChange={handleChange} />
-        <span className="q-switch__track" />
-        <span className="q-control__ripple">
-          <span className="q-switch__thumb" />
-        </span>
-      </span>
+    <label className={cx('q-control', 'q-switch', `q-switch--${variant}`, `q-switch--${size}`, rest.disabled && 'q-control--disabled', className)} style={style}>
+      <Base.Root {...rest} ref={ref} className="q-switch__track">
+        <Base.Thumb className="q-switch__thumb" />
+      </Base.Root>
       {label ? <span>{label}</span> : null}
     </label>
   );

@@ -3,36 +3,33 @@ import { Icon } from './Icon';
 import { cx } from './utils';
 
 export interface FabProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  icon?: string;
-  /** Present → extended FAB (48px tall). */
-  label?: string;
-  /** 40px mini FAB; ignored when extended. */
-  mini?: boolean;
+  iconName?: string;
+  /** md 56px (default) or sm 40px; ignored when the FAB has a label. */
+  size?: 'sm' | 'md';
+  /** A label makes an extended FAB, 48px tall. */
+  children?: string;
 }
 
-export const Fab = forwardRef<HTMLButtonElement, FabProps>(function Fab(
-  { icon, label, mini, className, ...rest },
-  ref,
-) {
-  const extended = !!label;
+export const Fab = forwardRef<HTMLButtonElement, FabProps>(function Fab({ iconName, size = 'md', className, children, ...rest }, ref) {
+  const extended = !!children;
   return (
     <button
       type="button"
       {...rest}
       ref={ref}
-      aria-label={rest['aria-label'] ?? label ?? icon}
+      aria-label={rest['aria-label'] ?? (extended ? undefined : iconName)}
       className={cx(
         'q-fab',
         'q-state',
         'q-focusable',
-        mini && !extended && 'q-fab--mini',
+        size === 'sm' && !extended && 'q-fab--sm',
         extended && 'q-fab--extended',
-        extended && !icon && 'q-fab--no-icon',
+        extended && !iconName && 'q-fab--no-icon',
         className,
       )}
     >
-      {icon ? <Icon name={icon} /> : null}
-      {extended ? <span className="q-label">{label}</span> : null}
+      {iconName ? <Icon name={iconName} /> : null}
+      {extended ? <span className="q-label">{children}</span> : null}
     </button>
   );
 });

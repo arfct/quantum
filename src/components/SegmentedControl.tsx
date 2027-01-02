@@ -8,13 +8,13 @@ export interface Segment {
 }
 
 export interface SegmentedControlProps
-  extends Omit<HTMLAttributes<HTMLElement>, 'onChange' | 'defaultValue' | 'children' | 'aria-label'> {
+  extends Omit<HTMLAttributes<HTMLElement>, 'defaultValue' | 'children' | 'aria-label'> {
   /** 2 to 5 short labels. */
   items: Segment[];
   value?: number;
   defaultValue?: number;
   /** For links, `event` is the click: call `preventDefault()` to route in the page. */
-  onChange?: (index: number, event: SyntheticEvent<HTMLElement>) => void;
+  onValueChange?: (index: number, event: SyntheticEvent<HTMLElement>) => void;
   /** For use on a coloured bar. */
   onFill?: boolean;
   'aria-label': string;
@@ -22,7 +22,7 @@ export interface SegmentedControlProps
 
 /** Links render a <nav>; other items render a radio group. The ref is that root element. */
 export const SegmentedControl = forwardRef<HTMLElement, SegmentedControlProps>(function SegmentedControl(
-  { items, value, defaultValue = 0, onChange, onFill, className, style, ...rest },
+  { items, value, defaultValue = 0, onValueChange, onFill, className, style, ...rest },
   ref,
 ) {
   const name = useId();
@@ -31,7 +31,7 @@ export const SegmentedControl = forwardRef<HTMLElement, SegmentedControlProps>(f
   const current = controlled ? value : inner;
   const select = (i: number, event: SyntheticEvent<HTMLElement>) => {
     if (!controlled) setInner(i);
-    onChange?.(i, event);
+    onValueChange?.(i, event);
   };
   const root = {
     ...rest,

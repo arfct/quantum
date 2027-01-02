@@ -1,18 +1,44 @@
 import { createEvent, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { Button, ContextMenu, Menu, MenuCheckboxItem, MenuItem, MenuRadioGroup, MenuRadioItem, Submenu } from '../src';
+import {
+  Button,
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from '../src';
 
 const onShare = vi.fn();
 const onNew = vi.fn();
 const sample = (
-  <Menu trigger={<Button>Options</Button>}>
-    <MenuItem icon="share" onClick={onShare}>Share</MenuItem>
-    <MenuItem href="/open">Open</MenuItem>
-    <Submenu icon="folder" label="Move to">
-      <MenuItem onClick={onNew}>New folder</MenuItem>
-    </Submenu>
-  </Menu>
+  <DropdownMenu>
+    <DropdownMenuTrigger render={<Button />}>Options</DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuItem iconName="share" onClick={onShare}>Share</DropdownMenuItem>
+      <DropdownMenuItem href="/open">Open</DropdownMenuItem>
+      <DropdownMenuItem color="danger" description="This can't be undone">
+        Delete<DropdownMenuShortcut>⌫</DropdownMenuShortcut>
+      </DropdownMenuItem>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger iconName="folder">Move to</DropdownMenuSubTrigger>
+        <DropdownMenuSubContent>
+          <DropdownMenuItem onClick={onNew}>New folder</DropdownMenuItem>
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
+    </DropdownMenuContent>
+  </DropdownMenu>
 );
 const item = (name: string) => screen.findByRole('menuitem', { name });
 
@@ -56,21 +82,34 @@ describe('Menu', () => {
     const onCheck = vi.fn();
     const onPick = vi.fn();
     render(
-      <Menu trigger={<Button>View</Button>}>
-        <MenuCheckboxItem onChange={onCheck}>Grid lines</MenuCheckboxItem>
-        <MenuRadioGroup aria-label="Sort" defaultValue="name" onChange={onPick}>
-          <MenuRadioItem value="name">Name</MenuRadioItem>
-          <MenuRadioItem value="date">Date</MenuRadioItem>
-        </MenuRadioGroup>
-      </Menu>,
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button />}>View</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuCheckboxItem onCheckedChange={onCheck} keepOpenOnSelect>Grid lines</DropdownMenuCheckboxItem>
+          <DropdownMenuRadioGroup aria-label="Sort" defaultValue="name" onValueChange={onPick}>
+            <DropdownMenuRadioItem value="name" closeOnClick={false}>Name</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="date" closeOnClick={false}>Date</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>,
     );
     await userEvent.click(screen.getByRole('button', { name: 'View' }));
     const check = await screen.findByRole('menuitemcheckbox', { name: 'Grid lines' });
     await userEvent.click(check);
     expect(check).toBeChecked();
-    expect(onCheck).toHaveBeenCalledWith(true);
+    expect(onCheck).toHaveBeenCalledWith(true, expect.anything());
     await userEvent.click(screen.getByRole('menuitemradio', { name: 'Date' }));
-    expect(onPick).toHaveBeenCalledWith('date');
+    expect(onPick).toHaveBeenCalledWith('date', expect.anything());
+  });
+
+  it('marks a danger item and sets its description and shortcut apart from the label', async () => {
+    render(sample);
+    await userEvent.click(screen.getByRole('button', { name: 'Options' }));
+    const row = await screen.findByRole('menuitem', { name: /Delete/ });
+    expect(row).toHaveClass('q-menu__item--danger');
+    expect(row.querySelector('.q-menu__label')).toHaveTextContent(/^Delete$/);
+    expect(row.querySelector('.q-menu__description')).toHaveTextContent("This can't be undone");
+    expect(row.querySelector('.q-menu__shortcut')).toHaveTextContent('⌫');
   });
 
   it('takes the theme of its trigger', async () => {
@@ -83,8 +122,11 @@ describe('Menu', () => {
 describe('ContextMenu', () => {
   it('opens on right click', async () => {
     render(
-      <ContextMenu trigger={<div>Photo</div>}>
-        <MenuItem>Copy</MenuItem>
+      <ContextMenu>
+        <ContextMenuTrigger>Photo</ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem>Copy</ContextMenuItem>
+        </ContextMenuContent>
       </ContextMenu>,
     );
     await userEvent.pointer({ keys: '[MouseRight]', target: screen.getByText('Photo') });
@@ -93,8 +135,11 @@ describe('ContextMenu', () => {
 
   it('does not click an item when the finger lifts after a long press', async () => {
     render(
-      <ContextMenu trigger={<div>Photo</div>}>
-        <MenuItem>Copy</MenuItem>
+      <ContextMenu>
+        <ContextMenuTrigger>Photo</ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem>Copy</ContextMenuItem>
+        </ContextMenuContent>
       </ContextMenu>,
     );
     const photo = screen.getByText('Photo');
