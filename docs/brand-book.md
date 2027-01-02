@@ -4,7 +4,8 @@ Quantum is inspired by Classic Material Design and named after Material's origin
 
 ## Principles
 
-- Surfaces are sheets of material. A sheet that floats above the page (card, snackbar, menu, dialog) sits at an elevation, shown by its neutral shadow (`shadow-*`) and, in dark theme, by a lighter surface (`surface-dp*`).
+- Surfaces are sheets of material. A sheet that floats above the page (snackbar, menu, dialog) sits at an elevation, shown by its neutral shadow (`shadow-*`) and, in dark theme, by a lighter surface (`surface-dp*`).
+- Cards lie on the page: a `divider` hairline and no shadow. The `elevated` card is for one that floats above other content.
 - Bars and colour regions are flush with the page: app bars, bottom navigation and blocks of colour such as card media cast no shadow.
 - Filled controls (contained buttons, FABs) cast a shadow in a darker shade of their own fill (`shadow-fill-*`): dark blue under a primary button, dark red under the FAB.
 - Colour is functional: `primary` for key actions and selection, `fab` for the floating action button, `secondary` for accents and selection controls, `error` for errors. Everything else is neutral.
@@ -13,7 +14,7 @@ Quantum is inspired by Classic Material Design and named after Material's origin
 
 ## Content
 
-- Sentence case for titles, labels and messages ("Discard draft?"). Buttons and overlines are rendered in caps by their type styles; write their labels in sentence case in code.
+- Sentence case for titles, labels and messages ("Discard draft?"). Button labels are sentence case too. Overlines are rendered in caps by their type style; write them in sentence case in code.
 - Button labels are verbs that name the result: "Save", "Discard", "Undo". Avoid "OK" and "Yes/No".
 - Address the user as "you"; keep messages short and specific ("Photo archived", not "Success!"). No emoji.
 
@@ -26,7 +27,7 @@ Quantum is inspired by Classic Material Design and named after Material's origin
 - `fab` is red but is not an error colour: errors use `error`, and the FAB is never used for destructive actions.
 - `secondary` (chartreuse) is a fill only in light theme: it fails as text on white (Lc 9).
 - A fill takes its hue at the natural step, the step nearest the hue's most vivid colour: blue 750, red 600. The step differs by hue, so do not carry one step number across hues.
-- Hairlines and outlined-component borders are `divider`; the outlined text field uses `outline`.
+- Hairlines and the borders of cards, outlined buttons and outlined chips are `divider`; text fields use `outline`.
 - Fills stay saturated in dark theme: contained buttons and FABs keep `blue-750` and `red-600` with white text. Colour used as text or lines is lightened so it reads on dark surfaces: `primary` becomes `blue-300` (Lc 73 on `background`) and `error` `red-300` (Lc 73).
 - Interaction is shown with state layers: `on-surface` (or the fill's `on-` token on fills) at `state-hover`, `state-focus`, `state-pressed`, `state-selected`, `state-dragged`.
 
@@ -47,7 +48,7 @@ One family, the system UI font (`--font-sans`: `system-ui`, then Segoe UI, Robot
 
 - Body copy `body1`; dense UI and secondary lines `body2`; helper text `caption`.
 - App bar, card and dialog titles `headline6`.
-- `button` and `overline` are uppercase with wide tracking (1.25px and 1.5px); apply `text-transform: uppercase`.
+- `button` is sentence case at 0.1px tracking. `overline` is uppercase with wide tracking (1.5px); apply `text-transform: uppercase`.
 - Use Light (300) only at `headline1` and `headline2` sizes. Some system fonts have no Light weight and render these at Regular; that is acceptable.
 - No web font is loaded for text: do not add Roboto or another family on top of the stack.
 
@@ -55,7 +56,7 @@ One family, the system UI font (`--font-sans`: `system-ui`, then Segoe UI, Robot
 
 - Small components (buttons, text fields, snackbars) `shape-small`, 6px; medium (cards, dialogs, menus) `shape-medium`, 8px; large (sheets, drawers, app bars) `shape-none`. Chips `shape-chip`, FABs `shape-full`.
 - Corners are continuous. Every rounded rectangle keeps its radius token but is drawn with a continuous-curvature corner through CSS `corner-shape` (radius × `squircle-scale`, `squircle-shape`), falling back to a plain rounded rect where unsupported. The components do this already; on your own elements add `.rounded-continuous` and set `--squircle-radius` to the radius token (default `shape-squircle`, 24px). `.rounded-squircle` gives a softer corner and `.squircle-icon` the 26% icon mask; see [Squircle](components/Squircle.md). Pills and circles (`shape-chip`, `shape-full`) stay round.
-- Resting elevations of floating sheets, with neutral shadows: card 1, snackbar 6, menu 8, drawer 16, dialog 24.
+- Resting elevations of floating sheets, with neutral shadows: elevated card 1, snackbar 6, menu 8, drawer 16, dialog 24.
 - Bars are flush. An app bar is 56px tall with no shadow: in light theme it is `primary-fill` with `on-primary-fill` text and icons, and the fill alone separates it from the content; in dark theme it is `surface-dp04` with `text-high`. Bottom navigation is `surface-dp08`. A bar in a surface colour has a 1px `divider` hairline on its content edge, so it stays distinct when content scrolls under it; a bar in a colour fill has none. There is no app bar component yet: build it from these rules.
 - Colour regions (card media, a coloured header inside a sheet) have no shadow of their own.
 - Filled controls use the fill shadows. Contained button: `shadow-fill-2` at rest, `shadow-fill-4` hovered or focused, `shadow-fill-8` pressed. FAB: `shadow-fill-6`, `shadow-fill-8`, `shadow-fill-12`. Each is two layers of a darker shade of the control's own fill (`--q-fill` with 25% black, `shadow-fill-shade`), mixed with transparent at `shadow-fill-key` and `shadow-fill-ambient`: 28% and 44% in light theme, 14% and 22% in dark theme, where a stronger tint reads as a glow. Disabled controls have no shadow; text and outlined buttons are flat. On your own filled element add the class `shadow-fill`, set `--q-fill` to its background and use `box-shadow: var(--shadow-fill-2)`. Browsers without `color-mix()` get the neutral shadows.
@@ -96,6 +97,5 @@ Components are React modules exported from `@arfct/quantum` and need React 18 or
 
 - Contrast is measured with APCA and given as Lc. Text and icons that carry meaning are Lc 60 or more; aim for Lc 75 for body text. Disabled text and decoration are exempt. APCA is not the WCAG 2 measure: a product that has to conform to WCAG 2 checks its ratios separately.
 - `text-high`, `text-medium`, `primary` and `error` are Lc 60 or more on `background` and every `surface-dpNN` in both themes.
-- Known gap kept from the Classic Material Design spec: the outlined text field's light rest border (`outline`, 38%).
 - Keyboard focus: the Material focus overlay (`state-focus`, 12%) plus a solid 2px `primary` outline offset 2px on `:focus-visible`. That outline is an addition to Classic Material Design, which relies on the overlay alone; it is Lc 78 on `surface` in light theme and Lc 73 in dark.
 - Errors are stated in helper text, not only by colour. Selected chips set `aria-pressed`; switches use `role="switch"`; the active navigation item sets `aria-current`.

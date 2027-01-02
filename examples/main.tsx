@@ -4,7 +4,6 @@ import '../dist/tokens.css';
 import '../src/styles/quantum.css';
 import './gallery.css';
 import './before.css';
-import './next.css';
 import {
   BottomNavigation,
   Button,
@@ -19,20 +18,12 @@ import {
   TextField,
 } from '../src';
 
-/* The page compares three states of the system. "after" is the package as it is. "before" and "next" are example-only
-   stylesheets (before.css, next.css) scoped under attributes on <html>, so nothing here changes the package. */
-type Variant = 'before' | 'after' | 'next';
+/* The page compares two states of the system. "after" is the package as it is. "before" is an example-only
+   stylesheet (before.css) scoped under an attribute on <html>, so nothing here changes the package. */
+type Variant = 'before' | 'after';
 const variants: { id: Variant; label: string }[] = [
   { id: 'before', label: 'Before' },
   { id: 'after', label: 'Current' },
-  { id: 'next', label: 'Proposals' },
-];
-const proposals = [
-  { id: 'labels', label: 'Sentence-case labels', note: 'Button and extended FAB labels drop uppercase and 1.25px tracking.' },
-  { id: 'cards', label: 'Hairline cards', note: 'Cards take a divider border and no shadow.' },
-  { id: 'switch', label: 'Inset switch', note: 'A 40 by 24px track with the thumb inside it.' },
-  { id: 'fields', label: 'Bordered fields', note: 'The filled field gets a full border and four corners, and loses the underline.' },
-  { id: 'height', label: '40px buttons', note: 'Button height 36px to 40px, side padding 16px to 20px.' },
 ];
 const notes: Record<Variant, string[]> = {
   before: [
@@ -40,6 +31,7 @@ const notes: Record<Variant, string[]> = {
     'App bar at elevation 4, bottom navigation at elevation 8.',
     'Icons at weight 400.',
     'Corners at 4px.',
+    'Buttons 36px tall with labels in caps, shadowed cards, underlined fields, and a switch thumb wider than its track.',
     'Tailwind palette: blue 600 and red 600 fills.',
   ],
   after: [
@@ -47,17 +39,15 @@ const notes: Record<Variant, string[]> = {
     'Contained buttons and FABs cast a shadow in a darker shade of their own fill.',
     'Icons at weight 300.',
     'Corners at 6px on buttons, fields and snackbars, 8px on cards and dialogs.',
+    'Buttons 40px tall with sentence-case labels.',
+    'Cards have a hairline and no shadow. Text fields have a full border. The switch thumb sits inside its track.',
     'Euclid palette, each hue at its natural step: blue 750 and red 600 fills.',
     'Dark theme: lighter error and secondary text, set by APCA contrast.',
   ],
-  next: ['The current version, plus the proposals ticked below. Each one is separate.'],
 };
 
 const params = new URLSearchParams(location.search);
-const initialVariant = (['before', 'after', 'next'] as Variant[]).find((v) => v === params.get('variant')) ?? 'after';
-const initialNext = params.has('next')
-  ? (params.get('next') ?? '').split(',').filter(Boolean)
-  : proposals.map((p) => p.id);
+const initialVariant: Variant = params.get('variant') === 'before' ? 'before' : 'after';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -147,16 +137,13 @@ function SampleScreen({ scroll }: { scroll: number }) {
 function Gallery() {
   const [dark, setDark] = useState(params.get('theme') === 'dark');
   const [variant, setVariant] = useState<Variant>(initialVariant);
-  const [next, setNext] = useState<string[]>(initialNext);
   const icons = ['home', 'favorite', 'search', 'settings', 'delete', 'share', 'add_circle', 'check_circle'];
 
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = dark ? 'dark' : 'light';
     root.dataset.variant = variant;
-    if (variant === 'next') root.dataset.next = next.join(' ');
-    else delete root.dataset.next;
-  }, [dark, variant, next]);
+  }, [dark, variant]);
 
   return (
     <main className="gallery">
@@ -181,23 +168,6 @@ function Gallery() {
         <ul>
           {notes[variant].map((n) => <li key={n}>{n}</li>)}
         </ul>
-        {variant === 'next' ? (
-          <div className="x-proposals">
-            {proposals.map((p, i) => (
-              <label key={p.id}>
-                <input
-                  type="checkbox"
-                  checked={next.includes(p.id)}
-                  onChange={(e) => setNext(e.target.checked ? [...next, p.id] : next.filter((x) => x !== p.id))}
-                />
-                <span>
-                  <b>{i + 1}. {p.label}</b>
-                  <span>{p.note}</span>
-                </span>
-              </label>
-            ))}
-          </div>
-        ) : null}
       </div>
 
       <Section title="Sample screen">
@@ -260,8 +230,8 @@ function Gallery() {
           >
             Visit ten places on our planet that are undergoing the biggest changes today.
           </Card>
-          <Card outlined title="Outlined card" subtitle="No elevation" style={{ width: 280 }}>
-            Use outlined cards to group content without adding depth.
+          <Card elevated title="Elevated card" subtitle="Shadow in place of the hairline" style={{ width: 280 }}>
+            Use an elevated card only when it floats above other content.
           </Card>
         </div>
       </Section>
@@ -293,6 +263,7 @@ function Gallery() {
           <Switch label="Wi-Fi" defaultChecked />
           <Switch label="Bluetooth" />
           <Switch label="Airplane mode" disabled />
+          <Switch label="Managed" disabled defaultChecked />
         </div>
       </Section>
 

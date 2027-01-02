@@ -21,12 +21,12 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 
 /* Button. A contained button names its fill in --q-fill and casts a shadow in a darker shade of it (shadow-fill-*), so a custom
    --q-fill changes the fill and the shadow together. Text and outlined buttons are flat. */
-.q-btn { font-family: var(--font-sans); font-size: 14px; font-weight: 500; letter-spacing: 1.25px; text-transform: uppercase; line-height: 36px; height: 36px; min-width: 64px; padding: 0 var(--space-8); border: 0; border-radius: var(--shape-small); background: transparent; color: var(--primary); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); cursor: pointer; box-sizing: border-box; vertical-align: middle; transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1); }
+.q-btn { font-family: var(--font-sans); font-size: 14px; font-weight: 500; letter-spacing: 0.1px; line-height: 40px; height: 40px; min-width: 64px; padding: 0 var(--space-12); border: 0; border-radius: var(--shape-small); background: transparent; color: var(--primary); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); cursor: pointer; box-sizing: border-box; vertical-align: middle; transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1); }
 .q-btn .q-icon { font-size: 18px; --q-icon-opsz: 20; margin-left: -4px; }
-.q-btn--contained { --q-fill: var(--primary-fill); background: var(--q-fill); color: var(--on-primary-fill); padding: 0 var(--space-16); box-shadow: var(--shadow-fill-2); }
+.q-btn--contained { --q-fill: var(--primary-fill); background: var(--q-fill); color: var(--on-primary-fill); padding: 0 20px; box-shadow: var(--shadow-fill-2); }
 .q-btn--contained:hover, .q-btn--contained:focus-visible { box-shadow: var(--shadow-fill-4); }
 .q-btn--contained:active { box-shadow: var(--shadow-fill-8); }
-.q-btn--outlined { border: 1px solid var(--divider); padding: 0 15px; }
+.q-btn--outlined { border: 1px solid var(--divider); padding: 0 19px; }
 .q-btn:disabled { color: var(--text-disabled); cursor: default; pointer-events: none; }
 .q-btn--contained:disabled { background: var(--disabled-fill); box-shadow: none; }
 
@@ -36,7 +36,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 .q-fab:active { box-shadow: var(--shadow-fill-12); }
 .q-fab:disabled { background: var(--disabled-fill); color: var(--text-disabled); box-shadow: none; cursor: default; pointer-events: none; }
 .q-fab--mini { width: 40px; height: 40px; }
-.q-fab--extended { width: auto; height: 48px; border-radius: 24px; padding: 0 20px 0 12px; gap: 12px; font-family: var(--font-sans); font-size: 14px; font-weight: 500; letter-spacing: 1.25px; text-transform: uppercase; }
+.q-fab--extended { width: auto; height: 48px; border-radius: 24px; padding: 0 20px 0 12px; gap: 12px; font-family: var(--font-sans); font-size: 14px; font-weight: 500; letter-spacing: 0.1px; }
 .q-fab--extended.q-fab--no-icon { padding: 0 20px; }
 /* Browsers without color-mix() keep the neutral elevation shadows. */
 @supports not (color: color-mix(in srgb, red, blue)) {
@@ -49,37 +49,33 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
   .q-btn--contained:disabled, .q-fab:disabled { box-shadow: none; }
 }
 
-/* Card */
-.q-card { background: var(--surface-dp01); color: var(--text-high); border-radius: var(--shape-medium); box-shadow: var(--shadow-1); overflow: hidden; display: flex; flex-direction: column; max-width: 344px; }
-.q-card--outlined { box-shadow: var(--shadow-0); border: 1px solid var(--divider); background: var(--surface); }
+/* Card. Flat with a hairline by default; the elevated card takes a neutral shadow instead. */
+.q-card { background: var(--surface); color: var(--text-high); border: 1px solid var(--divider); border-radius: var(--shape-medium); overflow: hidden; display: flex; flex-direction: column; max-width: 344px; }
+.q-card--elevated { background: var(--surface-dp01); border: 0; box-shadow: var(--shadow-1); }
 /* Media is a colour region: flush with the card, no shadow of its own. */
 .q-card__media { height: 160px; background: var(--primary-variant); }
 .q-card__header { padding: var(--space-16); }
 .q-card__title { margin: 0; font-size: 20px; line-height: 32px; font-weight: 500; letter-spacing: 0.15px; }
 .q-card__subtitle { margin: 0; font-size: 14px; line-height: 22px; font-weight: 400; letter-spacing: 0.1px; color: var(--text-medium); }
 .q-card__body { padding: 0 var(--space-16) var(--space-16); font-size: 14px; line-height: 20px; letter-spacing: 0.25px; color: var(--text-medium); }
-.q-card__actions { display: flex; gap: var(--space-8); padding: var(--space-8); min-height: 52px; box-sizing: border-box; align-items: center; }
+.q-card__actions { display: flex; gap: var(--space-8); padding: var(--space-8); min-height: 56px; box-sizing: border-box; align-items: center; }
 
-/* Text field */
+/* Text field. Both variants have a full border; the filled one adds a fill. */
 .q-field { position: relative; display: inline-flex; flex-direction: column; width: 280px; font-family: var(--font-sans); }
-.q-field__box { position: relative; height: 56px; border-radius: var(--shape-small) var(--shape-small) 0 0; background: var(--filled-field); }
-.q-field__box::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--text-medium); }
+.q-field__box { position: relative; height: 56px; border-radius: var(--shape-small); background: var(--filled-field); }
+.q-field__box::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--outline); border-radius: inherit; pointer-events: none; }
 .q-field__box:hover { background: rgba(0, 0, 0, 0.08); }
 [data-theme="dark"] .q-field__box:hover { background: rgba(255, 255, 255, 0.13); }
-.q-field__box:focus-within::after { height: 2px; background: var(--primary); }
+.q-field__box:hover::before { border-color: var(--text-high); }
+.q-field__box:focus-within::before { border: 2px solid var(--primary); }
 .q-field__input { all: unset; box-sizing: border-box; width: 100%; height: 100%; padding: 20px var(--space-16) 6px; font-size: 16px; letter-spacing: 0.15px; color: var(--text-high); caret-color: var(--primary); }
 .q-field__label { position: absolute; left: var(--space-16); top: 18px; font-size: 16px; line-height: 20px; letter-spacing: 0.15px; color: var(--text-medium); pointer-events: none; transform-origin: left top; transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
 .q-field__input:focus + .q-field__label, .q-field__input:not(:placeholder-shown) + .q-field__label { transform: translateY(-10px) scale(0.75); }
 .q-field__input:focus + .q-field__label { color: var(--primary); }
-.q-field--outlined .q-field__box { background: transparent; border-radius: var(--shape-small); }
-.q-field--outlined .q-field__box::after { content: none; }
-.q-field--outlined .q-field__box::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--outline); border-radius: inherit; pointer-events: none; }
-.q-field--outlined .q-field__box:hover::before { border-color: var(--text-high); }
-.q-field--outlined .q-field__box:focus-within::before { border: 2px solid var(--primary); }
+.q-field--outlined .q-field__box, [data-theme="dark"] .q-field--outlined .q-field__box { background: transparent; }
 .q-field--outlined .q-field__input { padding: 0 var(--space-16); }
 .q-field--outlined .q-field__input:focus + .q-field__label, .q-field--outlined .q-field__input:not(:placeholder-shown) + .q-field__label { transform: translate(-4px, -27px) scale(0.75); background: var(--background); padding: 0 4px; }
 .q-field__helper { margin: 0; padding: 4px var(--space-16) 0; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: var(--text-medium); }
-.q-field--error .q-field__box::after, .q-field--error .q-field__box:focus-within::after { background: var(--error); }
 .q-field--error .q-field__box::before, .q-field--error .q-field__box:hover::before, .q-field--error .q-field__box:focus-within::before { border-color: var(--error); }
 .q-field--error .q-field__label, .q-field--error .q-field__input:focus + .q-field__label, .q-field--error .q-field__helper { color: var(--error); }
 
@@ -111,18 +107,17 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 .q-checkbox input:disabled + .q-control__ripple .q-checkbox__box { border-color: var(--text-disabled); }
 .q-checkbox input:disabled:checked + .q-control__ripple .q-checkbox__box { background: var(--text-disabled); border-color: transparent; }
 
-/* Switch */
+/* Switch: a 40 by 24px track with a 16px thumb inside it */
 .q-switch { gap: var(--space-8); }
-.q-switch__track { position: relative; width: 36px; height: 14px; border-radius: 7px; background: var(--on-surface); opacity: 0.38; transition: background 90ms cubic-bezier(0.4, 0, 0.2, 1); }
+.q-switch__track { position: relative; width: 40px; height: 24px; border-radius: 12px; background: var(--on-surface); opacity: 0.46; transition: background 90ms cubic-bezier(0.4, 0, 0.2, 1); }
 .q-switch__wrap { position: relative; width: 56px; height: 40px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
-.q-switch__wrap .q-control__ripple { position: absolute; left: -2px; top: 0; transition: transform 90ms cubic-bezier(0.4, 0, 0.2, 1); }
-.q-switch__thumb { position: relative; width: 20px; height: 20px; border-radius: var(--shape-full); background: #ffffff; box-shadow: var(--shadow-1); }
-[data-theme="dark"] .q-switch__thumb { background: #bdbdbd; }
-.q-switch input:checked ~ .q-switch__track { background: var(--secondary); opacity: 0.54; }
-.q-switch input:checked ~ .q-control__ripple { transform: translateX(20px); color: var(--secondary); }
-.q-switch input:checked ~ .q-control__ripple .q-switch__thumb { background: var(--secondary); }
-.q-switch input:disabled ~ .q-switch__track { opacity: 0.12; }
-.q-switch input:disabled ~ .q-control__ripple .q-switch__thumb { box-shadow: none; }
+.q-switch__wrap .q-control__ripple { position: absolute; left: 0; top: 0; transition: transform 90ms cubic-bezier(0.4, 0, 0.2, 1); }
+.q-switch__thumb { position: relative; width: 16px; height: 16px; border-radius: var(--shape-full); background: var(--surface); }
+.q-switch input:checked ~ .q-switch__track { background: var(--secondary); opacity: 1; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.46); }
+.q-switch input:checked ~ .q-control__ripple { transform: translateX(16px); color: var(--secondary); }
+.q-switch input:checked ~ .q-control__ripple .q-switch__thumb { background: var(--on-secondary); }
+.q-switch input:disabled ~ .q-switch__track { background: var(--on-surface); opacity: 0.12; box-shadow: none; }
+.q-switch input:disabled:checked ~ .q-control__ripple .q-switch__thumb { background: var(--text-disabled); }
 
 /* Bottom navigation. A bar is flush: no shadow. It is surface-coloured, so a divider hairline on its top edge separates
    it from the content that scrolls under it. */
@@ -141,7 +136,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 .q-dialog__title { margin: 0; padding: 20px var(--space-24) 9px; font-size: 20px; line-height: 32px; font-weight: 500; letter-spacing: 0.15px; }
 .q-dialog__content { padding: 0 var(--space-24) 20px; font-size: 16px; line-height: 24px; letter-spacing: 0.5px; color: var(--text-medium); }
 .q-dialog__content:first-child { padding-top: 20px; }
-.q-dialog__actions { display: flex; justify-content: flex-end; gap: var(--space-8); padding: var(--space-8); min-height: 52px; box-sizing: border-box; align-items: center; }
+.q-dialog__actions { display: flex; justify-content: flex-end; gap: var(--space-8); padding: var(--space-8); min-height: 56px; box-sizing: border-box; align-items: center; }
 
 /* Snackbar */
 .q-snackbar { display: inline-flex; align-items: center; min-width: 344px; max-width: 672px; min-height: 48px; box-sizing: border-box; padding: 0 var(--space-8) 0 var(--space-16); gap: var(--space-8); background: var(--snackbar-surface); border-radius: var(--shape-small); box-shadow: var(--shadow-6); font-family: var(--font-sans); }
@@ -156,12 +151,10 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 .q-btn, .q-snackbar, .q-field__box { --squircle-radius: var(--shape-small); }
 .q-card, .q-dialog { --squircle-radius: var(--shape-medium); }
 .q-checkbox__box { --squircle-radius: 2px; }
-.rounded-continuous, .rounded-squircle, .q-btn, .q-snackbar, .q-card, .q-dialog, .q-checkbox__box, .q-field--outlined .q-field__box { border-radius: var(--squircle-radius, var(--shape-squircle)); }
-.q-field--filled .q-field__box { border-radius: var(--squircle-radius) var(--squircle-radius) 0 0; }
+.rounded-continuous, .rounded-squircle, .q-btn, .q-snackbar, .q-card, .q-dialog, .q-checkbox__box, .q-field__box { border-radius: var(--squircle-radius, var(--shape-squircle)); }
 .squircle-icon { border-radius: 26%; }
 @supports (corner-shape: superellipse(1)) {
-  .rounded-continuous, .q-btn, .q-snackbar, .q-card, .q-dialog, .q-checkbox__box, .q-field--outlined .q-field__box { border-radius: calc(var(--squircle-radius, var(--shape-squircle)) * var(--squircle-scale)); corner-shape: var(--squircle-shape); }
-  .q-field--filled .q-field__box { border-radius: calc(var(--squircle-radius) * var(--squircle-scale)) calc(var(--squircle-radius) * var(--squircle-scale)) 0 0; corner-shape: var(--squircle-shape); }
+  .rounded-continuous, .q-btn, .q-snackbar, .q-card, .q-dialog, .q-checkbox__box, .q-field__box { border-radius: calc(var(--squircle-radius, var(--shape-squircle)) * var(--squircle-scale)); corner-shape: var(--squircle-shape); }
   .q-state::before, .q-field__box::before { corner-shape: inherit; }
   .squircle-icon { border-radius: calc(26% * var(--squircle-scale)); corner-shape: var(--squircle-shape); }
 }

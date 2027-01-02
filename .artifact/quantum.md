@@ -10,7 +10,7 @@ links:
 media:
   - src: gallery.png
     caption: The top of the example gallery in the light theme, with the icons, the blue buttons and the red floating action buttons
-    alt: A white page headed Quantum with two rows of outlined and filled icons, a row of blue buttons, three red round and pill-shaped buttons and the top of a card
+    alt: A white page headed Quantum with rows of outlined and filled icons, a row of buttons led by two blue ones, a green and a purple button, and three red round and pill-shaped buttons beside a gray disabled one
   - src: gallery-dark.png
     caption: Text fields, chips, checkboxes and switches in the dark theme, where the lime accent marks what is switched on
     alt: A near-black page with three text fields, four chips, a row of checkboxes and a row of switches, the checked box and the on switch in bright lime

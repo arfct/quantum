@@ -62,6 +62,24 @@ describe('styles', () => {
     expect(radius('shape-medium')).toBe('8px');
   });
 
+  it('cards are flat with a hairline unless elevated', () => {
+    expect(rule('.q-card')).toContain('border: 1px solid var(--divider)');
+    expect(rule('.q-card')).not.toContain('box-shadow');
+    expect(rule('.q-card--elevated')).toContain('box-shadow: var(--shadow-1)');
+  });
+
+  it('button labels are sentence case and buttons are 40px tall', () => {
+    for (const s of ['.q-btn', '.q-fab--extended']) expect(rule(s)).not.toContain('uppercase');
+    expect(rule('.q-btn')).toContain(' height: 40px');
+  });
+
+  it('text fields have a full border and the switch thumb fits its track', () => {
+    expect(rule('.q-field__box::before')).toContain('border: 1px solid var(--outline)');
+    expect(css).not.toContain('.q-field__box::after');
+    expect(rule('.q-switch__track')).toContain('height: 24px');
+    expect(rule('.q-switch__thumb')).toContain('height: 16px');
+  });
+
   it('palette tokens are the generated Euclid palette', () => {
     const { families } = JSON.parse(readFileSync('palette/euclid-palette.json', 'utf8'));
     const value = (name: string) => tokens.color.tokens.find((t: { name: string }) => t.name === name)?.value;

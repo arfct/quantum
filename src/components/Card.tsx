@@ -2,7 +2,8 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from './utils';
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
-  outlined?: boolean;
+  /** A neutral shadow in place of the hairline, for a card that floats above the page. */
+  elevated?: boolean;
   /** true → a 160px placeholder block in primary-variant; or pass your own media element. */
   media?: boolean | ReactNode;
   title?: ReactNode;
@@ -13,11 +14,11 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>
 }
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
-  { outlined, media, title, subtitle, actions, className, children, ...rest },
+  { elevated, media, title, subtitle, actions, className, children, ...rest },
   ref,
 ) {
   return (
-    <div {...rest} ref={ref} className={cx('q-card', outlined && 'q-card--outlined', className)}>
+    <div {...rest} ref={ref} className={cx('q-card', elevated && 'q-card--elevated', className)}>
       {media === true ? <div className="q-card__media" role="presentation" /> : media || null}
       {title || subtitle ? (
         <div className="q-card__header">
