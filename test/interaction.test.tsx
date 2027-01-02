@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { BottomNavigation, Button, Checkbox, Dialog, Switch } from '../src';
+import { BottomNavigation, Button, Checkbox, Dialog, SegmentedControl, Switch } from '../src';
 
 const destinations = [
   { icon: 'restore', label: 'Recents' },
@@ -42,6 +42,33 @@ describe.each([
     await userEvent.click(screen.getByRole(role, { name: 'Option' }));
     expect(onChange).not.toHaveBeenCalled();
     expect(screen.getByRole(role, { name: 'Option' })).not.toBeChecked();
+  });
+});
+
+describe('SegmentedControl', () => {
+  const items = [{ label: 'Day' }, { label: 'Week' }];
+
+  it('moves the selection when uncontrolled', async () => {
+    const onChange = vi.fn();
+    render(<SegmentedControl aria-label="Range" items={items} onChange={onChange} />);
+    await userEvent.click(screen.getByText('Week'));
+    expect(screen.getByRole('radio', { name: 'Week' })).toBeChecked();
+    expect(onChange).toHaveBeenCalledWith(1, expect.anything());
+  });
+
+  it('follows value when controlled', async () => {
+    const onChange = vi.fn();
+    render(<SegmentedControl aria-label="Range" items={items} value={0} onChange={onChange} />);
+    await userEvent.click(screen.getByText('Week'));
+    expect(onChange).toHaveBeenCalledWith(1, expect.anything());
+    expect(screen.getByRole('radio', { name: 'Day' })).toBeChecked();
+  });
+
+  it('passes link clicks on so the app can route them', async () => {
+    const onChange = vi.fn((_, event) => event.preventDefault());
+    render(<SegmentedControl aria-label="Main" items={[{ label: 'A', href: '/a' }, { label: 'B', href: '/b' }]} onChange={onChange} />);
+    await userEvent.click(screen.getByRole('link', { name: 'B' }));
+    expect(onChange).toHaveBeenCalledWith(1, expect.anything());
   });
 });
 

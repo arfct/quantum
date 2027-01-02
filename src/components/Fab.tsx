@@ -32,7 +32,7 @@ export const Fab = forwardRef<HTMLButtonElement, FabProps>(function Fab(
       )}
     >
       {icon ? <Icon name={icon} /> : null}
-      {extended ? <span>{label}</span> : null}
+      {extended ? <span className="q-label">{label}</span> : null}
     </button>
   );
 });

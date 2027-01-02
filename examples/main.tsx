@@ -14,6 +14,7 @@ import {
   Fab,
   Icon,
   Snackbar,
+  SegmentedControl,
   Switch,
   TextField,
 } from '../src';
@@ -264,6 +265,15 @@ function Gallery() {
           <Switch label="Bluetooth" />
           <Switch label="Airplane mode" disabled />
           <Switch label="Managed" disabled defaultChecked />
+        </div>
+      </Section>
+
+      <Section title="SegmentedControl">
+        <div className="row">
+          <SegmentedControl aria-label="Range" items={[{ label: 'Day' }, { label: 'Week' }, { label: 'Month' }]} defaultValue={1} />
+          <div style={{ padding: 12, background: 'var(--primary-fill)' }}>
+            <SegmentedControl onFill aria-label="View" items={[{ label: 'Documents' }, { label: 'People' }]} />
+          </div>
         </div>
       </Section>
 

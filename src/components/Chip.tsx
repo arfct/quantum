@@ -33,7 +33,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
       )}
     >
       {leading ? <Icon name={leading} /> : null}
-      {children}
+      <span className="q-label">{children}</span>
     </button>
   );
 });

@@ -80,11 +80,18 @@ describe('styles', () => {
     expect(rule('.q-btn')).toContain(' height: 36px');
   });
 
+  it('labels in buttons, segments, chips and FABs are centred on their capitals', () => {
+    expect(rule('  .q-label')).toContain('text-box: trim-both cap alphabetic');
+    expect(rule('.q-label')).toContain('line-height: 20px');
+    for (const f of ['Button', 'SegmentedControl', 'Chip', 'Fab']) expect(readFileSync(`src/components/${f}.tsx`, 'utf8')).toContain('q-label');
+  });
+
   it('text fields have a full border and the switch thumb fits its track', () => {
     expect(rule('.q-field__box::before')).toContain('border: 1px solid var(--outline)');
     expect(css).not.toContain('.q-field__box::after');
     expect(rule('.q-switch__track')).toContain('height: 24px');
-    expect(rule('.q-switch__thumb')).toContain('height: 16px');
+    expect(rule('.q-switch__thumb')).toContain('width: 32px; height: 20px');
+    expect(rule('.q-switch input:checked ~ .q-switch__track')).toContain('var(--primary-fill)');
   });
 
   it('palette tokens are the generated Euclid palette', () => {

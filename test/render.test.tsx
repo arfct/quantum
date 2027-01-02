@@ -10,6 +10,7 @@ import {
   Dialog,
   Fab,
   Icon,
+  SegmentedControl,
   Snackbar,
   Switch,
   TextField,
@@ -88,6 +89,17 @@ describe('render', () => {
   it('Switch renders a labelled switch', () => {
     render(<Switch label="Wi-Fi" />);
     expect(screen.getByRole('switch', { name: 'Wi-Fi' })).not.toBeChecked();
+  });
+
+  it('SegmentedControl renders links with the current page marked, or a radio group', () => {
+    const { rerender } = render(
+      <SegmentedControl aria-label="Main" value={1} items={[{ label: 'Documents', href: '/' }, { label: 'People', href: '/people' }]} />,
+    );
+    expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent('People');
+    rerender(<SegmentedControl aria-label="Range" value={0} items={[{ label: 'Day' }, { label: 'Week' }]} />);
+    expect(screen.getByRole('radiogroup', { name: 'Range' })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Day' })).toBeChecked();
   });
 
   it('BottomNavigation marks the current destination', () => {
