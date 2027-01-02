@@ -1,5 +1,6 @@
 import { createEvent, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import {
   Button,
@@ -116,6 +117,42 @@ describe('Menu', () => {
     render(<div data-theme="dark">{sample}</div>);
     await userEvent.click(screen.getByRole('button', { name: 'Options' }));
     expect((await screen.findByRole('menu')).closest('[data-theme]')).toHaveAttribute('data-theme', 'dark');
+  });
+});
+
+describe('a controlled submenu', () => {
+  it('reports closing from its heading', async () => {
+    const onOpenChange = vi.fn();
+    function Controlled() {
+      const [open, setOpen] = useState(false);
+      return (
+        <DropdownMenu>
+          <DropdownMenuTrigger>File</DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuSub
+              open={open}
+              onOpenChange={(next) => {
+                onOpenChange(next);
+                setOpen(next);
+              }}
+            >
+              <DropdownMenuSubTrigger>Move to</DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                <DropdownMenuItem>Archive</DropdownMenuItem>
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      );
+    }
+    render(<Controlled />);
+    await userEvent.click(screen.getByRole('button', { name: 'File' }));
+    await userEvent.click(await item('Move to'));
+    await item('Archive');
+    const heading = document.querySelector<HTMLElement>('.q-menu__item--heading');
+    await userEvent.click(heading!);
+    await waitFor(() => expect(screen.queryByText('Archive')).toBeNull());
+    expect(onOpenChange.mock.calls.map(([next]) => next)).toEqual([true, false]);
   });
 });
 

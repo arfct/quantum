@@ -39,6 +39,7 @@ export const ScrollArea = forwardRef<ScrollAreaHandle, ScrollAreaProps>(function
   const viewport = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const stick = useRef(autoScroll);
+  const lastTop = useRef(0);
   const [atBottom, setAtBottom] = useState(true);
 
   const distance = () => {
@@ -80,9 +81,6 @@ export const ScrollArea = forwardRef<ScrollAreaHandle, ScrollAreaProps>(function
     return () => observer.disconnect();
   }, []);
 
-  const letGo = () => {
-    stick.current = false;
-  };
   const named = ariaLabel !== undefined || ariaLabelledby !== undefined;
   const returnButton = useRender({
     defaultTagName: 'button',
@@ -106,14 +104,14 @@ export const ScrollArea = forwardRef<ScrollAreaHandle, ScrollAreaProps>(function
         className={cx('q-scroll-area__viewport', viewportClassName)}
         onScroll={(e) => {
           const near = distance() <= NEAR;
+          const { scrollTop } = e.currentTarget;
+          // Only a move upwards is the reader leaving; a click or a key press in the log is not.
           if (near) stick.current = autoScroll;
+          else if (scrollTop < lastTop.current) stick.current = false;
+          lastTop.current = scrollTop;
           setAtBottom(near);
           onScroll?.(e);
         }}
-        onWheel={letGo}
-        onPointerDown={letGo}
-        onTouchStart={letGo}
-        onKeyDown={letGo}
       >
         {/* Base UI sizes the content to its widest child; min-width 0 lets text wrap and truncate to the viewport instead. */}
         <Base.Content ref={content} style={{ minWidth: 0 }} className={cx('q-scroll-area__content', contentClassName)}>

@@ -202,17 +202,17 @@ No changes to props. Its action is a plain Button as before.
 
 | Toolkit | Quantum | Reason |
 | --- | --- | --- |
-| Button `color`: `default` (black or white), `inverse`, `theme`, `danger` | `default` and `theme` are both the primary blue; no `inverse` | His default and inverse pair is his black and white palette. Blue primary stays |
+| Button `color`: `default` (black or white), `inverse`, `theme`, `danger` | `default` and `theme` are both the primary blue; no `inverse` | The toolkit's default and inverse pair is the toolkit's black and white palette. Blue primary stays |
 | Button `shape` default `round` | default `square` | The 6px corner of a Quantum button is an earlier decision on the look |
 | Button draws its spinner as a turning icon | the `Spinner` component | It does not wait for the icon font and stays even at 16px |
 | Button with `href` is rendered through Base UI's button | a real `<a>` with the link role, and no `href` while disabled or loading | Accessibility: a link should be announced as a link |
-| IconButton `variant="native"` | left out | It depends on his glass style |
+| IconButton `variant="native"` | left out | It depends on the toolkit's glass style |
 | IconButton name comes from `ariaLabel` only | `ariaLabel`, falling back to `tooltip` | Accessibility: an icon button with a tooltip and no label had no name |
-| `ToggleChip` with `faded`; the remove control is a `<span>` inside the chip's `<button>` | `Chip`, with `toggled`, `onRemove`, `hideRemove`; no `faded`; the remove control is a second `<button>` beside the first | Quantum's Chip also covers action chips, so it keeps its name. A control inside a button is invalid and cannot be reached by keyboard. `faded` is a look from his palette; `variant="outline"` is the quiet chip here |
+| `ToggleChip` with `faded`; the remove control is a `<span>` inside the chip's `<button>` | `Chip`, with `toggled`, `onRemove`, `hideRemove`; no `faded`; the remove control is a second `<button>` beside the first | Quantum's Chip also covers action chips, so it keeps its name. A control inside a button is invalid and cannot be reached by keyboard. `faded` is a look from the toolkit's palette; `variant="outline"` is the quiet chip here |
 | Title `weight` default `bold` | default `medium` | Quantum's headline styles are medium |
 | Text and Title sizes are Tailwind's scale | the same names on Quantum's type scale | The scale is a token decision |
 | `className` strings of Tailwind utilities | plain `className`; the look comes from `q-` classes and tokens | No Tailwind |
-| ThemeProvider `accentColor` | left out | It selects one of his named themes |
+| ThemeProvider `accentColor` | left out | It selects one of the toolkit's named themes |
 | ThemeProvider sets a `dark` or `light` class | sets `data-theme` on `<html>` | Quantum's themes are keyed on `data-theme` |
 | `SelectRoot` is Base UI's whole Select namespace; `Select` is the root | `Select` is the root; no `SelectRoot` | Exporting another library's namespace under our name ties the API to it |
 | Select has no label or error | `label`, `helperText`, `error` on `Select`; `SelectGroup`, `SelectLabel` added | Form use, consistent with TextField |

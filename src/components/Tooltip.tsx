@@ -1,12 +1,19 @@
 import { Tooltip as Base } from '@base-ui/react/tooltip';
-import { forwardRef, useContext, useRef, type ComponentPropsWithoutRef } from 'react';
+import { createContext, forwardRef, useContext, useRef, type ComponentPropsWithoutRef } from 'react';
 import { AnchorContext, cx, useAnchorRef, useThemeRef } from './utils';
+
+/** Whether a TooltipProvider is above, so a Tooltip joins its group rather than starting one of its own. */
+const GroupContext = createContext(false);
 
 export type TooltipProviderProps = ComponentPropsWithoutRef<typeof Base.Provider>;
 
 /** Shares one delay among the tooltips inside it, so moving from one trigger to the next shows the next at once. */
 export function TooltipProvider({ delay = 50, ...rest }: TooltipProviderProps) {
-  return <Base.Provider delay={delay} {...rest} />;
+  return (
+    <GroupContext.Provider value>
+      <Base.Provider delay={delay} {...rest} />
+    </GroupContext.Provider>
+  );
 }
 
 export type TooltipProps = ComponentPropsWithoutRef<typeof Base.Root>;
@@ -14,13 +21,9 @@ export type TooltipProps = ComponentPropsWithoutRef<typeof Base.Root>;
 /** Holds a TooltipTrigger and a TooltipContent. */
 export function Tooltip(props: TooltipProps) {
   const anchor = useRef<Element | null>(null);
-  return (
-    <AnchorContext.Provider value={anchor}>
-      <TooltipProvider>
-        <Base.Root {...props} />
-      </TooltipProvider>
-    </AnchorContext.Provider>
-  );
+  const grouped = useContext(GroupContext);
+  const root = <Base.Root {...props} />;
+  return <AnchorContext.Provider value={anchor}>{grouped ? root : <TooltipProvider>{root}</TooltipProvider>}</AnchorContext.Provider>;
 }
 
 export type TooltipTriggerProps = ComponentPropsWithoutRef<typeof Base.Trigger>;

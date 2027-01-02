@@ -7,6 +7,7 @@ import {
   isValidElement,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ComponentPropsWithoutRef,
@@ -269,13 +270,16 @@ export const MenuPortal = Base.Portal;
 export type MenuSubProps = ComponentPropsWithoutRef<typeof Base.SubmenuRoot>;
 
 /** A submenu: a MenuSubTrigger row and a MenuSubContent that opens over it. Use one level. */
-export function MenuSub({ open, defaultOpen, onOpenChange, ...rest }: MenuSubProps) {
+export function MenuSub({ open, defaultOpen, onOpenChange, actionsRef, ...rest }: MenuSubProps) {
   const [inner, setInner] = useState(!!defaultOpen);
   const isOpen = open ?? inner;
   const heading = useRef<ReactNode>(null);
   const handle = useRef(onOpenChange);
   handle.current = onOpenChange;
-  const [sub] = useState(() => ({ heading, close: () => setInner(false) }));
+  const ownActions = useRef<Base.Root.Actions | null>(null);
+  const actions = actionsRef ?? ownActions;
+  // Closing goes through Base UI, so onOpenChange hears of it and a controlled submenu can close.
+  const sub = useMemo(() => ({ heading, close: () => actions.current?.close() }), [actions]);
   const parentChild = useContext(PanelContext);
   useEffect(() => {
     if (!isOpen || !parentChild) return;
@@ -288,6 +292,7 @@ export function MenuSub({ open, defaultOpen, onOpenChange, ...rest }: MenuSubPro
     <SubContext.Provider value={sub}>
       <Base.SubmenuRoot
         {...rest}
+        actionsRef={actions}
         open={isOpen}
         onOpenChange={(next, details) => {
           setInner(next);
