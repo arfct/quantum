@@ -186,6 +186,33 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 .q-snackbar__label { flex: 1; padding: 14px 0; font-size: 14px; line-height: 20px; letter-spacing: 0.25px; color: var(--on-snackbar); }
 .q-snackbar .q-btn { color: var(--snackbar-action); }
 
+/* Menu. A translucent sheet with 44px rows; the highlight is inset 8px, so its corner is the sheet's less 8px. An open submenu
+   covers its own row and overhangs its parent by 8px a side, and the parent dims. */
+.q-menu-positioner { z-index: 8; outline: 0; }
+.q-menu { --q-menu-ground: color-mix(in srgb, var(--surface-dp08) 88%, transparent); box-sizing: border-box; min-width: max(200px, var(--anchor-width)); max-width: min(320px, var(--available-width)); max-height: var(--available-height); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-8); font-family: var(--font-sans); color: var(--text-high); background: var(--q-menu-ground); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); box-shadow: 0 0 0 1px var(--divider), var(--shadow-8); outline: 0; transform-origin: var(--transform-origin); transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1), transform 150ms cubic-bezier(0, 0, 0.2, 1); }
+.q-menu[data-starting-style], .q-menu[data-ending-style] { opacity: 0; transform: scale(0.94); }
+.q-menu--sub { --q-menu-ground: color-mix(in srgb, var(--surface-dp16) 96%, transparent); min-width: calc(var(--anchor-width) + 32px); max-width: min(352px, var(--available-width)); transform-origin: 50% 30px; }
+.q-menu__item { position: relative; display: flex; align-items: center; gap: var(--space-16); box-sizing: border-box; min-height: 44px; padding: var(--space-8) var(--space-16); border-radius: var(--shape-chip); color: inherit; text-decoration: none; cursor: pointer; user-select: none; outline: 0; -webkit-tap-highlight-color: transparent; transition: opacity 150ms linear; }
+.q-menu__item[data-highlighted] { background: color-mix(in srgb, currentColor 8%, transparent); }
+.q-menu__item:active { background: color-mix(in srgb, currentColor 14%, transparent); }
+.q-menu__item--destructive { color: var(--error); }
+.q-menu__item--heading { font-weight: 600; }
+.q-menu__item[data-disabled] { color: var(--text-disabled); background: none; cursor: default; }
+.q-menu__lead { display: none; flex: none; width: 24px; height: 24px; }
+.q-menu:has(.q-menu__lead > *) .q-menu__lead { display: block; }
+.q-menu__check { visibility: hidden; }
+.q-menu__check[data-checked] { visibility: visible; }
+.q-menu__label { flex: 1; min-width: 0; font-size: 16px; line-height: 22px; letter-spacing: 0; overflow-wrap: anywhere; }
+.q-menu__trail { flex: none; margin-right: -4px; }
+.q-menu__heading { padding: var(--space-8) var(--space-16) var(--space-4); font-size: 12px; line-height: 20px; letter-spacing: 0.4px; color: var(--text-medium); }
+.q-menu__separator { height: 1px; margin: var(--space-8) calc(-1 * var(--space-8)); background: var(--divider); }
+.q-menu__separator--inset { margin-inline: var(--space-16); }
+.q-menu > *, .q-menu [role="group"] > * { transition: opacity 150ms linear; }
+.q-menu:has(.q-menu__item[data-popup-open]) > * { opacity: 0.45; pointer-events: none; }
+@media (prefers-reduced-transparency: reduce) { .q-menu { background: var(--surface-dp08); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { .q-menu { transition: none; } }
+@media (forced-colors: active) { .q-menu { border: 1px solid; } .q-menu__item[data-highlighted] { outline: 2px solid Highlight; outline-offset: -2px; } }
+
 /* Corners, after arfct/squircle. Every rounded rectangle keeps its radius token and gets the continuous corner where CSS
    corner-shape is supported (radius x squircle-scale, corner-shape squircle-shape); elsewhere it stays a plain rounded
    rect. Each element names its radius in --squircle-radius. Pills and circles (chips, FABs, switch, ripples) stay round.
@@ -193,11 +220,12 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
    twice the radius, a longer and softer corner) and .squircle-icon (the icon mask, 26% of the side). */
 .q-btn, .q-snackbar, .q-field__box { --squircle-radius: var(--shape-small); }
 .q-card, .q-dialog { --squircle-radius: var(--shape-medium); }
+.q-menu { --squircle-radius: 24px; }
 .q-checkbox__box { --squircle-radius: 2px; }
-.rounded-continuous, .rounded-squircle, .q-btn, .q-snackbar, .q-card, .q-dialog, .q-checkbox__box, .q-field__box { border-radius: var(--squircle-radius, var(--shape-squircle)); }
+.rounded-continuous, .rounded-squircle, .q-btn, .q-snackbar, .q-card, .q-dialog, .q-menu, .q-checkbox__box, .q-field__box { border-radius: var(--squircle-radius, var(--shape-squircle)); }
 .squircle-icon { border-radius: 26%; }
 @supports (corner-shape: superellipse(1)) {
-  .rounded-continuous, .q-btn, .q-snackbar, .q-card, .q-dialog, .q-checkbox__box, .q-field__box { border-radius: calc(var(--squircle-radius, var(--shape-squircle)) * var(--squircle-scale)); corner-shape: var(--squircle-shape); }
+  .rounded-continuous, .q-btn, .q-snackbar, .q-card, .q-dialog, .q-menu, .q-checkbox__box, .q-field__box { border-radius: calc(var(--squircle-radius, var(--shape-squircle)) * var(--squircle-scale)); corner-shape: var(--squircle-shape); }
   .q-state::before, .q-field__box::before { corner-shape: inherit; }
   .squircle-icon { border-radius: calc(26% * var(--squircle-scale)); corner-shape: var(--squircle-shape); }
 }

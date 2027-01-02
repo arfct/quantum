@@ -29,7 +29,7 @@ export function Example() {
 
 `quantum.css` contains the tokens and the component styles, and loads the Material Symbols Outlined web font. Set `data-theme="dark"` on `<html>` (or any ancestor) for the dark theme; the default is light.
 
-Every component forwards its ref and passes HTML attributes it does not name through to its underlying element. For `TextField`, `Checkbox` and `Switch` that element is the `<input>`; their `className` and `style` go to the outer wrapper. `Dialog` calls `onClose` on Escape or a click on the scrim; unless `contained`, it also moves focus into itself when it opens and returns focus when it closes.
+Every component forwards its ref and passes HTML attributes it does not name through to its underlying element. For `TextField`, `Checkbox` and `Switch` that element is the `<input>`; their `className` and `style` go to the outer wrapper. `Dialog` calls `onClose` on Escape or a click on the scrim; unless `contained`, it also moves focus into itself when it opens and returns focus when it closes. `Menu` and `ContextMenu` are built on [Base UI](https://base-ui.com); their ref and attributes go to the menu panel.
 
 ### Stylesheets
 

@@ -88,7 +88,7 @@ No logo ships with this system yet; set the name Quantum in plain type.
 
 ## Components
 
-Components are React modules exported from `@arfct/quantum` and need React 18 or later: `Icon`, `Button`, `Fab`, `Card`, `TextField`, `Chip`, `Checkbox`, `Switch`, `SegmentedControl`, `BottomNavigation`, `Dialog`, `Snackbar`. `@arfct/quantum/quantum.css` loads Material Symbols Outlined and styles every component with the tokens; class names are prefixed `q-` (icon axes are the `--q-icon-*` custom properties).
+Components are React modules exported from `@arfct/quantum` and need React 18 or later: `Icon`, `Button`, `Fab`, `Card`, `TextField`, `Chip`, `Checkbox`, `Switch`, `SegmentedControl`, `BottomNavigation`, `Dialog`, `Menu`, `ContextMenu`, `Snackbar`. `@arfct/quantum/quantum.css` loads Material Symbols Outlined and styles every component with the tokens; class names are prefixed `q-` (icon axes are the `--q-icon-*` custom properties).
 
 - At most one contained Button per surface and one Fab per screen.
 - Dialog actions and card actions are text Buttons.
