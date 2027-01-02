@@ -16,6 +16,13 @@ const rule = (selector: string) => {
 const shadow = (name: string) => tokens.shadow.tokens.find((t: { name: string }) => t.name === name);
 
 describe('styles', () => {
+  it('a dialog fits the window and scrolls its content, not its title or actions', () => {
+    expect(rule('.q-dialog')).toContain('max-height: 100%');
+    expect(rule('.q-dialog__content')).toContain('overflow-y: auto');
+    expect(rule('.q-dialog__title')).toContain('flex: none');
+    expect(rule('.q-dialog__actions')).toContain('flex: none');
+  });
+
   it('bars and colour regions are flush', () => {
     expect(rule('.q-bottom-nav')).not.toContain('box-shadow');
     expect(rule('.q-bottom-nav::before')).toContain('var(--divider)');
