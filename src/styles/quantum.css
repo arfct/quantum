@@ -21,7 +21,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 
 /* Button. A contained button names its fill in --q-fill and casts a shadow in a darker shade of it (shadow-fill-*), so a custom
    --q-fill changes the fill and the shadow together. Text and outlined buttons are flat. */
-.q-btn { font-family: var(--font-sans); font-size: 14px; font-weight: 500; letter-spacing: 0.1px; line-height: 40px; height: 40px; min-width: 64px; padding: 0 var(--space-12); border: 0; border-radius: var(--shape-small); background: transparent; color: var(--primary); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); cursor: pointer; box-sizing: border-box; vertical-align: middle; transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1); }
+.q-btn { font-family: var(--font-sans); font-size: 14px; font-weight: 500; letter-spacing: 0.1px; line-height: 36px; height: 36px; min-width: 64px; padding: 0 var(--space-12); border: 0; border-radius: var(--shape-small); background: transparent; color: var(--primary); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); cursor: pointer; box-sizing: border-box; vertical-align: middle; transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1); }
 .q-btn .q-icon { font-size: 18px; --q-icon-opsz: 20; margin-left: -4px; }
 .q-btn--contained { --q-fill: var(--primary-fill); background: var(--q-fill); color: var(--on-primary-fill); padding: 0 20px; box-shadow: var(--shadow-fill-2); }
 .q-btn--contained:hover, .q-btn--contained:focus-visible { box-shadow: var(--shadow-fill-4); }
@@ -58,7 +58,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 .q-card__title { margin: 0; font-size: 20px; line-height: 32px; font-weight: 500; letter-spacing: 0.15px; }
 .q-card__subtitle { margin: 0; font-size: 14px; line-height: 22px; font-weight: 400; letter-spacing: 0.1px; color: var(--text-medium); }
 .q-card__body { padding: 0 var(--space-16) var(--space-16); font-size: 14px; line-height: 20px; letter-spacing: 0.25px; color: var(--text-medium); }
-.q-card__actions { display: flex; gap: var(--space-8); padding: var(--space-8); min-height: 56px; box-sizing: border-box; align-items: center; }
+.q-card__actions { display: flex; gap: var(--space-8); padding: var(--space-8); min-height: 52px; box-sizing: border-box; align-items: center; }
 
 /* Text field. Both variants have a full border; the filled one adds a fill. */
 .q-field { position: relative; display: inline-flex; flex-direction: column; width: 280px; font-family: var(--font-sans); }
@@ -136,7 +136,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--background); 
 .q-dialog__title { margin: 0; padding: 20px var(--space-24) 9px; font-size: 20px; line-height: 32px; font-weight: 500; letter-spacing: 0.15px; }
 .q-dialog__content { padding: 0 var(--space-24) 20px; font-size: 16px; line-height: 24px; letter-spacing: 0.5px; color: var(--text-medium); }
 .q-dialog__content:first-child { padding-top: 20px; }
-.q-dialog__actions { display: flex; justify-content: flex-end; gap: var(--space-8); padding: var(--space-8); min-height: 56px; box-sizing: border-box; align-items: center; }
+.q-dialog__actions { display: flex; justify-content: flex-end; gap: var(--space-8); padding: var(--space-8); min-height: 52px; box-sizing: border-box; align-items: center; }
 
 /* Snackbar */
 .q-snackbar { display: inline-flex; align-items: center; min-width: 344px; max-width: 672px; min-height: 48px; box-sizing: border-box; padding: 0 var(--space-8) 0 var(--space-16); gap: var(--space-8); background: var(--snackbar-surface); border-radius: var(--shape-small); box-shadow: var(--shadow-6); font-family: var(--font-sans); }
